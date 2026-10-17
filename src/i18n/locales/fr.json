@@ -590,26 +590,27 @@
     "header": {
       "title": "Tendances musicales"
     },
+    "loading": "Chargement des tendances…",
+    "error": "Impossible de charger les tendances pour le moment. Réessayez plus tard.",
     "stats": {
       "topTrackTitle": "Titre le plus tendance",
-      "risingArtistTitle": "Artiste en plus forte hausse",
-      "risingArtistChange": "+200K auditeurs la semaine dernière",
+      "topTrackStreamsTitle": "Écoutes du titre tendance",
+      "topTrackStreamsChange": "Total des écoutes de « {{title}} »",
       "trendingGenreTitle": "Genre tendance",
-      "trendingGenreChange": "+15 % de popularité ce mois-ci",
-      "featuredTalentTitle": "Coup de cœur",
-      "featuredTalentValue": "Nouveau talent à l'honneur",
-      "featuredTalentChange": "Décerné à {{artist}}"
-    },
-    "weeklyTrend": {
-      "title": "Tendance hebdomadaire",
-      "description": "Évolution des écoutes et auditeurs sur les 6 dernières semaines.",
-      "weekLabel": "Sem. {{count}}",
-      "streamsLabel": "Écoutes",
-      "listenersLabel": "Auditeurs"
+      "trendingGenreChange_one": "{{count}} titre disponible",
+      "trendingGenreChange_other": "{{count}} titres disponibles",
+      "featuredArtistTitle": "Artiste à l'honneur",
+      "featuredArtistChange_one": "{{count}} fan",
+      "featuredArtistChange_other": "{{count}} fans"
     },
     "trendingNow": {
       "title": "Tendance en ce moment",
-      "description": "Découvrez les titres les plus écoutés du moment."
+      "description": "Le titre le plus écouté sur AsraPa et les collections qui l'accompagnent.",
+      "empty": "Aucune tendance à afficher pour le moment.",
+      "albumLabel_one": "Album · {{count}} titre",
+      "albumLabel_other": "Album · {{count}} titres",
+      "genreLabel_one": "Genre · {{count}} titre",
+      "genreLabel_other": "Genre · {{count}} titres"
     }
   },
   "musicLibraryPage": {
