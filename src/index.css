@@ -25,6 +25,16 @@ All colors MUST be HSL.
   --primary: 0 100% 50%;
   --primary-foreground: 0 0% 96%;
   --primary-glow: 0 100% 65%;
+  /* Rouge appuyé : survol, et fond des petits boutons (texte blanc lisible, contraste 5,9:1) */
+  --primary-strong: 0 100% 40%;
+
+  /* Surfaces de la refonte (noir profond, cartes, cartes imbriquées) */
+  --surface: 0 0% 4%;
+  --surface-2: 0 0% 8%;
+  --line: 0 0% 15%;
+  /* Textes secondaires : 9,6:1 et 5,9:1 sur noir */
+  --text-2: 0 0% 70%;
+  --text-3: 0 0% 54%;
 
   /* Secondary - Near Black */
   --secondary: 0 0% 6%;
@@ -84,6 +94,10 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3 {
+    font-stretch: 112%;
   }
 }
 

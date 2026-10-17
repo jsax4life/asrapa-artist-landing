@@ -16,7 +16,7 @@ void i18n
       en: { translation: en },
       fr: { translation: fr },
     },
-    fallbackLng: 'en',
+    fallbackLng: 'fr',
     supportedLngs: ['en', 'fr'],
     load: 'languageOnly',
     interpolation: {
