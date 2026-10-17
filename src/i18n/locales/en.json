@@ -590,26 +590,27 @@
     "header": {
       "title": "Music trends"
     },
+    "loading": "Loading trends…",
+    "error": "Trends can't be loaded right now. Please try again later.",
     "stats": {
       "topTrackTitle": "Top trending track",
-      "risingArtistTitle": "Fastest-rising artist",
-      "risingArtistChange": "+200K listeners last week",
+      "topTrackStreamsTitle": "Trending track streams",
+      "topTrackStreamsChange": "Total streams of \"{{title}}\"",
       "trendingGenreTitle": "Trending genre",
-      "trendingGenreChange": "+15% popularity this month",
-      "featuredTalentTitle": "Featured pick",
-      "featuredTalentValue": "New talent in the spotlight",
-      "featuredTalentChange": "Awarded to {{artist}}"
-    },
-    "weeklyTrend": {
-      "title": "Weekly trend",
-      "description": "Streams and listeners over the last 6 weeks.",
-      "weekLabel": "Week {{count}}",
-      "streamsLabel": "Streams",
-      "listenersLabel": "Listeners"
+      "trendingGenreChange_one": "{{count}} track available",
+      "trendingGenreChange_other": "{{count}} tracks available",
+      "featuredArtistTitle": "Featured artist",
+      "featuredArtistChange_one": "{{count}} fan",
+      "featuredArtistChange_other": "{{count}} fans"
     },
     "trendingNow": {
       "title": "Trending right now",
-      "description": "Discover the most-streamed tracks right now."
+      "description": "The most-streamed track on AsraPa and its related collections.",
+      "empty": "No trends to show right now.",
+      "albumLabel_one": "Album · {{count}} track",
+      "albumLabel_other": "Album · {{count}} tracks",
+      "genreLabel_one": "Genre · {{count}} track",
+      "genreLabel_other": "Genre · {{count}} tracks"
     }
   },
   "musicLibraryPage": {
