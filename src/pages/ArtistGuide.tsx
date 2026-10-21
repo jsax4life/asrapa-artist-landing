@@ -4,7 +4,7 @@ import ArticleGrid from '@/components/ArticleGrid';
 
 const ArtistGuide = () => {
   return (
-    <div className="flex flex-col overflow-hidden items-stretch">
+    <div className="flex flex-col items-stretch">
       <Hero />
       <ArticleGrid />
     </div>
