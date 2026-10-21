@@ -1,4 +1,4 @@
-const API_BASE = "https://api.asrapa.com";
+import { api } from "@/lib/api";
 
 export type SpotlightArtist = {
   id: string;
@@ -78,27 +78,22 @@ export function artistDisplayName(artist: SpotlightArtist): string {
 }
 
 export async function fetchLandingSpotlight(): Promise<LandingSpotlight> {
-  const paths = ["/api/v1/settings/landing-spotlight", "/api/v1/settings/trending-now"];
+  // Passe par src/lib/api.ts (VITE_API_BASE_URL) ; "trending-now" reste en secours.
+  const paths = ["landing-spotlight", "trending-now"];
 
-  let lastError = "Landing spotlight request failed";
+  let lastError: unknown = new Error("Landing spotlight request failed");
 
   for (const path of paths) {
-    const res = await fetch(`${API_BASE}${path}`, {
-      headers: { Accept: "application/json" },
-    });
-
-    const json = (await res.json().catch(() => null)) as
-      LandingSpotlightResponse | { status?: string; message?: string } | null;
-
-    if (res.ok && json && json.status === "success" && "data" in json && json.data?.currentTrack) {
-      return json.data;
+    try {
+      const json = (await api.getPublicSettings<LandingSpotlight>(path)) as LandingSpotlightResponse;
+      if (json && json.status === "success" && json.data?.currentTrack) {
+        return json.data;
+      }
+      lastError = new Error("Landing spotlight: empty response");
+    } catch (error) {
+      lastError = error;
     }
-
-    lastError =
-      json && "message" in json && json.message
-        ? json.message
-        : `Landing spotlight request failed (${res.status})`;
   }
 
-  throw new Error(lastError);
+  throw lastError instanceof Error ? lastError : new Error("Landing spotlight request failed");
 }

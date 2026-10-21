@@ -1,90 +1,99 @@
-import React from 'react';
-import { Menu } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ROUTES } from '@/constants/routes';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { btnRed, btnRedSmall, container } from '@/components/site/styles';
 import logo from '../assets/images/asrapa-logo-white.png';
+
+type NavItem = { labelKey: string; to: string; hash?: string };
+
+const NAV_ITEMS: NavItem[] = [
+  { labelKey: 'site.nav.pricing', to: ROUTES.PRICES },
+  { labelKey: 'site.nav.howItWorks', to: ROUTES.HOME, hash: 'fonctionnement' },
+  { labelKey: 'site.nav.artistGuide', to: ROUTES.ARTIST_GUIDE },
+  { labelKey: 'site.nav.about', to: ROUTES.ABOUT_US },
+  { labelKey: 'site.nav.advertising', to: ROUTES.ADVERTISING },
+];
+
+const desktopLink =
+  'rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-text-2 no-underline transition-colors hover:bg-surface-2 hover:text-white aria-[current=page]:text-white aria-[current=page]:shadow-[inset_0_-2px_0_hsl(var(--primary))]';
+const mobileLink =
+  'block border-b border-line px-1 py-3.5 text-lg font-medium text-white no-underline aria-[current=page]:text-primary';
 
 const Header = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const [open, setOpen] = useState(false);
 
-  const navigationItems = [
-    { labelKey: 'nav.aboutUs', href: ROUTES.ABOUT_US },
-    { labelKey: 'nav.prices', href: ROUTES.PRICES },
-    { labelKey: 'nav.registration', href: ROUTES.REGISTRATION },
-    { labelKey: 'nav.artistGuide', href: ROUTES.ARTIST_GUIDE },
-    { labelKey: 'nav.advertising', href: ROUTES.ADVERTISING },
-  ];
+  // Ferme le menu mobile à chaque changement de page ou d'ancre.
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.hash]);
 
-  const isActiveRoute = (path: string) => location.pathname === path;
+  const renderLink = (item: NavItem, className: string) =>
+    item.hash ? (
+      <Link key={item.labelKey} to={{ pathname: item.to, hash: `#${item.hash}` }} className={className}>
+        {t(item.labelKey)}
+      </Link>
+    ) : (
+      <NavLink key={item.labelKey} to={item.to} end className={className}>
+        {t(item.labelKey)}
+      </NavLink>
+    );
 
   return (
-    <header className="relative justify-center items-center bg-black flex w-full flex-col text-white tracking-[0.13px] leading-none px-2.5 py-12 max-md:max-w-full">
-      <div className="flex w-[1347px] max-w-full items-center gap-[40px_100px] justify-between flex-wrap">
-        <Link to={ROUTES.HOME}>
-          <img
-            src={logo}
-            alt={t('footer.logoAlt', { brand: t('brand') })}
-            className="aspect-[4.59] object-contain w-[200px] self-stretch shrink-0 my-auto cursor-pointer hover:opacity-80 transition-opacity"
-          />
+    <header className="sticky top-0 z-50 border-b border-line bg-black/90 backdrop-blur-md">
+      <div className={`${container} flex h-[68px] items-center gap-4`}>
+        <Link to={ROUTES.HOME} className="flex shrink-0 items-center" aria-label={t('site.nav.home')}>
+          <img src={logo} alt={t('brand')} className="h-[46px] w-auto" />
         </Link>
-        
-        {/* Desktop Navigation */}
-        <nav className="self-stretch hidden lg:flex min-w-60 flex-col items-center justify-center my-auto max-md:max-w-full">
-          <div className="flex items-center gap-6 flex-wrap max-md:max-w-full">
-            {navigationItems.map((item) => (
-              <Link
-                key={item.labelKey}
-                to={item.href}
-                className={`self-stretch flex items-center gap-2.5 my-auto p-2.5 text-xl font-bold transition-colors hover:text-[#F6C874] ${
-                  isActiveRoute(item.href)
-                    ? 'border-b-2 border-b-[#FF0000] border-solid text-white'
-                    : ''
-                }`}
-              >
-                <span className="self-stretch my-auto">{t(item.labelKey)}</span>
-              </Link>
-            ))}
-            <div className="ml-2 pl-4 border-l border-white/20">
-              <LanguageSwitcher />
-            </div>
-          </div>
+
+        <nav className="ml-6 hidden gap-1 lg:flex" aria-label={t('site.nav.main')}>
+          {NAV_ITEMS.map((item) => renderLink(item, desktopLink))}
         </nav>
 
-        {/* Mobile Navigation */}
-        <div className="lg:hidden flex items-center gap-3">
-          <LanguageSwitcher variant="compact" />
-          <Sheet>
-            <SheetTrigger asChild>
-              <button
-                className="p-2 text-white hover:text-[#F6C874] transition-colors"
-                aria-label="Open navigation menu"
-              >
-                <Menu size={24} />
-              </button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] bg-black border-white/10">
-              <div className="flex flex-col gap-6 mt-8">
-                <nav className="flex flex-col gap-4">
-                  {navigationItems.map((item) => (
-                    <Link
-                      key={item.labelKey}
-                      to={item.href}
-                      className={`block p-3 text-xl font-bold text-white transition-colors hover:text-[#F6C874] ${
-                        isActiveRoute(item.href) ? 'border-l-4 border-[#FF0000] bg-white/5' : ''
-                      }`}
-                    >
-                      {t(item.labelKey)}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-            </SheetContent>
-          </Sheet>
+        <div className="ml-auto flex items-center gap-2">
+          <div className="hidden lg:block">
+            <LanguageSwitcher />
+          </div>
+          <NavLink
+            to={ROUTES.LOGIN}
+            className="hidden px-3 py-2 text-[0.9375rem] font-medium text-white no-underline hover:underline lg:inline-block"
+          >
+            {t('site.nav.login')}
+          </NavLink>
+          <Link to={ROUTES.REGISTRATION} className={`${btnRedSmall} max-[359px]:hidden`}>
+            {t('site.nav.signup')}
+          </Link>
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-[10px] border border-line text-white lg:hidden"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? t('site.nav.closeMenu') : t('site.nav.openMenu')}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-[22px]" /> : <Menu className="size-[22px]" />}
+          </button>
         </div>
+      </div>
+
+      <div
+        id="menu-mobile"
+        className={`${open ? 'block' : 'hidden'} border-t border-line bg-black px-4 pb-6 pt-3 lg:hidden`}
+      >
+        {NAV_ITEMS.map((item) => renderLink(item, mobileLink))}
+        <NavLink to={ROUTES.LOGIN} className={mobileLink}>
+          {t('site.nav.login')}
+        </NavLink>
+        <div className="pt-4">
+          <LanguageSwitcher variant="compact" />
+        </div>
+        <Link to={ROUTES.REGISTRATION} className={`${btnRed} mt-4 w-full`}>
+          {t('site.nav.signupArtist')}
+        </Link>
       </div>
     </header>
   );

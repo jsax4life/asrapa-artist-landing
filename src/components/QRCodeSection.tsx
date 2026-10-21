@@ -2,13 +2,17 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { QRCodeSVG } from 'qrcode.react';
 import asraPaIconMark from '@/assets/images/asrapa-icon-mark.png';
+import { APP_PUBLIEE, PLAY_STORE_URL } from '@/config/app';
 
 /** Lien direct vers la fiche Play Store, la plateforme dominante au Tchad. */
-const APP_DOWNLOAD_URL = 'https://play.google.com/store/apps/details?id=com.asrapa.music';
+const APP_DOWNLOAD_URL = PLAY_STORE_URL;
 
 const QRCodeSection: React.FC = () => {
   const { t } = useTranslation();
   const brand = t('brand');
+
+  // Le code QR mène au Play Store : masqué tant que l'application n'est pas publiée.
+  if (!APP_PUBLIEE) return null;
 
   return (
     <section className="w-full py-24 relative flex flex-col items-center justify-center gap-10 bg-black max-sm:py-16 max-sm:px-5">
