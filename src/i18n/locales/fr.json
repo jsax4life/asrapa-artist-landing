@@ -86,7 +86,7 @@
   },
   "home": {
     "sellWorldwide": "Vendez votre musique dans le monde entier",
-    "heroDesc": "Partagez votre son avec des fans partout. {{brand}} permet aux artistes de distribuer leur musique mondialement, d'atteindre de nouveaux publics et de conserver 100 % de leurs revenus. Rejoignez notre communauté et faites entendre votre musique dans le monde entier.",
+    "heroDesc": "Partagez votre son avec des fans partout. {{brand}} permet aux artistes de distribuer leur musique mondialement, d'atteindre de nouveaux publics et de recevoir 65 % des revenus, répartis selon leurs écoutes réelles. Rejoignez notre communauté et faites entendre votre musique dans le monde entier.",
     "getStarted": "Commencer"
   },
   "artistHome": {
@@ -195,7 +195,7 @@
   },
   "signup": {
     "join": "Rejoindre",
-    "tagline": "Vendez votre musique dans le monde entier et conservez 100 % de vos droits.",
+    "tagline": "Vendez votre musique dans le monde entier. 65 % des revenus reviennent aux artistes, répartis selon vos écoutes réelles.",
     "agreeTerms": "J'accepte les conditions de {{brand}}",
     "termsLink": "Conditions générales",
     "alreadyHaveAccount": "Vous avez déjà un compte ?",
@@ -1376,6 +1376,244 @@
       "deletedDescription": "Les paroles pour cette langue ont été supprimées.",
       "languageRequired": "Veuillez choisir un code langue.",
       "plainTextRequired": "Veuillez saisir le texte des paroles."
+    }
+  },
+  "site": {
+    "nav": {
+      "home": "AsraPa, accueil artistes",
+      "main": "Navigation principale",
+      "pricing": "Tarifs",
+      "howItWorks": "Comment ça marche",
+      "artistGuide": "Guide de l'artiste",
+      "about": "À propos",
+      "advertising": "Publicité",
+      "login": "Se connecter",
+      "signup": "Créer mon compte",
+      "signupArtist": "Créer mon compte artiste",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
+    },
+    "footer": {
+      "signature": "Reconnekt Ta Culture.",
+      "tagline": "La plateforme dédiée à la musique tchadienne. Un Son, Une Identité, Un Peuple.",
+      "artists": "Artistes",
+      "company": "AsraPa",
+      "support": "Assistance",
+      "faq": "Questions fréquentes",
+      "whatsapp": "WhatsApp",
+      "terms": "Conditions générales",
+      "facebookAria": "AsraPa sur Facebook",
+      "instagramAria": "AsraPa sur Instagram",
+      "whatsappAria": "AsraPa sur WhatsApp",
+      "appStoreSmall": "Télécharger sur",
+      "appStore": "App Store",
+      "playStoreSmall": "Disponible sur",
+      "playStore": "Google Play",
+      "rights": "© {{year}} AsraPa. Tous droits réservés."
+    },
+    "live": {
+      "title": "AsraPa aujourd'hui",
+      "badge": "En direct",
+      "aria": "AsraPa aujourd'hui, chiffres en direct",
+      "songs": "Titres en ligne",
+      "artists": "Artistes",
+      "cities": "Villes",
+      "trending": "En tendance sur AsraPa"
+    },
+    "home": {
+      "hero": {
+        "eyebrow": "AsraPa pour les artistes",
+        "titleStart": "Votre musique tchadienne,",
+        "titleAccent": "entendue partout.",
+        "lead": "Publiez vos titres sur AsraPa, la plateforme 100 % dédiée à la musique tchadienne. Touchez votre public au Tchad comme dans la diaspora, et suivez vos écoutes et vos revenus depuis votre tableau de bord.",
+        "seePricing": "Voir les tarifs",
+        "proofRevenue": "65 % des revenus reversés aux artistes",
+        "proofPrice": "À partir de 10 000 FCFA par an",
+        "imageAlt": "Artiste souriant, chapeau et lunettes, sur fond rouge"
+      },
+      "figures": {
+        "aria": "AsraPa en chiffres",
+        "revenueValue": "65",
+        "revenueUnit": "%",
+        "revenue": "des revenus de la plateforme reviennent aux artistes, selon leurs écoutes réelles.",
+        "priceValue": "10 000",
+        "priceUnit": "FCFA",
+        "price": "pour publier un titre pendant un an. Pas de frais surprise.",
+        "localValue": "100",
+        "localUnit": "%",
+        "local": "musique tchadienne, au pays comme dans la diaspora."
+      },
+      "benefits": {
+        "eyebrow": "Pourquoi AsraPa",
+        "title": "Une plateforme pensée pour les artistes tchadiens.",
+        "lead": "Votre musique a une place à part. AsraPa lui donne un espace, un public et des revenus.",
+        "revenueTitle": "Vos écoutes deviennent des revenus",
+        "revenueBody": "Une plus grande part de chaque écoute va directement au créateur. Les revenus sont répartis selon vos écoutes réelles.",
+        "revenueFigure": "65 %",
+        "revenueFigureLabel": "des revenus nets reversés aux artistes.",
+        "statsTitle": "Vos statistiques en direct",
+        "statsBody": "Écoutes, auditeurs, tendances : suivez la vie de chaque titre depuis votre tableau de bord.",
+        "diasporaTitle": "Au Tchad et dans la diaspora",
+        "diasporaBody": "Vos fans vous retrouvent où qu'ils soient, de N'Djamena à l'étranger.",
+        "fastTitle": "Une écoute qui démarre vite",
+        "fastBody": "Une diffusion pensée pour les réseaux africains : la lecture démarre immédiatement.",
+        "lyricsTitle": "Vos paroles, vos événements",
+        "lyricsBody": "Ajoutez les paroles de vos chansons et annoncez vos concerts directement à votre public."
+      },
+      "steps": {
+        "eyebrow": "Comment ça marche",
+        "title": "Publiez en trois étapes.",
+        "items": [
+          {
+            "title": "Créez votre compte artiste",
+            "body": "Votre nom de scène, votre photo, vos réseaux. En tant qu'artiste indépendant ou au nom de votre label."
+          },
+          {
+            "title": "Choisissez et envoyez",
+            "body": "Titre, EP ou album : choisissez le format, réglez le tarif correspondant et envoyez vos fichiers."
+          },
+          {
+            "title": "Suivez vos écoutes",
+            "body": "Votre musique est en ligne. Suivez vos écoutes, votre audience et vos revenus depuis votre tableau de bord."
+          }
+        ]
+      },
+      "dashboard": {
+        "eyebrow": "Votre tableau de bord",
+        "title": "Tout votre parcours, au même endroit.",
+        "points": [
+          {
+            "title": "Écoutes et auditeurs",
+            "body": "suivez la vie de vos titres."
+          },
+          {
+            "title": "Audience",
+            "body": "découvrez qui écoute votre musique."
+          },
+          {
+            "title": "Bibliothèque",
+            "body": "gérez vos singles, EP et albums."
+          },
+          {
+            "title": "Paroles",
+            "body": "ajoutez et synchronisez les paroles de vos chansons."
+          },
+          {
+            "title": "Événements",
+            "body": "annoncez vos concerts et tournées."
+          }
+        ],
+        "panelTitle": "Votre tableau de bord",
+        "panelBadge": "Espace artiste",
+        "panelAria": "Les espaces du tableau de bord artiste",
+        "modules": [
+          {
+            "title": "Analytique",
+            "body": "Écoutes, auditeurs et revenus."
+          },
+          {
+            "title": "Bibliothèque musicale",
+            "body": "Vos singles et albums."
+          },
+          {
+            "title": "Téléverser",
+            "body": "Ajoutez un nouveau morceau."
+          },
+          {
+            "title": "Audience",
+            "body": "Qui écoute votre musique."
+          },
+          {
+            "title": "Tendances",
+            "body": "Ce qui monte sur AsraPa."
+          },
+          {
+            "title": "Événements",
+            "body": "Vos concerts et tournées."
+          }
+        ]
+      },
+      "pricing": {
+        "eyebrow": "Tarifs",
+        "title": "Un tarif simple, selon ce que vous publiez.",
+        "lead": "Pas d'abonnement caché, pas de frais surprise. Le tarif est annuel.",
+        "sameForLabels": "Même tarif pour les artistes indépendants et les artistes labellisés. Avec un label, le compte est créé au nom du label ou du titulaire des droits.",
+        "perYear": "FCFA / an",
+        "plans": [
+          {
+            "name": "Titre",
+            "desc": "Un single, pour lancer un nouveau son.",
+            "amount": "10 000",
+            "online": "1 titre en ligne pendant un an",
+            "cta": "Publier un titre"
+          },
+          {
+            "name": "EP",
+            "desc": "Quelques titres pour installer votre univers.",
+            "amount": "15 000",
+            "online": "Votre EP en ligne pendant un an",
+            "cta": "Publier un EP"
+          },
+          {
+            "name": "Album",
+            "desc": "Votre projet complet, réuni au même endroit.",
+            "amount": "25 000",
+            "online": "Votre album en ligne pendant un an",
+            "cta": "Publier un album"
+          }
+        ],
+        "featureStats": "Statistiques d'écoute",
+        "featureRevenue": "Revenus selon vos écoutes",
+        "otherTitle": "Podcasts, sketchs et émissions"
+      },
+      "testimonials": {
+        "eyebrow": "Ils sont sur AsraPa"
+      },
+      "faq": {
+        "eyebrow": "Questions fréquentes",
+        "title": "Vous vous posez des questions ?",
+        "lead": "Notre équipe vous répond aussi sur WhatsApp, au +235 87 50 91 91.",
+        "items": [
+          {
+            "q": "Combien coûte la publication de ma musique ?",
+            "a": "10 000 FCFA par an pour un titre, 15 000 FCFA pour un EP et 25 000 FCFA pour un album. Les podcasts et sketchs coûtent 10 000 FCFA par épisode. Les émissions radio sont sur devis."
+          },
+          {
+            "q": "Comment suis-je rémunéré ?",
+            "a": "65 % du revenu net de la plateforme est reversé aux artistes. Votre part dépend de vos écoutes : plus vos titres sont écoutés, plus votre part est grande."
+          },
+          {
+            "q": "Je travaille avec un label. Est-ce différent ?",
+            "a": "Le tarif est le même. Le compte est créé au nom du label ou du titulaire des droits, et vous renseignez les informations du label à l'inscription."
+          },
+          {
+            "q": "Comment suivre mes écoutes ?",
+            "a": "Dès la mise en ligne, votre tableau de bord affiche vos écoutes, vos auditeurs mensuels, votre audience et vos tendances."
+          }
+        ],
+        "termsLink": "Lire les conditions générales"
+      },
+      "finalCta": {
+        "title": "Votre prochain titre mérite d'être entendu.",
+        "body": "Créez votre compte artiste et faites entendre votre musique au Tchad comme dans la diaspora.",
+        "question": "Une question ?",
+        "whatsapp": "Écrivez-nous sur WhatsApp"
+      }
+    },
+    "about": {
+      "signature": "Reconnekt Ta Culture",
+      "missionTitle": "Notre mission",
+      "mission2Value": "65 %",
+      "mission2Rest": "des revenus reviennent aux artistes, répartis selon vos écoutes réelles.",
+      "mission3": "Notre musique mérite d'être écoutée, valorisée et transmise.",
+      "statsTitle": "AsraPa en chiffres",
+      "songs": "Titres",
+      "artists": "Artistes",
+      "cities": "Villes",
+      "live": "En direct"
+    },
+    "guide": {
+      "close": "Fermer"
     }
   }
 }
