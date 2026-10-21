@@ -87,7 +87,7 @@ const Prices = () => {
                 onClick={() => setActiveTier(tier.id)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                   activeTier === tier.id
-                    ? 'bg-[#FF0000] text-white'
+                    ? 'bg-primary-strong text-white'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -138,7 +138,7 @@ const Prices = () => {
 
                 <Link
                   to={ROUTES.REGISTRATION}
-                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#FF0000] py-3.5 font-bold text-white transition-colors hover:bg-[#a00404]"
+                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-primary-strong py-3.5 font-bold text-white transition-colors hover:bg-[hsl(0_100%_33%)]"
                 >
                   <Check className="size-4" />
                   {t('pricesPage.createAccountCta')}
