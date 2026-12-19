@@ -106,7 +106,7 @@ const KeyFigures = () => {
             key={figure.value}
             className="border-b border-line py-7 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:py-10 md:first:pl-0 md:last:border-r-0"
           >
-            <b className="block whitespace-nowrap font-display text-[clamp(2.25rem,8vw,3rem)] font-black leading-none [font-stretch:112%]">
+            <b className="block whitespace-nowrap font-display text-[clamp(2.25rem,8vw,3rem)] font-black leading-none md:text-[clamp(1.5rem,3.4vw,3rem)] [font-stretch:112%]">
               {figure.value}
               <span className="text-[0.5em] font-extrabold text-text-2">&nbsp;{figure.unit}</span>
             </b>
