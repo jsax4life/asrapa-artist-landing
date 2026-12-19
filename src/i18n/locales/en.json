@@ -86,7 +86,7 @@
   },
   "home": {
     "sellWorldwide": "Sell your music to the whole world",
-    "heroDesc": "Share your sound with fans everywhere. {{brand}} empowers artists to distribute their music globally, reach new audiences, and keep 100% of their earnings. Join our community and let your music be heard across the world.",
+    "heroDesc": "Share your sound with fans everywhere. {{brand}} empowers artists to distribute their music globally, reach new audiences, and receive 65% of revenue, based on actual listens. Join our community and let your music be heard across the world.",
     "getStarted": "Get Started"
   },
   "artistHome": {
@@ -195,7 +195,7 @@
   },
   "signup": {
     "join": "Join",
-    "tagline": "Sell Your Music Worldwide & Keep 100% Ownership",
+    "tagline": "Sell your music worldwide. 65% of revenue goes to artists, based on actual listens.",
     "agreeTerms": "I Agree to the {{brand}}",
     "termsLink": "Terms & Conditions",
     "alreadyHaveAccount": "Already have an account?",
@@ -590,26 +590,27 @@
     "header": {
       "title": "Music trends"
     },
+    "loading": "Loading trends…",
+    "error": "Trends can't be loaded right now. Please try again later.",
     "stats": {
       "topTrackTitle": "Top trending track",
-      "risingArtistTitle": "Fastest-rising artist",
-      "risingArtistChange": "+200K listeners last week",
+      "topTrackStreamsTitle": "Trending track streams",
+      "topTrackStreamsChange": "Total streams of \"{{title}}\"",
       "trendingGenreTitle": "Trending genre",
-      "trendingGenreChange": "+15% popularity this month",
-      "featuredTalentTitle": "Featured pick",
-      "featuredTalentValue": "New talent in the spotlight",
-      "featuredTalentChange": "Awarded to {{artist}}"
-    },
-    "weeklyTrend": {
-      "title": "Weekly trend",
-      "description": "Streams and listeners over the last 6 weeks.",
-      "weekLabel": "Week {{count}}",
-      "streamsLabel": "Streams",
-      "listenersLabel": "Listeners"
+      "trendingGenreChange_one": "{{count}} track available",
+      "trendingGenreChange_other": "{{count}} tracks available",
+      "featuredArtistTitle": "Featured artist",
+      "featuredArtistChange_one": "{{count}} fan",
+      "featuredArtistChange_other": "{{count}} fans"
     },
     "trendingNow": {
       "title": "Trending right now",
-      "description": "Discover the most-streamed tracks right now."
+      "description": "The most-streamed track on AsraPa and its related collections.",
+      "empty": "No trends to show right now.",
+      "albumLabel_one": "Album · {{count}} track",
+      "albumLabel_other": "Album · {{count}} tracks",
+      "genreLabel_one": "Genre · {{count}} track",
+      "genreLabel_other": "Genre · {{count}} tracks"
     }
   },
   "musicLibraryPage": {
@@ -1375,6 +1376,244 @@
       "deletedDescription": "Lyrics for this language were removed.",
       "languageRequired": "Please choose a language code.",
       "plainTextRequired": "Please enter lyrics text."
+    }
+  },
+  "site": {
+    "nav": {
+      "home": "AsraPa, artist home",
+      "main": "Main navigation",
+      "pricing": "Pricing",
+      "howItWorks": "How it works",
+      "artistGuide": "Artist guide",
+      "about": "About",
+      "advertising": "Advertising",
+      "login": "Log in",
+      "signup": "Create my account",
+      "signupArtist": "Create my artist account",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "footer": {
+      "signature": "Reconnekt Ta Culture.",
+      "tagline": "The platform dedicated to Chadian music. One Sound, One Identity, One People.",
+      "artists": "Artists",
+      "company": "AsraPa",
+      "support": "Support",
+      "faq": "FAQ",
+      "whatsapp": "WhatsApp",
+      "terms": "Terms and conditions",
+      "facebookAria": "AsraPa on Facebook",
+      "instagramAria": "AsraPa on Instagram",
+      "whatsappAria": "AsraPa on WhatsApp",
+      "appStoreSmall": "Download on the",
+      "appStore": "App Store",
+      "playStoreSmall": "Get it on",
+      "playStore": "Google Play",
+      "rights": "© {{year}} AsraPa. All rights reserved."
+    },
+    "live": {
+      "title": "AsraPa today",
+      "badge": "Live",
+      "aria": "AsraPa today, live figures",
+      "songs": "Tracks online",
+      "artists": "Artists",
+      "cities": "Cities",
+      "trending": "Trending on AsraPa"
+    },
+    "home": {
+      "hero": {
+        "eyebrow": "AsraPa for artists",
+        "titleStart": "Your Chadian music,",
+        "titleAccent": "heard everywhere.",
+        "lead": "Release your tracks on AsraPa, the platform 100% dedicated to Chadian music. Reach your audience in Chad and across the diaspora, and follow your streams and earnings from your dashboard.",
+        "seePricing": "See pricing",
+        "proofRevenue": "65% of revenue goes to artists",
+        "proofPrice": "From 10,000 FCFA per year",
+        "imageAlt": "Smiling artist with hat and glasses on a red background"
+      },
+      "figures": {
+        "aria": "AsraPa in figures",
+        "revenueValue": "65",
+        "revenueUnit": "%",
+        "revenue": "of the platform's revenue goes to artists, based on actual listens.",
+        "priceValue": "10,000",
+        "priceUnit": "FCFA",
+        "price": "to release a track for one year. No surprise fees.",
+        "localValue": "100",
+        "localUnit": "%",
+        "local": "Chadian music, at home and across the diaspora."
+      },
+      "benefits": {
+        "eyebrow": "Why AsraPa",
+        "title": "A platform built for Chadian artists.",
+        "lead": "Your music is one of a kind. AsraPa gives it a space, an audience and an income.",
+        "revenueTitle": "Your streams become income",
+        "revenueBody": "A bigger share of every stream goes straight to the creator. Revenue is split according to your actual listens.",
+        "revenueFigure": "65%",
+        "revenueFigureLabel": "of net revenue goes to artists.",
+        "statsTitle": "Your stats, live",
+        "statsBody": "Streams, listeners, trends: follow each track from your dashboard.",
+        "diasporaTitle": "In Chad and across the diaspora",
+        "diasporaBody": "Your fans find you wherever they are, from N'Djamena to abroad.",
+        "fastTitle": "Playback that starts fast",
+        "fastBody": "Streaming built for African networks: playback starts instantly.",
+        "lyricsTitle": "Your lyrics, your events",
+        "lyricsBody": "Add your song lyrics and announce your concerts directly to your audience."
+      },
+      "steps": {
+        "eyebrow": "How it works",
+        "title": "Release in three steps.",
+        "items": [
+          {
+            "title": "Create your artist account",
+            "body": "Your stage name, your photo, your socials. As an independent artist or on behalf of your label."
+          },
+          {
+            "title": "Choose and upload",
+            "body": "Track, EP or album: choose the format, pay the matching price and upload your files."
+          },
+          {
+            "title": "Follow your streams",
+            "body": "Your music is online. Follow your streams, your audience and your earnings from your dashboard."
+          }
+        ]
+      },
+      "dashboard": {
+        "eyebrow": "Your dashboard",
+        "title": "Your whole journey, in one place.",
+        "points": [
+          {
+            "title": "Streams and listeners",
+            "body": "follow how your tracks are doing."
+          },
+          {
+            "title": "Audience",
+            "body": "find out who listens to your music."
+          },
+          {
+            "title": "Library",
+            "body": "manage your singles, EPs and albums."
+          },
+          {
+            "title": "Lyrics",
+            "body": "add and sync your song lyrics."
+          },
+          {
+            "title": "Events",
+            "body": "announce your concerts and tours."
+          }
+        ],
+        "panelTitle": "Your dashboard",
+        "panelBadge": "Artist space",
+        "panelAria": "Sections of the artist dashboard",
+        "modules": [
+          {
+            "title": "Analytics",
+            "body": "Streams, listeners and earnings."
+          },
+          {
+            "title": "Music library",
+            "body": "Your singles and albums."
+          },
+          {
+            "title": "Upload",
+            "body": "Add a new track."
+          },
+          {
+            "title": "Audience",
+            "body": "Who listens to your music."
+          },
+          {
+            "title": "Trends",
+            "body": "What's rising on AsraPa."
+          },
+          {
+            "title": "Events",
+            "body": "Your concerts and tours."
+          }
+        ]
+      },
+      "pricing": {
+        "eyebrow": "Pricing",
+        "title": "Simple pricing, based on what you release.",
+        "lead": "No hidden subscription, no surprise fees. Prices are per year.",
+        "sameForLabels": "Same price for independent and label artists. With a label, the account is created in the name of the label or the rights holder.",
+        "perYear": "FCFA / year",
+        "plans": [
+          {
+            "name": "Track",
+            "desc": "A single, to launch a new sound.",
+            "amount": "10,000",
+            "online": "1 track online for one year",
+            "cta": "Release a track"
+          },
+          {
+            "name": "EP",
+            "desc": "A few tracks to set up your world.",
+            "amount": "15,000",
+            "online": "Your EP online for one year",
+            "cta": "Release an EP"
+          },
+          {
+            "name": "Album",
+            "desc": "Your full project, all in one place.",
+            "amount": "25,000",
+            "online": "Your album online for one year",
+            "cta": "Release an album"
+          }
+        ],
+        "featureStats": "Streaming stats",
+        "featureRevenue": "Earnings based on your streams",
+        "otherTitle": "Podcasts, sketches and shows"
+      },
+      "testimonials": {
+        "eyebrow": "They're on AsraPa"
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Got questions?",
+        "lead": "Our team also answers on WhatsApp, at +235 87 50 91 91.",
+        "items": [
+          {
+            "q": "How much does it cost to release my music?",
+            "a": "10,000 FCFA per year for a track, 15,000 FCFA for an EP and 25,000 FCFA for an album. Podcasts and sketches cost 10,000 FCFA per episode. Radio shows are quoted on request."
+          },
+          {
+            "q": "How do I get paid?",
+            "a": "65% of the platform's net revenue goes to artists. Your share depends on your streams: the more your tracks are played, the bigger your share."
+          },
+          {
+            "q": "I work with a label. Is it different?",
+            "a": "The price is the same. The account is created in the name of the label or the rights holder, and you fill in the label details when signing up."
+          },
+          {
+            "q": "How do I follow my streams?",
+            "a": "As soon as your music is online, your dashboard shows your streams, monthly listeners, audience and trends."
+          }
+        ],
+        "termsLink": "Read the terms and conditions"
+      },
+      "finalCta": {
+        "title": "Your next track deserves to be heard.",
+        "body": "Create your artist account and let your music be heard in Chad and across the diaspora.",
+        "question": "Any questions?",
+        "whatsapp": "Message us on WhatsApp"
+      }
+    },
+    "about": {
+      "signature": "Reconnekt Ta Culture",
+      "missionTitle": "Our mission",
+      "mission2Value": "65%",
+      "mission2Rest": "of revenue goes to artists, based on actual listens.",
+      "mission3": "Our music deserves to be heard, valued and passed on.",
+      "statsTitle": "AsraPa in figures",
+      "songs": "Tracks",
+      "artists": "Artists",
+      "cities": "Cities",
+      "live": "Live"
+    },
+    "guide": {
+      "close": "Close"
     }
   }
 }

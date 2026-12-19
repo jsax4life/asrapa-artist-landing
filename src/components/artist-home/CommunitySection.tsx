@@ -1,77 +1,59 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArtistCard } from './ArtistCard';
+import { container, eyebrow, section, sectionTitle } from '@/components/site/styles';
 import ramajiPhoto from '@/assets/images/testimonial-ramaji.jpg';
 import rockyPhoto from '@/assets/images/testimonial-rocky.jpg';
 import ghisBeatPhoto from '@/assets/images/testimonial-ghis-beat.jpg';
 import deboraPhoto from '@/assets/images/testimonial-debora.jpg';
 
+/** Témoignages : citations toujours visibles (plus de dépendance au survol, lisibles au toucher). */
 export const CommunitySection: React.FC = () => {
   const { t } = useTranslation();
-  const [activeId, setActiveId] = useState<number | null>(null);
 
   const artists = [
-    {
-      id: 1,
-      name: 'Ramaji',
-      role: t('community.artists.ramaji.role'),
-      imageUrl: ramajiPhoto,
-      imageAlt: t('community.artists.ramaji.imageAlt'),
-      quote: t('community.artists.ramaji.quote'),
-    },
-    {
-      id: 2,
-      name: 'Rocky La Citadelle',
-      role: t('community.artists.rocky.role'),
-      imageUrl: rockyPhoto,
-      imageAlt: t('community.artists.rocky.imageAlt'),
-      quote: t('community.artists.rocky.quote'),
-    },
-    {
-      id: 3,
-      name: 'Ghis Beat',
-      role: t('community.artists.ghisBeat.role'),
-      imageUrl: ghisBeatPhoto,
-      imageAlt: t('community.artists.ghisBeat.imageAlt'),
-      quote: t('community.artists.ghisBeat.quote'),
-    },
-    {
-      id: 4,
-      name: 'Debora Edih Ngaba',
-      role: t('community.artists.debora.role'),
-      imageUrl: deboraPhoto,
-      imageAlt: t('community.artists.debora.imageAlt'),
-      quote: t('community.artists.debora.quote'),
-    },
+    { id: 'ramaji', name: 'Ramaji', photo: ramajiPhoto, wide: true },
+    { id: 'rocky', name: 'Rocky La Citadelle', photo: rockyPhoto, wide: false },
+    { id: 'ghisBeat', name: 'Ghis Beat', photo: ghisBeatPhoto, wide: false },
+    { id: 'debora', name: 'Debora Edih Ngaba', photo: deboraPhoto, wide: true },
   ];
 
   return (
-    <section className="w-full max-w-[1482px] min-h-[523px] shrink-0 relative mt-[10px] mb-8 lg:mb-20 mx-auto px-2 sm:px-4">
-      <header className="w-full flex justify-center items-center pt-4 pb-2">
-        <h2 className="font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-tight text-center max-w-full">
+    <section className={`${section} border-y border-line bg-surface`} aria-labelledby="titre-temoignages">
+      <div className={container}>
+        <p className={eyebrow}>{t('site.home.testimonials.eyebrow')}</p>
+        <h2 id="titre-temoignages" className={sectionTitle}>
           {t('community.title')}
         </h2>
-      </header>
-
-      <div
-        className="flex flex-wrap justify-center gap-6 sm:gap-8 py-6"
-        role="region"
-        aria-label={t('community.showcaseAria')}
-      >
-        {artists.map((artist) => (
-          <ArtistCard
-            key={artist.id}
-            name={artist.name}
-            role={artist.role}
-            quote={artist.quote}
-            imageUrl={artist.imageUrl}
-            imageAlt={artist.imageAlt}
-            isActive={activeId === artist.id}
-            isDimmed={activeId !== null && activeId !== artist.id}
-            onHover={() => setActiveId(artist.id)}
-            onLeave={() => setActiveId(null)}
-          />
-        ))}
+        <div className="mt-10 grid gap-3 md:grid-cols-2 md:gap-4" role="region" aria-label={t('community.showcaseAria')}>
+          {artists.map((artist) => (
+            <figure
+              key={artist.id}
+              className={`m-0 flex flex-col gap-5 rounded-2xl border border-line bg-black p-6 ${artist.wide ? 'min-[1100px]:col-span-2' : ''}`}
+            >
+              <blockquote
+                className={`m-0 leading-relaxed ${artist.wide ? 'text-[1.0625rem] min-[1100px]:text-xl' : 'text-[1.0625rem]'}`}
+              >
+                <span className="font-bold text-primary" aria-hidden="true">«&nbsp;</span>
+                {t(`community.artists.${artist.id}.quote`)}
+                <span className="font-bold text-primary" aria-hidden="true">&nbsp;»</span>
+              </blockquote>
+              <figcaption className="mt-auto flex items-center gap-3">
+                <img
+                  src={artist.photo}
+                  alt={t(`community.artists.${artist.id}.imageAlt`)}
+                  className="size-[52px] flex-none rounded-full bg-surface-2 object-cover"
+                  loading="lazy"
+                />
+                <span>
+                  <b className="block">{artist.name}</b>
+                  <small className="text-xs font-bold uppercase tracking-[0.1em] text-primary">
+                    {t(`community.artists.${artist.id}.role`)}
+                  </small>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

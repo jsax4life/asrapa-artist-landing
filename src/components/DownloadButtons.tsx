@@ -1,18 +1,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.asrapa.music';
-const APP_STORE_URL = 'https://apps.apple.com/app/asrapa-music';
-
-function getStoreUrl(userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
-  const ua = userAgent.toLowerCase();
-  if (/iphone|ipad|ipod|mac os x|macintosh/.test(ua)) return APP_STORE_URL;
-  return PLAY_STORE_URL;
-}
+import { APP_PUBLIEE, APP_STORE_URL, PLAY_STORE_URL, getStoreUrl } from '@/config/app';
 
 const DownloadButtons: React.FC = () => {
   const { t } = useTranslation();
   const brand = t('brand');
+
+  // Application pas encore publiée : rien ne pointe vers les stores (voir config/app.ts).
+  if (!APP_PUBLIEE) return null;
 
   const handleDownloadClick = () => {
     window.open(getStoreUrl(), '_blank', 'noopener,noreferrer');

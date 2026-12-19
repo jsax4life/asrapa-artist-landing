@@ -567,6 +567,14 @@ apiClient.interceptors.response.use(
   }
 );
 
+/** Chiffres publics de la plateforme (GET /settings/landing-stats, cache serveur de 5 min). */
+export interface LandingStats {
+  songs: number;
+  artists: number;
+  listeners: number;
+  cities: number;
+}
+
 export const api = {
   async signupArtist(data: ArtistSignupData): Promise<AuthSuccessResponse> {
     try {
@@ -1485,6 +1493,26 @@ export const api = {
         0
       );
     }
+  },
+
+  /** Route publique, sans authentification. */
+  async getLandingStats(): Promise<LandingStats> {
+    const response: AxiosResponse<ApiResponse<LandingStats>> = await apiClient.get('/settings/landing-stats');
+    const data = response.data?.data;
+    if (
+      response.data?.status !== 'success' ||
+      !data ||
+      !['songs', 'artists', 'cities'].every((key) => typeof data[key as keyof LandingStats] === 'number')
+    ) {
+      throw new ApiError('Chiffres indisponibles.', response.status);
+    }
+    return data;
+  },
+
+  /** Route publique, sans authentification. Renvoie la réponse brute ; voir lib/landing-spotlight.ts. */
+  async getPublicSettings<T>(path: string): Promise<ApiResponse<T>> {
+    const response: AxiosResponse<ApiResponse<T>> = await apiClient.get(`/settings/${path}`);
+    return response.data;
   },
 
   async deleteSongLyrics(songId: string, language: string): Promise<void> {

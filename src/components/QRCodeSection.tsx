@@ -11,12 +11,10 @@ const QRCodeSection: React.FC = () => {
   const brand = t('brand');
 
   return (
-    <section className="w-full py-24 relative flex flex-col items-center justify-center gap-10 bg-black max-sm:py-16 max-sm:px-5">
-      <header className="w-full flex justify-center">
-        <h2 className="w-[900px] max-w-full text-white text-center text-5xl font-bold leading-[60px] tracking-[0.5px] m-0 max-md:text-4xl max-md:leading-[48px] max-md:px-5 max-sm:text-[32px] max-sm:leading-10">
-          {t('about.scanDownload', { brand })}
-        </h2>
-      </header>
+    <section className="flex flex-col items-center gap-10 border-t border-line bg-black px-5 py-[clamp(72px,12vh,140px)] text-center">
+      <h2 className="max-w-[18ch] font-display text-[clamp(1.75rem,5vw,3.25rem)] font-black leading-[1.08] tracking-[-0.02em] text-white">
+        {t('about.scanDownload', { brand })}
+      </h2>
 
       <div className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(255,0,0,0.2)]">
         <QRCodeSVG

@@ -12,6 +12,7 @@ export default {
 	theme: {
 		fontFamily: {
 			sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+			display: ['Archivo', 'Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 		},
 		container: {
 			center: true,
@@ -29,8 +30,16 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					strong: 'hsl(var(--primary-strong))'
 				},
+				surface: {
+					DEFAULT: 'hsl(var(--surface))',
+					2: 'hsl(var(--surface-2))'
+				},
+				line: 'hsl(var(--line))',
+				'text-2': 'hsl(var(--text-2))',
+				'text-3': 'hsl(var(--text-3))',
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'

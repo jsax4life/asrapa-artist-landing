@@ -584,7 +584,7 @@ export const SignUpForm: React.FC = () => {
                     onClick={() => updateFormData('artistType')(type)}
                     className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                       formData.artistType === type
-                        ? 'bg-[#FF0000] text-white'
+                        ? 'bg-primary-strong text-white'
                         : 'text-[#D2D8DA] hover:text-white'
                     }`}
                   >
@@ -658,7 +658,7 @@ export const SignUpForm: React.FC = () => {
                   formData.password === formData.confirmPassword &&
                   validatePassword(formData.password)
                 ? 'bg-green-600 hover:bg-green-700 shadow-lg'
-                : 'bg-[#FF0000] hover:bg-[#E60000] disabled:opacity-50 disabled:cursor-not-allowed'
+                : 'bg-primary-strong hover:bg-[hsl(0_100%_33%)] disabled:opacity-50 disabled:cursor-not-allowed'
             }`}
             disabled={!formData.agreeToTerms || isSigningUp || isCheckingEmail || isCheckingStageName || !cityOk || !whatsappOk || !labelInfoOk || !validatePassword(formData.password) || emailStatus === 'unavailable' || stageNameStatus === 'unavailable' || emailStatus === 'error' || stageNameStatus === 'error'}
           >
