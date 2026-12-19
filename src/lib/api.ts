@@ -2,6 +2,7 @@
 import axios, { AxiosResponse, AxiosError } from 'axios';
 import { authService } from './auth';
 import { mapLyricsList } from './lyrics/mappers';
+import type { ListenStats } from './listen-stats';
 import type { CreateLyricPayload, Lyric, UpdateLyricPayload } from './lyrics/types';
 
 // API service for AsraPa backend
@@ -1513,6 +1514,12 @@ export const api = {
   async getPublicSettings<T>(path: string): Promise<ApiResponse<T>> {
     const response: AxiosResponse<ApiResponse<T>> = await apiClient.get(`/settings/${path}`);
     return response.data;
+  },
+
+  /** Statistiques du journal des écoutes ; voir lib/listen-stats.ts. */
+  async getListenStats(period: string): Promise<ListenStats> {
+    const response: AxiosResponse<ApiResponse<ListenStats>> = await apiClient.get('/artist/analytics/listens', { params: { period } });
+    return response.data.data as ListenStats;
   },
 
   async deleteSongLyrics(songId: string, language: string): Promise<void> {

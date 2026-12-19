@@ -317,16 +317,46 @@
     "legalInfo": {
       "title": "Legal identification of the platform operator",
       "items": [
-        { "label": "Company name:", "text": "SATCHAPRODUCTION (operating the platform under the trade name “ASRAPA”, satchaprodmusic.com)" },
-        { "label": "Legal form:", "text": "Société à Responsabilité Limitée (SARL) — Limited Liability Company" },
-        { "label": "Registered office:", "text": "N'Djamena, Republic of Chad" },
-        { "label": "Date of incorporation:", "text": "December 11, 2018" },
-        { "label": "Legal representative:", "text": "Mr. Djérabé NDIGNGAR" },
-        { "label": "Tax ID (NIF):", "text": "9024706 G" },
-        { "label": "Social security no. (CNPS):", "text": "202007041477" },
-        { "label": "Trade register no. (RCCM):", "text": "TC/NDJ/203 213" },
-        { "label": "Declared corporate purpose (ANIE):", "text": "Audiovisual production and promotion of Chadian artists" },
-        { "label": "Contact:", "text": "87 50 91 91 — infos@asrapa.com — www.asrapa.com" }
+        {
+          "label": "Company name:",
+          "text": "SATCHAPRODUCTION (operating the platform under the trade name “ASRAPA”, satchaprodmusic.com)"
+        },
+        {
+          "label": "Legal form:",
+          "text": "Société à Responsabilité Limitée (SARL) — Limited Liability Company"
+        },
+        {
+          "label": "Registered office:",
+          "text": "N'Djamena, Republic of Chad"
+        },
+        {
+          "label": "Date of incorporation:",
+          "text": "December 11, 2018"
+        },
+        {
+          "label": "Legal representative:",
+          "text": "Mr. Djérabé NDIGNGAR"
+        },
+        {
+          "label": "Tax ID (NIF):",
+          "text": "9024706 G"
+        },
+        {
+          "label": "Social security no. (CNPS):",
+          "text": "202007041477"
+        },
+        {
+          "label": "Trade register no. (RCCM):",
+          "text": "TC/NDJ/203 213"
+        },
+        {
+          "label": "Declared corporate purpose (ANIE):",
+          "text": "Audiovisual production and promotion of Chadian artists"
+        },
+        {
+          "label": "Contact:",
+          "text": "87 50 91 91 — infos@asrapa.com — www.asrapa.com"
+        }
       ]
     },
     "preamble": {
@@ -396,15 +426,33 @@
       },
       "labelledTitle": "a) Signed artists (managed by a production company)",
       "labelledRows": [
-        { "format": "Track (single)", "price": "10,000 FCFA / track / year" },
-        { "format": "EP (up to 5 songs)", "price": "15,000 FCFA / EP / year" },
-        { "format": "Album", "price": "25,000 FCFA / album / year" }
+        {
+          "format": "Track (single)",
+          "price": "10,000 FCFA / track / year"
+        },
+        {
+          "format": "EP (up to 5 songs)",
+          "price": "15,000 FCFA / EP / year"
+        },
+        {
+          "format": "Album",
+          "price": "25,000 FCFA / album / year"
+        }
       ],
       "independentTitle": "b) Independent artists",
       "independentRows": [
-        { "format": "Track (single)", "price": "10,000 FCFA / track / year" },
-        { "format": "EP (up to 5 songs)", "price": "15,000 FCFA / EP / year" },
-        { "format": "Album", "price": "25,000 FCFA / album / year" }
+        {
+          "format": "Track (single)",
+          "price": "10,000 FCFA / track / year"
+        },
+        {
+          "format": "EP (up to 5 songs)",
+          "price": "15,000 FCFA / EP / year"
+        },
+        {
+          "format": "Album",
+          "price": "25,000 FCFA / album / year"
+        }
       ],
       "pricingNote": "6.2 These amounts correspond to fees for publishing and maintaining content on the Platform for a period of one (1) year, renewable. They are due independently of the remuneration provided for in Article 4.2 and are payable prior to the publication of the works concerned."
     },
@@ -433,158 +481,25 @@
       "title": "Artist dashboard"
     },
     "welcome": {
+      "eyebrow": "Artist area",
       "title": "Welcome back, {{name}}",
-      "defaultName": "Artist",
-      "subtitle": "Music artist",
-      "memberSince": "Member since {{date}}",
-      "recently": "recently"
+      "defaultName": "Artist"
     },
-    "stats": {
-      "totalStreams": "Total streams",
-      "monthlyListeners": "Monthly listeners",
-      "releasedTracks": "Released tracks",
-      "growthRate": "Growth rate"
-    },
+    "upload": "Upload a track",
     "recentReleases": {
       "title": "Recent releases",
-      "empty": "No releases yet.",
-      "streams": "{{count}} streams"
-    },
-    "performanceChart": {
-      "title": "Performance overview",
-      "description": "Streams and plays over the last 7 months",
-      "streamsLegend": "Streams",
-      "playsLegend": "Plays",
-      "months": {
-        "jan": "Jan.",
-        "feb": "Feb.",
-        "mar": "Mar.",
-        "apr": "Apr.",
-        "may": "May",
-        "jun": "Jun.",
-        "jul": "Jul."
-      }
-    },
-    "quickActions": {
-      "title": "Quick actions",
-      "comingSoonTitle": "Feature coming soon",
-      "comingSoonDescription": "{{feature}} will be available in an upcoming update.",
-      "uploadTrack": {
-        "title": "Upload a track",
-        "description": "Add a new track to your library"
-      },
-      "viewLibrary": {
-        "title": "View my library",
-        "description": "Manage your singles and albums"
-      },
-      "shareContent": {
-        "title": "Share content",
-        "description": "Promote on social media",
-        "featureName": "Content sharing"
-      },
-      "viewStats": {
-        "title": "View statistics",
-        "description": "Detailed performance analytics"
-      }
+      "empty": "No releases yet."
     }
   },
   "analyticsPage": {
     "header": {
       "title": "Analytics overview"
-    },
-    "chart": {
-      "months": {
-        "jan": "Jan.",
-        "feb": "Feb.",
-        "mar": "Mar.",
-        "apr": "Apr.",
-        "may": "May",
-        "jun": "Jun.",
-        "jul": "Jul."
-      },
-      "revenueLabel": "Revenue",
-      "streamsLabel": "Streams"
-    },
-    "stats": {
-      "totalRevenue": "Total revenue",
-      "totalStreams": "Total streams",
-      "uniqueListeners": "Unique listeners",
-      "pageViews": "Page views"
-    },
-    "performance": {
-      "title": "Overall performance",
-      "description": "Revenue and streams over the last 7 months"
-    },
-    "topContent": {
-      "title": "Most-streamed tracks/albums",
-      "description": "Your most popular content.",
-      "empty": "This detail will be available once you have streams."
-    },
-    "geo": {
-      "title": "Geographic breakdown",
-      "description": "Where your audience is located.",
-      "empty": "Your listener map will appear here at launch."
-    },
-    "demographics": {
-      "title": "Listener demographics",
-      "description": "Age and gender of your audience.",
-      "empty": "These statistics will appear here once you have listeners."
-    },
-    "engagement": {
-      "title": "Engagement metrics",
-      "description": "How listeners interact with your music.",
-      "empty": "Share and favorite data will appear here."
     }
   },
   "audiencePage": {
     "header": {
       "title": "Audience overview"
-    },
-    "stats": {
-      "totalListeners": "Total listeners",
-      "newListeners": "New listeners",
-      "loyalListeners": "Loyal listeners",
-      "engagementRate": "Engagement rate"
-    },
-    "demographics": {
-      "title": "Audience demographics",
-      "description": "Breakdown of your audience by age and gender.",
-      "ageTitle": "Breakdown by age",
-      "genderTitle": "Breakdown by gender",
-      "genderLabels": {
-        "men": "Men",
-        "women": "Women",
-        "other": "Other"
-      }
-    },
-    "geography": {
-      "title": "Geographic breakdown",
-      "description": "Top cities where your music is streamed.",
-      "cities": {
-        "ndjamena": "N'Djamena",
-        "moundou": "Moundou",
-        "sarh": "Sarh",
-        "diasporaFrance": "Diaspora (France)",
-        "diasporaOther": "Diaspora (other countries)"
-      }
-    },
-    "activity": {
-      "title": "Listener activity",
-      "description": "Daily active listeners over the last month.",
-      "dayLabel": "Day {{count}}"
-    },
-    "sources": {
-      "title": "Listener sources",
-      "description": "How listeners discover your music.",
-      "items": {
-        "direct": "Direct",
-        "social": "Social media",
-        "playlists": "Playlists",
-        "search": "Search",
-        "other": "Other"
-      }
-    },
-    "percentLabel": "{{label}}: {{percent}}%"
+    }
   },
   "trendsPage": {
     "header": {
@@ -1009,22 +924,10 @@
     "header": {
       "title": "Your events"
     },
-    "cta": {
-      "title": "Organizing a new event?",
-      "description": "Plan and promote your concerts, tours, or online events.",
-      "button": "Create an event"
-    },
     "list": {
       "title": "All events",
-      "description": "Overview of your upcoming and past events."
-    },
-    "status": {
-      "upcoming": "Upcoming",
-      "live": "Live",
-      "past": "Past",
-      "cancelled": "Cancelled"
-    },
-    "dateTime": "{{date}} at {{time}}"
+      "empty": "No events yet. Adding your concerts and releases is coming soon."
+    }
   },
   "pricesPage": {
     "eyebrow": "Pricing",
@@ -1614,6 +1517,112 @@
     },
     "guide": {
       "close": "Close"
+    }
+  },
+  "artistStats": {
+    "period": {
+      "label": "Period",
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "12m": "12 months"
+    },
+    "notice": {
+      "loading": "Loading your statistics…",
+      "error": "Your statistics cannot be loaded right now. Please try again later.",
+      "soon": "Detailed statistics are coming soon. In the meantime, your total plays are shown on the dashboard.",
+      "locked": "Detailed statistics are included in the artist subscription. Your total plays are still shown on the dashboard.",
+      "empty": "Detailed counting has just started. Your figures will appear with the next plays.",
+      "since": "Plays have been counted in detail since {{date}}. Before that date, only the total is known."
+    },
+    "kpi": {
+      "label": "Key figures",
+      "listens": "Plays",
+      "allTime": "{{total}} since the beginning",
+      "listeners": "Listeners",
+      "listenersHint": "different people",
+      "fromShorts": "From Shorts",
+      "fromShortsHint": "plays started from a Short",
+      "shorts": "Shorts with my tracks",
+      "shortsHint": "published in this period",
+      "revenue": "Estimated revenue",
+      "revenueHint": "65% paid out, based on plays. Calculation in preparation.",
+      "change": "Change",
+      "changeHint": "compared with the previous period",
+      "songs": "Tracks online",
+      "songsHint": "out of {{total}} in total",
+      "new": "New listeners",
+      "newHint": "first play in this period",
+      "loyal": "Loyal listeners",
+      "loyalHint": "on at least 3 different days",
+      "followers": "Followers",
+      "followersHint": "follow your profile",
+      "engagement": "Engagement rate",
+      "engagementHint": "of listeners like at least one of your tracks"
+    },
+    "chart": {
+      "title": "Plays: music and Shorts",
+      "listenersTitle": "Listeners",
+      "direct": "Direct plays",
+      "shorts": "From Shorts",
+      "none": "No plays in this period.",
+      "unknown": "The chart will appear once detailed counting has started.",
+      "per": {
+        "day": "per day",
+        "month": "per month"
+      }
+    },
+    "cities": {
+      "title": "Where your fans listen from",
+      "unit": "listeners",
+      "others": "Other cities",
+      "unknown": "City not given",
+      "none": "Your listeners' cities will appear here.",
+      "note": "Cities given by listeners in their account."
+    },
+    "sources": {
+      "title": "How people find your music",
+      "unit": "plays",
+      "none": "The origin of your plays will appear here.",
+      "items": {
+        "short": "Shorts",
+        "search": "Search",
+        "playlist": "Playlists",
+        "album": "Album",
+        "artist": "Your profile",
+        "home": "Home",
+        "library": "Listeners' library",
+        "download": "Downloads",
+        "group": "Group listening",
+        "unknown": "Not specified"
+      }
+    },
+    "songListens_one": "{{count}} play",
+    "songListens_other": "{{count}} plays",
+    "topSongs": {
+      "title": "Most played tracks",
+      "current": "My tracks right now",
+      "none": "Your most played tracks will appear here."
+    },
+    "engagement": {
+      "title": "Engagement",
+      "unit": "since the beginning",
+      "likes": "Likes",
+      "playlists": "Playlists with your tracks",
+      "downloads": "Downloads"
+    },
+    "ages": {
+      "title": "Your listeners' age",
+      "unknown": "Age not given",
+      "none": "Ages will appear here once 10 listeners have given theirs.",
+      "note": "Ages given by listeners. Groups of fewer than 3 people are counted in \"Age not given\".",
+      "bands": {
+        "0-17": "Under 18",
+        "18-24": "18 to 24",
+        "25-34": "25 to 34",
+        "35-44": "35 to 44",
+        "45+": "45 and over"
+      }
     }
   }
 }

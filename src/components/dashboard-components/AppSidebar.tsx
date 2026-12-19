@@ -52,9 +52,10 @@ export function AppSidebar() {
     { titleKey: "sidebar.events", url: ROUTES.EVENTS, icon: Calendar },
   ];
 
-  const getNavCls = ({ isActive }: { isActive: boolean }) =>
-    isActive 
-      ? "bg-sidebar-accent text-sidebar-primary font-medium border-r-2 border-sidebar-primary" 
+  // Le bouton (asChild) ne sait pas lire une className sous forme de fonction : on passe le texte final.
+  const getNavCls = (url: string) =>
+    currentPath === url
+      ? "bg-sidebar-accent text-sidebar-primary font-medium border-r-2 border-sidebar-primary"
       : "hover:bg-sidebar-accent/50 text-sidebar-foreground";
 
   const handleLogout = () => {
@@ -104,7 +105,7 @@ export function AppSidebar() {
               {mainItems.map((item) => (
                 <SidebarMenuItem key={item.titleKey}>
                   <SidebarMenuButton asChild>
-                    <NavLink to={item.url} end className={getNavCls}>
+                    <NavLink to={item.url} end className={getNavCls(item.url)}>
                       <item.icon className={`h-4 w-4 ${collapsed ? "mx-auto" : "mr-3"}`} />
                       {!collapsed && <span>{t(item.titleKey)}</span>}
                     </NavLink>
@@ -124,7 +125,7 @@ export function AppSidebar() {
               {contentItems.map((item) => (
                 <SidebarMenuItem key={item.titleKey}>
                   <SidebarMenuButton asChild>
-                    <NavLink to={item.url} className={getNavCls}>
+                    <NavLink to={item.url} className={getNavCls(item.url)}>
                       <item.icon className={`h-4 w-4 ${collapsed ? "mx-auto" : "mr-3"}`} />
                       {!collapsed && <span>{t(item.titleKey)}</span>}
                     </NavLink>
@@ -143,7 +144,7 @@ export function AppSidebar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <NavLink to={ROUTES.SETTINGS} className={getNavCls}>
+                  <NavLink to={ROUTES.SETTINGS} className={getNavCls(ROUTES.SETTINGS)}>
                     <SettingsIcon className={`h-4 w-4 ${collapsed ? "mx-auto" : "mr-3"}`} />
                     {!collapsed && <span>{t('sidebar.settings')}</span>}
                   </NavLink>
