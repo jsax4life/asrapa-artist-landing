@@ -4,7 +4,8 @@
  * APP_PUBLIEE : l'application mobile AsraPa n'est pas encore sur l'App Store ni sur
  * Google Play (les liens renvoient une erreur 404). Tant que la valeur est `false`,
  * tout ce qui pointe vers les stores est masqué (badges du pied de page, boutons de
- * téléchargement, code QR, lien « Télécharger l'application »).
+ * téléchargement, lien « Télécharger l'application »). Le code QR reste visible : il mène
+ * à la précommande sur asrapa.com (à changer aussi ce jour-là, voir QRCodeSection.tsx).
  * Le jour de la publication : vérifier les deux URL ci-dessous, puis passer à `true`.
  */
 export const APP_PUBLIEE = false;

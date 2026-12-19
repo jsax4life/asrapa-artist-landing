@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import QRCodeSection from '@/components/QRCodeSection';
 import { ROUTES } from '@/constants/routes';
 import { APP_PUBLIEE, getStoreUrl } from '@/config/app';
 import { btnRed, container } from '@/components/site/styles';
@@ -96,6 +97,8 @@ const AboutUs = () => {
       </section>
 
       <LiveFigures />
+
+      <QRCodeSection />
 
       <section className={`${block} border-t border-line text-center`} aria-labelledby="titre-fin">
         <div className={container}>
