@@ -317,16 +317,46 @@
     "legalInfo": {
       "title": "Identification légale de l'exploitant de la plateforme",
       "items": [
-        { "label": "Dénomination sociale :", "text": "SATCHAPRODUCTION (exploitant la plateforme sous le nom commercial « ASRAPA », satchaprodmusic.com)" },
-        { "label": "Forme juridique :", "text": "Société à Responsabilité Limitée (SARL)" },
-        { "label": "Siège social :", "text": "N'Djamena, République du Tchad" },
-        { "label": "Date de constitution :", "text": "11 décembre 2018" },
-        { "label": "Représentant légal :", "text": "M. Djérabé NDIGNGAR" },
-        { "label": "NIF :", "text": "9024706 G" },
-        { "label": "N° CNPS :", "text": "202007041477" },
-        { "label": "N° RCCM :", "text": "TC/NDJ/203 213" },
-        { "label": "Objet social déclaré (ANIE) :", "text": "Production audiovisuelle et promotion des artistes tchadiens" },
-        { "label": "Contact :", "text": "87 50 91 91 — infos@asrapa.com — www.asrapa.com" }
+        {
+          "label": "Dénomination sociale :",
+          "text": "SATCHAPRODUCTION (exploitant la plateforme sous le nom commercial « ASRAPA », satchaprodmusic.com)"
+        },
+        {
+          "label": "Forme juridique :",
+          "text": "Société à Responsabilité Limitée (SARL)"
+        },
+        {
+          "label": "Siège social :",
+          "text": "N'Djamena, République du Tchad"
+        },
+        {
+          "label": "Date de constitution :",
+          "text": "11 décembre 2018"
+        },
+        {
+          "label": "Représentant légal :",
+          "text": "M. Djérabé NDIGNGAR"
+        },
+        {
+          "label": "NIF :",
+          "text": "9024706 G"
+        },
+        {
+          "label": "N° CNPS :",
+          "text": "202007041477"
+        },
+        {
+          "label": "N° RCCM :",
+          "text": "TC/NDJ/203 213"
+        },
+        {
+          "label": "Objet social déclaré (ANIE) :",
+          "text": "Production audiovisuelle et promotion des artistes tchadiens"
+        },
+        {
+          "label": "Contact :",
+          "text": "87 50 91 91 — infos@asrapa.com — www.asrapa.com"
+        }
       ]
     },
     "preamble": {
@@ -396,15 +426,33 @@
       },
       "labelledTitle": "a) Artistes labellisés (gérés par une maison de production)",
       "labelledRows": [
-        { "format": "Titre (single)", "price": "10 000 FCFA / titre / an" },
-        { "format": "EP (maximum 5 chansons)", "price": "15 000 FCFA / EP / an" },
-        { "format": "Album", "price": "25 000 FCFA / album / an" }
+        {
+          "format": "Titre (single)",
+          "price": "10 000 FCFA / titre / an"
+        },
+        {
+          "format": "EP (maximum 5 chansons)",
+          "price": "15 000 FCFA / EP / an"
+        },
+        {
+          "format": "Album",
+          "price": "25 000 FCFA / album / an"
+        }
       ],
       "independentTitle": "b) Artistes indépendants",
       "independentRows": [
-        { "format": "Titre (single)", "price": "10 000 FCFA / titre / an" },
-        { "format": "EP (maximum 5 chansons)", "price": "15 000 FCFA / EP / an" },
-        { "format": "Album", "price": "25 000 FCFA / album / an" }
+        {
+          "format": "Titre (single)",
+          "price": "10 000 FCFA / titre / an"
+        },
+        {
+          "format": "EP (maximum 5 chansons)",
+          "price": "15 000 FCFA / EP / an"
+        },
+        {
+          "format": "Album",
+          "price": "25 000 FCFA / album / an"
+        }
       ],
       "pricingNote": "6.2 Ces montants correspondent à des frais de mise en ligne et de maintien des contenus sur la Plateforme pour une durée d'un (1) an, renouvelables. Ils sont dus indépendamment de la rémunération prévue à l'article 4.2 et sont payables préalablement à la mise en ligne des œuvres concernées."
     },
@@ -433,158 +481,25 @@
       "title": "Tableau de bord artiste"
     },
     "welcome": {
+      "eyebrow": "Espace artiste",
       "title": "Bon retour, {{name}}",
-      "defaultName": "Artiste",
-      "subtitle": "Artiste musical",
-      "memberSince": "Membre depuis {{date}}",
-      "recently": "récemment"
+      "defaultName": "Artiste"
     },
-    "stats": {
-      "totalStreams": "Écoutes totales",
-      "monthlyListeners": "Auditeurs mensuels",
-      "releasedTracks": "Titres sortis",
-      "growthRate": "Taux de croissance"
-    },
+    "upload": "Téléverser un titre",
     "recentReleases": {
       "title": "Sorties récentes",
-      "empty": "Aucune sortie pour le moment.",
-      "streams": "{{count}} écoutes"
-    },
-    "performanceChart": {
-      "title": "Aperçu des performances",
-      "description": "Écoutes et lectures des 7 derniers mois",
-      "streamsLegend": "Écoutes",
-      "playsLegend": "Lectures",
-      "months": {
-        "jan": "Janv.",
-        "feb": "Févr.",
-        "mar": "Mars",
-        "apr": "Avr.",
-        "may": "Mai",
-        "jun": "Juin",
-        "jul": "Juil."
-      }
-    },
-    "quickActions": {
-      "title": "Actions rapides",
-      "comingSoonTitle": "Fonctionnalité bientôt disponible",
-      "comingSoonDescription": "{{feature}} sera disponible dans une prochaine mise à jour.",
-      "uploadTrack": {
-        "title": "Téléverser un titre",
-        "description": "Ajouter un nouveau morceau à votre bibliothèque"
-      },
-      "viewLibrary": {
-        "title": "Voir ma bibliothèque",
-        "description": "Gérer vos singles et albums"
-      },
-      "shareContent": {
-        "title": "Partager du contenu",
-        "description": "Promouvoir sur les réseaux sociaux",
-        "featureName": "Le partage de contenu"
-      },
-      "viewStats": {
-        "title": "Voir les statistiques",
-        "description": "Analyse détaillée des performances"
-      }
+      "empty": "Aucune sortie pour le moment."
     }
   },
   "analyticsPage": {
     "header": {
       "title": "Aperçu analytique"
-    },
-    "chart": {
-      "months": {
-        "jan": "Janv.",
-        "feb": "Févr.",
-        "mar": "Mars",
-        "apr": "Avr.",
-        "may": "Mai",
-        "jun": "Juin",
-        "jul": "Juil."
-      },
-      "revenueLabel": "Revenus",
-      "streamsLabel": "Écoutes"
-    },
-    "stats": {
-      "totalRevenue": "Revenus totaux",
-      "totalStreams": "Écoutes totales",
-      "uniqueListeners": "Auditeurs uniques",
-      "pageViews": "Vues de page"
-    },
-    "performance": {
-      "title": "Performance globale",
-      "description": "Revenus et écoutes des 7 derniers mois"
-    },
-    "topContent": {
-      "title": "Titres/Albums les plus écoutés",
-      "description": "Votre contenu le plus populaire.",
-      "empty": "Ce détail sera disponible dès que vous aurez des écoutes."
-    },
-    "geo": {
-      "title": "Répartition géographique",
-      "description": "Où se trouve votre audience.",
-      "empty": "La carte de vos auditeurs s'affichera ici dès le lancement."
-    },
-    "demographics": {
-      "title": "Démographie des auditeurs",
-      "description": "Âge et genre de votre audience.",
-      "empty": "Ces statistiques s'afficheront ici dès que vous aurez des auditeurs."
-    },
-    "engagement": {
-      "title": "Indicateurs d'engagement",
-      "description": "Comment les auditeurs interagissent avec votre musique.",
-      "empty": "Les données sur les partages et favoris s'afficheront ici."
     }
   },
   "audiencePage": {
     "header": {
       "title": "Aperçu de l'audience"
-    },
-    "stats": {
-      "totalListeners": "Auditeurs totaux",
-      "newListeners": "Nouveaux auditeurs",
-      "loyalListeners": "Auditeurs fidèles",
-      "engagementRate": "Taux d'engagement"
-    },
-    "demographics": {
-      "title": "Démographie de l'audience",
-      "description": "Répartition par âge et par genre de votre audience.",
-      "ageTitle": "Répartition par âge",
-      "genderTitle": "Répartition par genre",
-      "genderLabels": {
-        "men": "Hommes",
-        "women": "Femmes",
-        "other": "Autre"
-      }
-    },
-    "geography": {
-      "title": "Répartition géographique",
-      "description": "Principales villes où votre musique est écoutée.",
-      "cities": {
-        "ndjamena": "N'Djaména",
-        "moundou": "Moundou",
-        "sarh": "Sarh",
-        "diasporaFrance": "Diaspora (France)",
-        "diasporaOther": "Diaspora (autres pays)"
-      }
-    },
-    "activity": {
-      "title": "Activité des auditeurs",
-      "description": "Auditeurs actifs quotidiens sur le dernier mois.",
-      "dayLabel": "Jour {{count}}"
-    },
-    "sources": {
-      "title": "Origine des auditeurs",
-      "description": "Comment les auditeurs découvrent votre musique.",
-      "items": {
-        "direct": "Direct",
-        "social": "Réseaux sociaux",
-        "playlists": "Playlists",
-        "search": "Recherche",
-        "other": "Autre"
-      }
-    },
-    "percentLabel": "{{label}} : {{percent}} %"
+    }
   },
   "trendsPage": {
     "header": {
@@ -1009,22 +924,10 @@
     "header": {
       "title": "Vos événements"
     },
-    "cta": {
-      "title": "Vous organisez un nouvel événement ?",
-      "description": "Planifiez et faites la promotion de vos concerts, tournées ou événements en ligne.",
-      "button": "Créer un événement"
-    },
     "list": {
       "title": "Tous les événements",
-      "description": "Aperçu de vos événements planifiés et passés."
-    },
-    "status": {
-      "upcoming": "À venir",
-      "live": "En direct",
-      "past": "Passé",
-      "cancelled": "Annulé"
-    },
-    "dateTime": "{{date}} à {{time}}"
+      "empty": "Aucun événement pour le moment. L'ajout de vos concerts et sorties arrive bientôt."
+    }
   },
   "pricesPage": {
     "eyebrow": "Tarifs",
@@ -1614,6 +1517,86 @@
     },
     "guide": {
       "close": "Fermer"
+    }
+  },
+  "artistStats": {
+    "period": {
+      "label": "Période",
+      "7d": "7 jours",
+      "30d": "30 jours",
+      "90d": "90 jours"
+    },
+    "notice": {
+      "loading": "Chargement de vos statistiques…",
+      "error": "Impossible de charger vos statistiques pour le moment. Réessayez plus tard.",
+      "soon": "Les statistiques détaillées arrivent bientôt. En attendant, le total de vos écoutes est affiché sur le tableau de bord.",
+      "locked": "Les statistiques détaillées sont comprises dans l'abonnement artiste. Le total de vos écoutes reste affiché sur le tableau de bord.",
+      "empty": "Le comptage détaillé vient de commencer. Vos chiffres apparaîtront dès les prochaines écoutes.",
+      "since": "Les écoutes sont comptées en détail depuis le {{date}}. Avant cette date, seul le total est connu."
+    },
+    "kpi": {
+      "label": "Chiffres clés",
+      "listens": "Écoutes",
+      "allTime": "{{total}} depuis le début",
+      "listeners": "Auditeurs",
+      "listenersHint": "personnes différentes",
+      "fromShorts": "Venues des Shorts",
+      "fromShortsHint": "écoutes lancées depuis un Short",
+      "shorts": "Shorts sur mes titres",
+      "shortsHint": "publiés sur la période",
+      "revenue": "Revenus estimés",
+      "revenueHint": "65 % reversés, selon les écoutes. Calcul en préparation.",
+      "change": "Évolution",
+      "changeHint": "par rapport à la période précédente",
+      "songs": "Titres en ligne",
+      "songsHint": "sur {{total}} au total",
+      "new": "Nouveaux auditeurs",
+      "newHint": "première écoute sur la période",
+      "loyal": "Auditeurs fidèles",
+      "loyalHint": "au moins 3 jours différents",
+      "followers": "Abonnés",
+      "followersHint": "suivent votre profil"
+    },
+    "chart": {
+      "title": "Écoutes : musique et Shorts",
+      "listenersTitle": "Auditeurs",
+      "perDay": "par jour",
+      "direct": "Écoutes directes",
+      "shorts": "Venues des Shorts",
+      "none": "Aucune écoute sur cette période.",
+      "unknown": "La courbe s'affichera dès que le comptage détaillé aura commencé."
+    },
+    "cities": {
+      "title": "D'où vous écoutent vos fans",
+      "unit": "auditeurs",
+      "others": "Autres villes",
+      "unknown": "Ville non précisée",
+      "none": "Les villes de vos auditeurs s'afficheront ici.",
+      "note": "Villes indiquées par les auditeurs dans leur compte."
+    },
+    "sources": {
+      "title": "Comment on vous écoute",
+      "unit": "écoutes",
+      "none": "L'origine des écoutes s'affichera ici.",
+      "items": {
+        "short": "Shorts",
+        "search": "Recherche",
+        "playlist": "Playlists",
+        "album": "Album",
+        "artist": "Votre profil",
+        "home": "Accueil",
+        "library": "Bibliothèque des auditeurs",
+        "download": "Téléchargements",
+        "group": "Écoute en groupe",
+        "unknown": "Non précisé"
+      }
+    },
+    "songListens_one": "{{count}} écoute",
+    "songListens_other": "{{count}} écoutes",
+    "topSongs": {
+      "title": "Titres les plus écoutés",
+      "current": "Mes titres du moment",
+      "none": "Vos titres les plus écoutés s'afficheront ici."
     }
   }
 }
