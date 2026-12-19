@@ -4,7 +4,7 @@ import { Upload } from 'lucide-react';
 import artistProfile from '@/assets/images/artist-profile.jpg';
 import { DashboardPage } from '@/components/dashboard-components/DashboardPage';
 import { ProfilePhotoUploader } from '@/components/dashboard-components/ProfilePhotoUploader';
-import { CitiesPanel, DailyChart, Kpi, KpiGrid, Panel, PeriodPicker, StatsNotice, TopSongsPanel, useNumber } from '@/components/dashboard-components/ListenStatsParts';
+import { CitiesPanel, ListenChart, Kpi, KpiGrid, Panel, PeriodPicker, StatsNotice, TopSongsPanel, useNumber } from '@/components/dashboard-components/ListenStatsParts';
 import { RecentReleases } from '@/components/dashboard-components/RecentReleases';
 import { ROUTES } from '@/constants/routes';
 import { useAuth } from '@/contexts/AuthContext';
@@ -46,8 +46,8 @@ const Dashboard = () => {
       </KpiGrid>
 
       <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-        <Panel title={t('artistStats.chart.title')} aside={t('artistStats.chart.perDay')}>
-          <DailyChart stats={stats} mode="listens" />
+        <Panel title={t('artistStats.chart.title')} aside={t(`artistStats.chart.per.${stats?.granularity ?? 'day'}`)}>
+          <ListenChart stats={stats} mode="listens" />
         </Panel>
         <TopSongsPanel stats={stats} limit={3} title={t('artistStats.topSongs.current')} />
       </div>

@@ -75,7 +75,7 @@ export function StatsNotice({ state, stats }: { state: 'loading' | 'error' | 're
   if (state === 'loading') message = t('artistStats.notice.loading');
   else if (state !== 'ready') message = t(`artistStats.notice.${state}`);
   else if (!stats?.trackingSince) message = t('artistStats.notice.empty');
-  else if (stats.daily.some((day) => day.direct === null)) {
+  else if (stats.series.some((day) => day.direct === null)) {
     const date = new Date(stats.trackingSince).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
     message = t('artistStats.notice.since', { date });
   }
@@ -93,16 +93,16 @@ const LegendItem = ({ color, label }: { color: string; label: string }) => (
 const DIRECT = '#E0E0E0';
 const SHORTS = '#FF0000';
 
-/** Par jour : écoutes (directes + Shorts empilées) ou auditeurs. */
-export function DailyChart({ stats, mode }: { stats: ListenStats | null; mode: 'listens' | 'listeners' }) {
+/** Par jour ou par mois : écoutes (directes + Shorts empilées) ou auditeurs. */
+export function ListenChart({ stats, mode }: { stats: ListenStats | null; mode: 'listens' | 'listeners' }) {
   const { t, i18n } = useTranslation();
-  const known = stats?.daily.some((day) => (mode === 'listens' ? (day.direct ?? 0) + (day.shorts ?? 0) : day.listeners ?? 0) > 0);
+  const known = stats?.series.some((day) => (mode === 'listens' ? (day.direct ?? 0) + (day.shorts ?? 0) : day.listeners ?? 0) > 0);
   if (!stats || !known) return <Empty>{t(stats?.trackingSince ? 'artistStats.chart.none' : 'artistStats.chart.unknown')}</Empty>;
   return (
     <>
       <div className="h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={stats.daily} margin={{ left: -20, right: 0, top: 4, bottom: 0 }}>
+          <BarChart data={stats.series} margin={{ left: -20, right: 0, top: 4, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.07)" />
             <XAxis dataKey="date" tickFormatter={(day) => formatDay(day, i18n.language)} minTickGap={24} {...axis} />
             <YAxis allowDecimals={false} {...axis} />
@@ -168,6 +168,24 @@ export function CitiesPanel({ stats }: { stats: ListenStats | null }) {
         <Empty>{t('artistStats.cities.none')}</Empty>
       )}
       <p className="text-xs text-[#C4C4C4]">{t('artistStats.cities.note')}</p>
+    </Panel>
+  );
+}
+
+/** Ce que le serveur connaît déjà : pas de partages, qui ne sont pas comptés pour les titres. */
+export function EngagementPanel({ stats }: { stats: ListenStats | null }) {
+  const { t } = useTranslation();
+  const number = useNumber();
+  return (
+    <Panel title={t('artistStats.engagement.title')} aside={t('artistStats.engagement.unit')}>
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {(['likes', 'playlists', 'downloads'] as const).map((key) => (
+          <div key={key} className="flex min-w-0 flex-col-reverse justify-end gap-1">
+            <dt className="text-[0.8125rem] text-[#C4C4C4]">{t(`artistStats.engagement.${key}`)}</dt>
+            <dd className="text-[1.75rem] font-bold leading-none tabular-nums text-white">{number(stats?.engagement[key])}</dd>
+          </div>
+        ))}
+      </dl>
     </Panel>
   );
 }

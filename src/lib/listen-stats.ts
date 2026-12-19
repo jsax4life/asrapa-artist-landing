@@ -1,7 +1,7 @@
 import { api, ApiError, type UploadedSong } from '@/lib/api';
 
-export type StatsPeriod = '7d' | '30d' | '90d';
-export const STATS_PERIODS: StatsPeriod[] = ['7d', '30d', '90d'];
+export type StatsPeriod = '7d' | '30d' | '90d' | '12m';
+export const STATS_PERIODS: StatsPeriod[] = ['7d', '30d', '90d', '12m'];
 
 /** Réponse de GET /artist/analytics/listens. `null` veut dire « on ne sait pas », jamais zéro. */
 export interface ListenStats {
@@ -10,10 +10,13 @@ export interface ListenStats {
   to: string;
   trackingSince: string | null;
   allTime: { listens: number; songs: number; songsOnline: number; followers: number; shortsOnMySongs: number };
+  /** Depuis le début. */
+  engagement: { likes: number; playlists: number; downloads: number };
   shortsOnMySongsInPeriod: number;
   listens: { total: number; fromShorts: number; previousTotal: number | null; verified: number | null } | null;
   listeners: { total: number; new: number | null; loyal: number } | null;
-  daily: { date: string; direct: number | null; shorts: number | null; listeners: number | null }[];
+  granularity: 'day' | 'month';
+  series: { date: string; direct: number | null; shorts: number | null; listeners: number | null }[];
   topSongs: { id: string; title: string; coverPhotoUrl?: string; duration?: number; listens: number; shorts: number }[];
   sources: { source: string; listens: number }[];
   cities: { top: { city: string; listeners: number }[]; others: number; unknown: number };
@@ -61,7 +64,8 @@ export function changePercent(current: number, previous: number | null): number 
   return Math.round(((current - previous) / previous) * 100);
 }
 
-/** 'AAAA-MM-JJ' affiché en jour local, sans décalage de fuseau. */
+/** 'AAAA-MM-JJ' (jour) ou 'AAAA-MM' (mois), affiché sans décalage de fuseau. */
 export function formatDay(day: string, language: string): string {
+  if (day.length === 7) return new Date(`${day}-15T12:00:00`).toLocaleDateString(language, { month: 'short', year: '2-digit' });
   return new Date(`${day}T12:00:00`).toLocaleDateString(language, { day: 'numeric', month: 'short' });
 }

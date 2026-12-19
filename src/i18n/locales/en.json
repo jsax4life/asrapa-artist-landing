@@ -1524,7 +1524,8 @@
       "label": "Period",
       "7d": "7 days",
       "30d": "30 days",
-      "90d": "90 days"
+      "90d": "90 days",
+      "12m": "12 months"
     },
     "notice": {
       "loading": "Loading your statistics…",
@@ -1560,11 +1561,14 @@
     "chart": {
       "title": "Plays: music and Shorts",
       "listenersTitle": "Listeners",
-      "perDay": "per day",
       "direct": "Direct plays",
       "shorts": "From Shorts",
       "none": "No plays in this period.",
-      "unknown": "The chart will appear once detailed counting has started."
+      "unknown": "The chart will appear once detailed counting has started.",
+      "per": {
+        "day": "per day",
+        "month": "per month"
+      }
     },
     "cities": {
       "title": "Where your fans listen from",
@@ -1597,6 +1601,13 @@
       "title": "Most played tracks",
       "current": "My tracks right now",
       "none": "Your most played tracks will appear here."
+    },
+    "engagement": {
+      "title": "Engagement",
+      "unit": "since the beginning",
+      "likes": "Likes",
+      "playlists": "Playlists with your tracks",
+      "downloads": "Downloads"
     }
   }
 }
