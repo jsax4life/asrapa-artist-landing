@@ -1556,7 +1556,9 @@
       "loyal": "Auditeurs fidèles",
       "loyalHint": "au moins 3 jours différents",
       "followers": "Abonnés",
-      "followersHint": "suivent votre profil"
+      "followersHint": "suivent votre profil",
+      "engagement": "Taux d'engagement",
+      "engagementHint": "des auditeurs aiment au moins un de vos titres"
     },
     "chart": {
       "title": "Écoutes : musique et Shorts",
@@ -1608,6 +1610,19 @@
       "likes": "J’aime",
       "playlists": "Playlists avec vos titres",
       "downloads": "Téléchargements"
+    },
+    "ages": {
+      "title": "L'âge de vos auditeurs",
+      "unknown": "Âge non précisé",
+      "none": "Les âges s'afficheront ici à partir de 10 auditeurs qui ont indiqué le leur.",
+      "note": "Âges indiqués par les auditeurs. Les groupes de moins de 3 personnes sont comptés dans « Âge non précisé ».",
+      "bands": {
+        "0-17": "Moins de 18 ans",
+        "18-24": "18 à 24 ans",
+        "25-34": "25 à 34 ans",
+        "35-44": "35 à 44 ans",
+        "45+": "45 ans et plus"
+      }
     }
   }
 }

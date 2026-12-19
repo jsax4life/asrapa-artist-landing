@@ -172,6 +172,28 @@ export function CitiesPanel({ stats }: { stats: ListenStats | null }) {
   );
 }
 
+export function AgesPanel({ stats }: { stats: ListenStats | null }) {
+  const { t } = useTranslation();
+  const ages = stats?.ages;
+  const rows = ages
+    ? [
+        ...ages.bands.map((row) => ({ label: t(`artistStats.ages.bands.${row.band}`), value: row.listeners })),
+        { label: t('artistStats.ages.unknown'), value: ages.unknown },
+      ].filter((row) => row.value > 0)
+    : [];
+  const total = rows.reduce((sum, row) => sum + row.value, 0);
+  return (
+    <Panel title={t('artistStats.ages.title')} aside={t('artistStats.cities.unit')}>
+      {rows.length ? (
+        <ul className="flex flex-col gap-3">{rows.map((row) => <Meter key={row.label} {...row} total={total} />)}</ul>
+      ) : (
+        <Empty>{t('artistStats.ages.none')}</Empty>
+      )}
+      <p className="text-xs text-[#C4C4C4]">{t('artistStats.ages.note')}</p>
+    </Panel>
+  );
+}
+
 /** Ce que le serveur connaît déjà : pas de partages, qui ne sont pas comptés pour les titres. */
 export function EngagementPanel({ stats }: { stats: ListenStats | null }) {
   const { t } = useTranslation();

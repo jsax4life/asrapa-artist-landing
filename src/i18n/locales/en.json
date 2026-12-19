@@ -1556,7 +1556,9 @@
       "loyal": "Loyal listeners",
       "loyalHint": "on at least 3 different days",
       "followers": "Followers",
-      "followersHint": "follow your profile"
+      "followersHint": "follow your profile",
+      "engagement": "Engagement rate",
+      "engagementHint": "of listeners like at least one of your tracks"
     },
     "chart": {
       "title": "Plays: music and Shorts",
@@ -1608,6 +1610,19 @@
       "likes": "Likes",
       "playlists": "Playlists with your tracks",
       "downloads": "Downloads"
+    },
+    "ages": {
+      "title": "Your listeners' age",
+      "unknown": "Age not given",
+      "none": "Ages will appear here once 10 listeners have given theirs.",
+      "note": "Ages given by listeners. Groups of fewer than 3 people are counted in \"Age not given\".",
+      "bands": {
+        "0-17": "Under 18",
+        "18-24": "18 to 24",
+        "25-34": "25 to 34",
+        "35-44": "35 to 44",
+        "45+": "45 and over"
+      }
     }
   }
 }

@@ -14,12 +14,14 @@ export interface ListenStats {
   engagement: { likes: number; playlists: number; downloads: number };
   shortsOnMySongsInPeriod: number;
   listens: { total: number; fromShorts: number; previousTotal: number | null; verified: number | null } | null;
-  listeners: { total: number; new: number | null; loyal: number } | null;
+  listeners: { total: number; new: number | null; loyal: number; engaged: number } | null;
   granularity: 'day' | 'month';
   series: { date: string; direct: number | null; shorts: number | null; listeners: number | null }[];
   topSongs: { id: string; title: string; coverPhotoUrl?: string; duration?: number; listens: number; shorts: number }[];
   sources: { source: string; listens: number }[];
   cities: { top: { city: string; listeners: number }[]; others: number; unknown: number };
+  /** null : trop peu d'âges connus pour les montrer sans risque de reconnaître quelqu'un. */
+  ages: { bands: { band: string; listeners: number }[]; unknown: number } | null;
   revenue: null;
 }
 
@@ -57,6 +59,10 @@ export async function fetchCatalogSummary(): Promise<CatalogSummary> {
   }
   return { songs: total, listens: songs.reduce((sum, song) => sum + (song.streams || 0), 0), latest: songs.slice(0, 4) };
 }
+
+/** Part en %, ou null si le total est inconnu ou nul. */
+export const sharePercent = (part?: number, total?: number): number | null =>
+  part === undefined || !total ? null : Math.round((part / total) * 100);
 
 /** Évolution en %, ou null si elle n'a pas de sens (pas de période précédente connue, ou zéro écoute). */
 export function changePercent(current: number, previous: number | null): number | null {
