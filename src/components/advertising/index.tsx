@@ -137,7 +137,7 @@ const AdvertisingPage: React.FC = () => {
             {formats.map((format, index) => (
               <article key={format} className="flex flex-col rounded-2xl border border-line bg-black p-[22px]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display font-black text-primary">0{index + 1}</span>
+                  <span className="font-display font-black text-primary">{`0${index + 1}`}</span>
                   <small className="whitespace-nowrap rounded-full border border-line px-2.5 py-0.5 text-xs text-text-2">
                     {k(`formats.${format}.tag`)}
                   </small>
@@ -197,7 +197,7 @@ const AdvertisingPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2 min-[640px]:grid-cols-4" aria-label={k('crossmedia.mapAria')}>
               {[1, 2, 3, 4].map((step) => (
                 <div key={step} className="rounded-[14px] bg-surface-2 p-4">
-                  <span className="font-display text-sm font-black text-primary">0{step}</span>
+                  <span className="font-display text-sm font-black text-primary">{`0${step}`}</span>
                   <strong className="mt-2.5 block text-[1.0625rem]">{k(`crossmedia.step${step}Title`)}</strong>
                   <small className="mt-0.5 block text-text-3">{k(`crossmedia.step${step}Label`)}</small>
                 </div>
