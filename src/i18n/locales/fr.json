@@ -896,7 +896,9 @@
     "passwordChangedTitle": "Mot de passe modifié",
     "passwordChangedDescription": "Votre mot de passe a été mis à jour avec succès.",
     "passwordChangeFailedDescription": "Impossible de modifier le mot de passe.",
-    "changeFailedTitle": "Échec de la modification"
+    "changeFailedTitle": "Échec de la modification",
+    "whatsappLabel": "Numéro WhatsApp",
+    "whatsappHint": "Avec l'indicatif du pays, par exemple +235 66 12 34 56. Seule l'équipe AsraPa le voit."
   },
   "profilePhotoUploader": {
     "invalidFileTypeTitle": "Type de fichier invalide",
