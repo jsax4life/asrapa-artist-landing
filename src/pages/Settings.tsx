@@ -76,6 +76,8 @@ const Settings = () => {
   const [profileForm, setProfileForm] = useState<ProfileForm>(() =>
     user ? profileFormFromUser(user as ReturnType<typeof mapArtistToUserData>) : emptyProfileForm()
   );
+  // null : le serveur en ligne ne gère pas encore le numéro, on ne montre donc pas le champ.
+  const [whatsapp, setWhatsapp] = useState<string | null>(null);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
 
@@ -95,6 +97,7 @@ const Settings = () => {
           const userData = mapArtistToUserData(artist);
           updateUser(userData);
           setProfileForm(profileFormFromUser(userData));
+          if ('whatsappNumber' in artist) setWhatsapp(String(artist.whatsappNumber ?? ''));
         }
       } catch (error) {
         const errorMessage = error instanceof ApiError ? error.message : t('accountSettingsPage.profileUpdateFailedDescription');
@@ -135,6 +138,7 @@ const Settings = () => {
       instagram: profileForm.instagram,
       youtube: profileForm.youtube,
       tiktok: profileForm.tiktok,
+      ...(whatsapp === null ? {} : { whatsappNumber: whatsapp }),
     };
     try {
       const response = await api.updateArtistProfile(payload);
@@ -143,6 +147,7 @@ const Settings = () => {
         const userData = mapArtistToUserData(artist);
         updateUser(userData);
         setProfileForm(profileFormFromUser(userData));
+        if ('whatsappNumber' in artist) setWhatsapp(String(artist.whatsappNumber ?? ''));
       }
       toast({
         title: t('accountSettingsPage.profileUpdatedTitle'),
@@ -284,6 +289,23 @@ const Settings = () => {
                         required
                       />
                     </div>
+                    {whatsapp === null ? null : (
+                      <div className="space-y-2 md:col-span-2">
+                        <Label htmlFor="whatsappNumber">{t('accountSettingsPage.whatsappLabel')}</Label>
+                        <Input
+                          id="whatsappNumber"
+                          type="tel"
+                          autoComplete="tel"
+                          value={whatsapp}
+                          onChange={(event) => setWhatsapp(event.target.value)}
+                          placeholder="+235 66 12 34 56"
+                          pattern="\s*(\+|00)[\d\s.\(\)\-]{8,24}"
+                          title={t('accountSettingsPage.whatsappHint')}
+                          aria-describedby="whatsappHint"
+                        />
+                        <p id="whatsappHint" className="text-xs text-muted-foreground">{t('accountSettingsPage.whatsappHint')}</p>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
 

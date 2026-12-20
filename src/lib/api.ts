@@ -852,6 +852,7 @@ export const api = {
     fullName?: string;
     stageName?: string;
     email?: string;
+    whatsappNumber?: string;
     hometown?: string;
     country?: string;
     city?: string;

@@ -896,7 +896,9 @@
     "passwordChangedTitle": "Password changed",
     "passwordChangedDescription": "Your password has been successfully updated.",
     "passwordChangeFailedDescription": "Unable to change the password.",
-    "changeFailedTitle": "Change failed"
+    "changeFailedTitle": "Change failed",
+    "whatsappLabel": "WhatsApp number",
+    "whatsappHint": "With the country code, for example +235 66 12 34 56. Only the AsraPa team can see it."
   },
   "profilePhotoUploader": {
     "invalidFileTypeTitle": "Invalid file type",
