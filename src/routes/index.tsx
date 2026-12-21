@@ -26,6 +26,7 @@ const MusicLibrary = lazyWithRetry(() => import('@/pages/MusicLibrary'));
 const Audience = lazyWithRetry(() => import('@/pages/Audience'));
 const Upload = lazyWithRetry(() => import('@/pages/Upload'));
 const Trends = lazyWithRetry(() => import('@/pages/Trends'));
+const ShortsStats = lazyWithRetry(() => import('@/pages/ShortsStats'));
 const Events = lazyWithRetry(() => import('@/pages/Events'));
 const Settings = lazyWithRetry(() => import('@/pages/Settings'));
 const SongLyrics = lazyWithRetry(() => import('@/pages/SongLyrics'));
@@ -103,6 +104,10 @@ const routes: RouteConfig[] = [
   {
     path: ROUTES.TRENDS, // Added Trends route
     element: Trends,
+  },
+  {
+    path: ROUTES.SHORTS,
+    element: ShortsStats,
   },
   {
     path: ROUTES.EVENTS, // Added Events route
@@ -293,6 +298,16 @@ export const router = createBrowserRouter([
       <Suspense fallback={<LoadingSpinner />}>
         <RequireAuth>
           <Trends />
+        </RequireAuth>
+      </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.SHORTS, // « Mes titres en Shorts », avec RequireAuth
+    element: (
+      <Suspense fallback={<LoadingSpinner />}>
+        <RequireAuth>
+          <ShortsStats />
         </RequireAuth>
       </Suspense>
     ),
