@@ -49,6 +49,7 @@
     "audience": "Audience",
     "upload": "Upload",
     "trends": "Trends",
+    "shorts": "My songs in Shorts",
     "events": "Events",
     "genres": "Genres",
     "logOut": "Log Out",
@@ -1625,6 +1626,61 @@
         "35-44": "35 to 44",
         "45+": "45 and over"
       }
+    }
+  },
+  "shortsPage": {
+    "title": "My songs in Shorts",
+    "intro": "In the AsraPa app, listeners film videos on your songs: these are Shorts. Each Short helps people discover your music and leads to full plays. Here is what is happening with your songs.",
+    "notice": {
+      "loading": "Loading your Shorts…",
+      "error": "Your Shorts cannot be loaded right now. Please try again later.",
+      "soon": "This page is coming soon: it will open as soon as the Shorts community is open to everyone.",
+      "locked": "Shorts details are included in the artist subscription."
+    },
+    "kpi": {
+      "label": "Your songs in Shorts",
+      "shorts": "Shorts on your songs",
+      "shortsHint_one": "{{formatted}} in the last 30 days",
+      "shortsHint_other": "{{formatted}} in the last 30 days",
+      "creators": "Creators",
+      "creatorsHint": "people who filmed on your music",
+      "views": "Views",
+      "viewsHint": "views of these Shorts",
+      "likes": "Likes",
+      "likesHint": "{{shares}} shares",
+      "listens": "Plays from Shorts",
+      "listensHint": "in the last 30 days ({{total}} in total). Counted since the app reports where plays come from."
+    },
+    "titles": {
+      "title": "Your most filmed songs",
+      "aside": "since the start",
+      "empty": "No Shorts on your songs yet. Share your songs: any listener can film a Short on them in one tap.",
+      "detail": "{{creators}} creators · {{views}} views · {{likes}} likes",
+      "shorts_one": "{{formatted}} Short",
+      "shorts_other": "{{formatted}} Shorts",
+      "week": "+{{formatted}} this week",
+      "without_one": "{{count}} song without a Short yet: {{titles}}.",
+      "without_other": "{{count}} songs without a Short yet, including {{titles}}."
+    },
+    "top": {
+      "title": "The best Shorts on your songs",
+      "aside": "most liked",
+      "empty": "The best Shorts will appear here.",
+      "picked": "Picked",
+      "play": "Watch the Short by @{{creator}}",
+      "close": "Close"
+    },
+    "challenges": {
+      "title": "Your challenges",
+      "empty": "No challenges on your songs yet. A challenge invites every listener to film a Short on an excerpt of your song for a few days. Talk to the AsraPa team to launch one.",
+      "dates": "from {{from}} to {{to}}",
+      "entries_one": "{{formatted}} entry",
+      "entries_other": "{{formatted}} entries",
+      "picks_one": "{{formatted}} picked",
+      "picks_other": "{{formatted}} picked",
+      "open": "Ongoing",
+      "ended": "Ended",
+      "help": "During a challenge, pick your favourite Shorts in the AsraPa app (long press on a Short in the challenge page): their creators get the \"Picked by the artist\" badge. Sign in to the app with the same email address as your artist account."
     }
   }
 }

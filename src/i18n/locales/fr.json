@@ -49,6 +49,7 @@
     "audience": "Audience",
     "upload": "Téléverser",
     "trends": "Tendances",
+    "shorts": "Mes titres en Shorts",
     "events": "Événements",
     "genres": "Genres",
     "logOut": "Se déconnecter",
@@ -1625,6 +1626,61 @@
         "35-44": "35 à 44 ans",
         "45+": "45 ans et plus"
       }
+    }
+  },
+  "shortsPage": {
+    "title": "Mes titres en Shorts",
+    "intro": "Dans l’application AsraPa, les auditeurs filment des vidéos sur vos titres : ce sont les Shorts. Chaque Short fait découvrir votre musique et mène à des écoutes complètes. Voici ce qui se passe avec vos titres.",
+    "notice": {
+      "loading": "Chargement de vos Shorts…",
+      "error": "Impossible de charger vos Shorts pour le moment. Réessayez plus tard.",
+      "soon": "Cette page arrive bientôt : elle s’ouvrira dès que la communauté des Shorts sera ouverte à tous.",
+      "locked": "Le détail des Shorts est compris dans l’abonnement artiste."
+    },
+    "kpi": {
+      "label": "Vos titres dans les Shorts",
+      "shorts": "Shorts sur vos titres",
+      "shortsHint_one": "{{formatted}} ces 30 derniers jours",
+      "shortsHint_other": "{{formatted}} ces 30 derniers jours",
+      "creators": "Créateurs",
+      "creatorsHint": "personnes qui ont filmé sur votre musique",
+      "views": "Vues",
+      "viewsHint": "vues de ces Shorts",
+      "likes": "J’aime",
+      "likesHint": "{{shares}} partages",
+      "listens": "Écoutes venues des Shorts",
+      "listensHint": "ces 30 derniers jours ({{total}} au total). Comptées depuis que l’application indique d’où vient l’écoute."
+    },
+    "titles": {
+      "title": "Vos titres les plus filmés",
+      "aside": "depuis le début",
+      "empty": "Aucun Short sur vos titres pour l’instant. Partagez vos titres : chaque auditeur peut filmer un Short dessus en un geste.",
+      "detail": "{{creators}} créateurs · {{views}} vues · {{likes}} j’aime",
+      "shorts_one": "{{formatted}} Short",
+      "shorts_other": "{{formatted}} Shorts",
+      "week": "+{{formatted}} cette semaine",
+      "without_one": "{{count}} titre sans Short pour l’instant : {{titles}}.",
+      "without_other": "{{count}} titres sans Short pour l’instant, dont {{titles}}."
+    },
+    "top": {
+      "title": "Les meilleurs Shorts sur vos titres",
+      "aside": "les plus aimés",
+      "empty": "Les meilleurs Shorts apparaîtront ici.",
+      "picked": "Choisi",
+      "play": "Regarder le Short de @{{creator}}",
+      "close": "Fermer"
+    },
+    "challenges": {
+      "title": "Vos défis",
+      "empty": "Aucun défi sur vos titres pour l’instant. Un défi invite tous les auditeurs à filmer un Short sur un extrait de votre titre, pendant quelques jours. Parlez-en à l’équipe AsraPa pour en lancer un.",
+      "dates": "du {{from}} au {{to}}",
+      "entries_one": "{{formatted}} participation",
+      "entries_other": "{{formatted}} participations",
+      "picks_one": "{{formatted}} choisi",
+      "picks_other": "{{formatted}} choisis",
+      "open": "En cours",
+      "ended": "Terminé",
+      "help": "Pendant un défi, choisissez vos Shorts préférés depuis l’application AsraPa (appui long sur un Short dans la page du défi) : leurs auteurs reçoivent le badge « Choisi par l’artiste ». Connectez-vous à l’application avec la même adresse e-mail que votre compte artiste."
     }
   }
 }
