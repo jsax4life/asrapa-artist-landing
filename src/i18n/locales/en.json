@@ -1722,7 +1722,7 @@
       "network": "Cannot reach the server. Check your connection and try again.",
       "expired": "Your session has ended. Log in again.",
       "server": "Something went wrong. Try again.",
-      "upload": "The file could not be sent. Check your connection and try again.",
+      "busy": "The server is busy. Try again in a moment.",
       "currentPassword": "The temporary password is not correct."
     },
     "month": {

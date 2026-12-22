@@ -1722,7 +1722,7 @@
       "network": "Pas de connexion au serveur. Vérifiez votre Internet et réessayez.",
       "expired": "Votre session est terminée. Reconnectez-vous.",
       "server": "Une erreur est survenue. Réessayez.",
-      "upload": "Le fichier n’a pas pu être envoyé. Vérifiez la connexion et réessayez.",
+      "busy": "Le serveur est occupé. Réessayez dans un instant.",
       "currentPassword": "Le mot de passe provisoire n’est pas correct."
     },
     "month": {

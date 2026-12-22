@@ -139,7 +139,7 @@ function refresh(): Promise<string> {
 }
 
 async function call<T>(config: AxiosRequestConfig): Promise<T> {
-  const send = (token?: string) => http.request({ ...config, headers: { Authorization: `Bearer ${token}` } });
+  const send = (token?: string) => http.request({ ...config, headers: { ...config.headers, Authorization: `Bearer ${token}` } });
   try {
     try {
       return (await send(loadSession()?.accessToken)).data.data;
@@ -155,6 +155,7 @@ async function call<T>(config: AxiosRequestConfig): Promise<T> {
     if (error instanceof RadioError) throw error;
     const response = (error as AxiosError<{ message?: string }>).response;
     if (!response) throw new RadioError('network');
+    if (response.status >= 502 && response.status <= 504) throw new RadioError('busy');
     throw new RadioError('server', response.data?.message);
   }
 }
@@ -172,27 +173,52 @@ export async function changePassword(currentPassword: string, newPassword: strin
 export const getDashboard = (month: string) => call<RadioDashboard>({ url: '/radio/dashboard', params: { month } });
 export const getPrograms = () => call<{ programs: RadioProgram[] }>({ url: '/radio/programs' }).then((d) => d.programs);
 
-/** Le fichier part directement vers le stockage, avec l'adresse à usage unique donnée par le serveur. */
+const PART_RETRY_MS = [1000, 3000, 8000];
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Une coupure ou un serveur occupé : on renvoie le même morceau. Une vraie erreur (4xx) s'arrête tout de suite. */
+async function withRetry<T>(send: () => Promise<T>): Promise<T> {
+  for (const pause of PART_RETRY_MS) {
+    try {
+      return await send();
+    } catch (error) {
+      if (!(error instanceof RadioError) || (error.code !== 'network' && error.code !== 'busy')) throw error;
+      await wait(pause);
+    }
+  }
+  return send();
+}
+
+/** Le fichier part par morceaux : après une coupure, seul le morceau perdu est renvoyé. */
 export async function sendEpisode(
   file: File,
   contentType: string,
   episode: Omit<NewEpisode, 'audioKey'>,
   onProgress: (percent: number) => void
 ) {
-  const { audioKey, uploadUrl } = await call<{ audioKey: string; uploadUrl: string }>({
+  const { audioKey, uploadId, partBytes } = await call<{ audioKey: string; uploadId: string; partBytes: number }>({
     method: 'POST',
     url: '/radio/uploads',
     data: { contentType, sizeBytes: file.size },
   });
   onProgress(0);
-  await axios
-    .put(uploadUrl, file, {
-      headers: { 'Content-Type': contentType },
-      onUploadProgress: (e) => e.total && onProgress(Math.round((e.loaded / e.total) * 100)),
-    })
-    .catch(() => {
-      throw new RadioError('upload');
-    });
+  const etags: string[] = [];
+  for (let start = 0; start < file.size; start += partBytes) {
+    const body = file.slice(start, start + partBytes);
+    const { etag } = await withRetry(() =>
+      call<{ etag: string }>({
+        method: 'POST',
+        url: '/radio/uploads/part',
+        params: { audioKey, uploadId, part: etags.length + 1 },
+        data: body,
+        headers: { 'Content-Type': 'application/octet-stream' },
+        timeout: 10 * 60 * 1000,
+        onUploadProgress: (e) => onProgress(Math.min(99, Math.floor(((start + Math.min(e.loaded, body.size)) / file.size) * 100))),
+      })
+    );
+    etags.push(etag);
+  }
+  await call({ method: 'POST', url: '/radio/uploads/finish', data: { audioKey, uploadId, etags } });
   await call({ method: 'POST', url: '/radio/episodes', data: { ...episode, audioKey } });
 }
 
