@@ -30,6 +30,7 @@ const ShortsStats = lazyWithRetry(() => import('@/pages/ShortsStats'));
 const Events = lazyWithRetry(() => import('@/pages/Events'));
 const Settings = lazyWithRetry(() => import('@/pages/Settings'));
 const SongLyrics = lazyWithRetry(() => import('@/pages/SongLyrics'));
+const Radio = lazyWithRetry(() => import('@/pages/Radio'));
 
 // Route configuration with proper typing
 export interface RouteConfig {
@@ -120,6 +121,10 @@ const routes: RouteConfig[] = [
   {
     path: ROUTES.SONG_LYRICS,
     element: SongLyrics,
+  },
+  {
+    path: ROUTES.RADIO,
+    element: Radio,
   },
   {
     path: ROUTES.NOT_FOUND,
@@ -340,6 +345,16 @@ export const router = createBrowserRouter([
           <SongLyrics />
         </RequireAuth>
       </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.RADIO, // Espace des radios partenaires : sa propre connexion, pas celle des artistes
+    element: (
+      <Layout>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Radio />
+        </Suspense>
+      </Layout>
     ),
   },
   {

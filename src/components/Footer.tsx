@@ -27,6 +27,7 @@ const COLUMNS: { titleKey: string; links: FooterLink[] }[] = [
     links: [
       { labelKey: 'site.nav.about', to: ROUTES.ABOUT_US },
       { labelKey: 'site.nav.advertising', to: ROUTES.ADVERTISING },
+      { labelKey: 'site.nav.radio', to: ROUTES.RADIO },
       { labelKey: 'site.footer.terms', to: ROUTES.TERMS },
     ],
   },
