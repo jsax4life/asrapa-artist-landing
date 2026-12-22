@@ -22,6 +22,7 @@ export const ROUTES = {
   SHORTS: '/dashboard/shorts',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
+  RADIO: '/radio',
 } as const;
 
 // Type for route paths

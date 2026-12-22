@@ -59,6 +59,12 @@ const Header = () => {
             <LanguageSwitcher />
           </div>
           <NavLink
+            to={ROUTES.RADIO}
+            className="hidden px-3 py-2 text-[0.9375rem] font-medium text-text-2 no-underline hover:text-white xl:inline-block"
+          >
+            {t('site.nav.radio')}
+          </NavLink>
+          <NavLink
             to={ROUTES.LOGIN}
             className="hidden px-3 py-2 text-[0.9375rem] font-medium text-white no-underline hover:underline lg:inline-block"
           >
@@ -87,6 +93,9 @@ const Header = () => {
         {NAV_ITEMS.map((item) => renderLink(item, mobileLink))}
         <NavLink to={ROUTES.LOGIN} className={mobileLink}>
           {t('site.nav.login')}
+        </NavLink>
+        <NavLink to={ROUTES.RADIO} className={mobileLink}>
+          {t('site.nav.radio')}
         </NavLink>
         <div className="pt-4">
           <LanguageSwitcher variant="compact" />

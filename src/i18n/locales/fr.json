@@ -150,7 +150,8 @@
     "submitting": "Connexion...",
     "noAccount": "Vous n'avez pas de compte ?",
     "signUp": "S'inscrire",
-    "forgotPassword": "Mot de passe oublié ?"
+    "forgotPassword": "Mot de passe oublié ?",
+    "isRadio": "Vous êtes une radio partenaire ?"
   },
   "forgotPassword": {
     "title": "Réinitialiser votre mot de passe sur",
@@ -1297,7 +1298,8 @@
       "signup": "Créer mon compte",
       "signupArtist": "Créer mon compte artiste",
       "openMenu": "Ouvrir le menu",
-      "closeMenu": "Fermer le menu"
+      "closeMenu": "Fermer le menu",
+      "radio": "Espace radio"
     },
     "footer": {
       "signature": "Reconnekt Ta Culture.",
@@ -1681,6 +1683,127 @@
       "open": "En cours",
       "ended": "Terminé",
       "help": "Pendant un défi, choisissez vos Shorts préférés depuis l’application AsraPa (appui long sur un Short dans la page du défi) : leurs auteurs reçoivent le badge « Choisi par l’artiste ». Connectez-vous à l’application avec la même adresse e-mail que votre compte artiste."
+    }
+  },
+  "radio": {
+    "eyebrow": "ESPACE RADIO PARTENAIRE",
+    "logout": "Se déconnecter",
+    "tabs": {
+      "dashboard": "Tableau de bord",
+      "send": "Envoyer une émission"
+    },
+    "signIn": {
+      "title": "Espace radio",
+      "intro": "Envoyez vos émissions : elles seront écoutées dans l’onglet Radio de l’application AsraPa.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "busy": "Connexion…",
+      "help": "Pas encore de compte, ou mot de passe oublié ?",
+      "contact": "Écrivez à AsraPa sur WhatsApp",
+      "artist": "Vous êtes artiste ?",
+      "artistLink": "Connexion artiste"
+    },
+    "password": {
+      "title": "Choisissez votre mot de passe",
+      "intro": "Remplacez le mot de passe provisoire donné par AsraPa. Vous ne le ferez qu’une fois.",
+      "current": "Mot de passe provisoire",
+      "next": "Nouveau mot de passe (8 caractères au moins)",
+      "again": "Répétez le nouveau mot de passe",
+      "submit": "Enregistrer",
+      "different": "Les deux mots de passe ne sont pas identiques.",
+      "same": "Le nouveau mot de passe doit être différent du mot de passe provisoire."
+    },
+    "errors": {
+      "credentials": "E-mail ou mot de passe incorrect.",
+      "locked": "Trop d’essais. Réessayez dans quelques minutes.",
+      "disabled": "Ce compte n’est plus actif. Contactez l’équipe AsraPa.",
+      "notRadio": "Ce compte n’est pas un compte de radio partenaire.",
+      "network": "Pas de connexion au serveur. Vérifiez votre Internet et réessayez.",
+      "expired": "Votre session est terminée. Reconnectez-vous.",
+      "server": "Une erreur est survenue. Réessayez.",
+      "busy": "Le serveur est occupé. Réessayez dans un instant.",
+      "currentPassword": "Le mot de passe provisoire n’est pas correct."
+    },
+    "month": {
+      "previous": "Mois précédent",
+      "next": "Mois suivant"
+    },
+    "status": {
+      "pending": "En attente",
+      "published": "Publié",
+      "rejected": "Refusé",
+      "deleted": "Supprimé"
+    },
+    "deleteReason": {
+      "expired": "Supprimé 6 mois après la diffusion",
+      "partnership_ended": "Supprimé à la fin du partenariat",
+      "rejected": "Fichier refusé supprimé"
+    },
+    "activity": "Activité du mois",
+    "daily": "Engagement jour par jour",
+    "empty": "Aucune émission diffusée ce mois-ci.",
+    "remark": {
+      "pending": "En cours de vérification par AsraPa",
+      "published": "En ligne dans l’application",
+      "reason": "Motif :"
+    },
+    "airedOn": "diffusée le {{date}}",
+    "until": "jusqu’au {{date}}",
+    "kpi": {
+      "pending": "En attente",
+      "pendingCaption": "En cours de vérification",
+      "programs": "Programmes",
+      "programsCaption": "Publiés / engagement (3 par jour)",
+      "days": "Jours tenus",
+      "daysCaption": "Jours où l’engagement est tenu",
+      "rejected": "Refusées",
+      "rejectedCaption": "Émissions à corriger"
+    },
+    "legend": {
+      "3": "3 programmes ou plus",
+      "2": "2",
+      "1": "1",
+      "0": "aucun"
+    },
+    "day": {
+      "future": "{{day}} : à venir",
+      "done_one": "{{day}} : {{count}} programme publié",
+      "done_many": "{{day}} : {{count}} programmes publiés",
+      "done_other": "{{day}} : {{count}} programmes publiés"
+    },
+    "form": {
+      "intro": "L’émission sera visible dans l’application après validation par l’équipe AsraPa.",
+      "program": "Programme",
+      "choose": "Choisir un programme",
+      "newProgram": "Créer un nouveau programme…",
+      "newName": "Nom du nouveau programme",
+      "newDescription": "Description du programme (facultatif)",
+      "usualDays": "Jours de diffusion habituels (indicatif)",
+      "days": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ],
+      "date": "Date de diffusion à l’antenne",
+      "dateHelp": "La date réelle de passage à l’antenne (jusqu’à 30 jours en arrière). L’émission sera supprimée 6 mois après cette date.",
+      "titleField": "Titre de l’émission",
+      "titlePlaceholder": "Ex. Édition du 3 octobre",
+      "description": "Description (facultatif)",
+      "descriptionPlaceholder": "Invités, sujets abordés…",
+      "file": "Fichier audio",
+      "fileHelp": "MP3, M4A ou AAC — 300 Mo au plus",
+      "fileType": "Format accepté : MP3, M4A ou AAC.",
+      "fileSize": "Fichier trop gros (300 Mo au plus).",
+      "fileUnreadable": "Impossible de lire la durée de ce fichier audio.",
+      "sending": "Envoi du fichier : {{percent}} %",
+      "submit": "Envoyer pour validation",
+      "done": "Émission envoyée. Elle sera visible après validation par AsraPa.",
+      "fileMissing": "Choisissez le fichier audio de l’émission."
     }
   }
 }

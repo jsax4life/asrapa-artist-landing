@@ -150,7 +150,8 @@
     "submitting": "Signing in...",
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
-    "forgotPassword": "Forgot password?"
+    "forgotPassword": "Forgot password?",
+    "isRadio": "Are you a partner radio station?"
   },
   "forgotPassword": {
     "title": "Reset your password on",
@@ -1297,7 +1298,8 @@
       "signup": "Create my account",
       "signupArtist": "Create my artist account",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "radio": "Radio space"
     },
     "footer": {
       "signature": "Reconnekt Ta Culture.",
@@ -1681,6 +1683,126 @@
       "open": "Ongoing",
       "ended": "Ended",
       "help": "During a challenge, pick your favourite Shorts in the AsraPa app (long press on a Short in the challenge page): their creators get the \"Picked by the artist\" badge. Sign in to the app with the same email address as your artist account."
+    }
+  },
+  "radio": {
+    "eyebrow": "PARTNER STATION SPACE",
+    "logout": "Sign out",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "send": "Send a show"
+    },
+    "signIn": {
+      "title": "Radio space",
+      "intro": "Send your shows: people will hear them in the Radio tab of the AsraPa app.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Log in",
+      "busy": "Logging in…",
+      "help": "No account yet, or forgot your password?",
+      "contact": "Message AsraPa on WhatsApp",
+      "artist": "Are you an artist?",
+      "artistLink": "Artist login"
+    },
+    "password": {
+      "title": "Choose your password",
+      "intro": "Replace the temporary password AsraPa gave you. You only do this once.",
+      "current": "Temporary password",
+      "next": "New password (at least 8 characters)",
+      "again": "Repeat the new password",
+      "submit": "Save",
+      "different": "The two passwords do not match.",
+      "same": "The new password must differ from the temporary one."
+    },
+    "errors": {
+      "credentials": "Wrong email or password.",
+      "locked": "Too many attempts. Try again in a few minutes.",
+      "disabled": "This account is no longer active. Contact the AsraPa team.",
+      "notRadio": "This is not a partner radio account.",
+      "network": "Cannot reach the server. Check your connection and try again.",
+      "expired": "Your session has ended. Log in again.",
+      "server": "Something went wrong. Try again.",
+      "busy": "The server is busy. Try again in a moment.",
+      "currentPassword": "The temporary password is not correct."
+    },
+    "month": {
+      "previous": "Previous month",
+      "next": "Next month"
+    },
+    "status": {
+      "pending": "Pending",
+      "published": "Published",
+      "rejected": "Rejected",
+      "deleted": "Deleted"
+    },
+    "deleteReason": {
+      "expired": "Deleted 6 months after broadcast",
+      "partnership_ended": "Deleted when the partnership ended",
+      "rejected": "Rejected file deleted"
+    },
+    "activity": "This month's activity",
+    "daily": "Day-by-day commitment",
+    "empty": "No show aired this month.",
+    "remark": {
+      "pending": "Being checked by AsraPa",
+      "published": "Live in the app",
+      "reason": "Reason:"
+    },
+    "airedOn": "aired on {{date}}",
+    "until": "until {{date}}",
+    "kpi": {
+      "pending": "Pending",
+      "pendingCaption": "Being checked",
+      "programs": "Programmes",
+      "programsCaption": "Published / commitment (3 a day)",
+      "days": "Days met",
+      "daysCaption": "Days the commitment was met",
+      "rejected": "Rejected",
+      "rejectedCaption": "Shows to fix"
+    },
+    "legend": {
+      "3": "3 programmes or more",
+      "2": "2",
+      "1": "1",
+      "0": "none"
+    },
+    "day": {
+      "future": "{{day}}: upcoming",
+      "done_one": "{{day}}: {{count}} programme published",
+      "done_other": "{{day}}: {{count}} programmes published"
+    },
+    "form": {
+      "intro": "The show appears in the app once the AsraPa team approves it.",
+      "program": "Programme",
+      "choose": "Choose a programme",
+      "newProgram": "Create a new programme…",
+      "newName": "New programme name",
+      "newDescription": "Programme description (optional)",
+      "usualDays": "Usual broadcast days (indicative)",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "date": "On-air date",
+      "dateHelp": "The real on-air date (up to 30 days back). The show is deleted 6 months after this date.",
+      "titleField": "Show title",
+      "titlePlaceholder": "e.g. 3 October edition",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Guests, topics…",
+      "file": "Audio file",
+      "fileHelp": "MP3, M4A or AAC — 300 MB max",
+      "fileType": "Accepted formats: MP3, M4A or AAC.",
+      "fileSize": "File too large (300 MB max).",
+      "fileUnreadable": "Could not read this audio file's length.",
+      "sending": "Uploading file: {{percent}} %",
+      "submit": "Send for review",
+      "done": "Show sent. It will appear after AsraPa approves it.",
+      "fileMissing": "Choose the audio file of the show."
     }
   }
 }
