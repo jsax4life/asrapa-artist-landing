@@ -8,6 +8,7 @@ import {
   Upload,
   TrendingUp,
   Calendar,
+  Clapperboard,
   LogOut,
   Settings as SettingsIcon,
 } from "lucide-react";
@@ -49,6 +50,7 @@ export function AppSidebar() {
   const contentItems = [
     { titleKey: "sidebar.upload", url: ROUTES.UPLOAD, icon: Upload },
     { titleKey: "sidebar.trends", url: ROUTES.TRENDS, icon: TrendingUp },
+    { titleKey: "sidebar.shorts", url: ROUTES.SHORTS, icon: Clapperboard },
     { titleKey: "sidebar.events", url: ROUTES.EVENTS, icon: Calendar },
   ];
 

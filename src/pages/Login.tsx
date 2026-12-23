@@ -110,6 +110,12 @@ const Login: React.FC = () => {
                 {t('login.signUp')}
               </Link>
             </div>
+            <div className="text-center text-sm text-[#D2D8DA]">
+              {t('login.isRadio')}{' '}
+              <Link to={ROUTES.RADIO} className="text-[#F6C874] hover:underline">
+                {t('site.nav.radio')}
+              </Link>
+            </div>
           </form>
         </div>
       </div>

@@ -26,9 +26,11 @@ const MusicLibrary = lazyWithRetry(() => import('@/pages/MusicLibrary'));
 const Audience = lazyWithRetry(() => import('@/pages/Audience'));
 const Upload = lazyWithRetry(() => import('@/pages/Upload'));
 const Trends = lazyWithRetry(() => import('@/pages/Trends'));
+const ShortsStats = lazyWithRetry(() => import('@/pages/ShortsStats'));
 const Events = lazyWithRetry(() => import('@/pages/Events'));
 const Settings = lazyWithRetry(() => import('@/pages/Settings'));
 const SongLyrics = lazyWithRetry(() => import('@/pages/SongLyrics'));
+const Radio = lazyWithRetry(() => import('@/pages/Radio'));
 
 // Route configuration with proper typing
 export interface RouteConfig {
@@ -105,6 +107,10 @@ const routes: RouteConfig[] = [
     element: Trends,
   },
   {
+    path: ROUTES.SHORTS,
+    element: ShortsStats,
+  },
+  {
     path: ROUTES.EVENTS, // Added Events route
     element: Events,
   },
@@ -115,6 +121,10 @@ const routes: RouteConfig[] = [
   {
     path: ROUTES.SONG_LYRICS,
     element: SongLyrics,
+  },
+  {
+    path: ROUTES.RADIO,
+    element: Radio,
   },
   {
     path: ROUTES.NOT_FOUND,
@@ -298,6 +308,16 @@ export const router = createBrowserRouter([
     ),
   },
   {
+    path: ROUTES.SHORTS, // « Mes titres en Shorts », avec RequireAuth
+    element: (
+      <Suspense fallback={<LoadingSpinner />}>
+        <RequireAuth>
+          <ShortsStats />
+        </RequireAuth>
+      </Suspense>
+    ),
+  },
+  {
     path: ROUTES.EVENTS, // Added Events route with RequireAuth
     element: (
       <Suspense fallback={<LoadingSpinner />}>
@@ -325,6 +345,16 @@ export const router = createBrowserRouter([
           <SongLyrics />
         </RequireAuth>
       </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.RADIO, // Espace des radios partenaires : sa propre connexion, pas celle des artistes
+    element: (
+      <Layout>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Radio />
+        </Suspense>
+      </Layout>
     ),
   },
   {

@@ -3,6 +3,7 @@ import axios, { AxiosResponse, AxiosError } from 'axios';
 import { authService } from './auth';
 import { mapLyricsList } from './lyrics/mappers';
 import type { ListenStats } from './listen-stats';
+import type { ShortsStats } from './shorts-stats';
 import type { CreateLyricPayload, Lyric, UpdateLyricPayload } from './lyrics/types';
 
 // API service for AsraPa backend
@@ -1521,6 +1522,12 @@ export const api = {
   async getListenStats(period: string): Promise<ListenStats> {
     const response: AxiosResponse<ApiResponse<ListenStats>> = await apiClient.get('/artist/analytics/listens', { params: { period } });
     return response.data.data as ListenStats;
+  },
+
+  /** « Mes titres en Shorts » ; voir lib/shorts-stats.ts. */
+  async getShortsStats(): Promise<ShortsStats> {
+    const response: AxiosResponse<ApiResponse<ShortsStats>> = await apiClient.get('/artist/analytics/shorts');
+    return response.data.data as ShortsStats;
   },
 
   async deleteSongLyrics(songId: string, language: string): Promise<void> {

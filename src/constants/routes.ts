@@ -19,8 +19,10 @@ export const ROUTES = {
   AUDIENCE: '/dashboard/audience',
   UPLOAD: '/dashboard/upload',
   TRENDS: '/dashboard/trends',
+  SHORTS: '/dashboard/shorts',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
+  RADIO: '/radio',
 } as const;
 
 // Type for route paths
