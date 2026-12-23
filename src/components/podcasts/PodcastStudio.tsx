@@ -64,7 +64,7 @@ export default function PodcastStudio({ kind }: { kind?: ShowKind }) {
         <ShowDetails key={current.id} show={current} options={options} onBack={toList} onChanged={refresh} />
       ) : (
         <>
-          <p className="max-w-3xl text-sm leading-relaxed text-[#C4C4C4]">{t('podcasts.intro')}</p>
+          <p className="max-w-3xl text-sm leading-relaxed text-[#C4C4C4]">{t(options.payment.required ? 'podcasts.intro' : 'podcasts.trial.intro')}</p>
           <div className="flex flex-wrap items-center gap-3">
             {(kind ? [kind] : KINDS).map((k) => (
               <button
@@ -83,8 +83,8 @@ export default function PodcastStudio({ kind }: { kind?: ShowKind }) {
           {shows.length === 0 ? (
             <section className={panel}>
               <h3 className="text-lg font-bold text-white">{t('podcasts.steps.title')}</h3>
-              <ol className="mt-4 grid gap-4 md:grid-cols-3">
-                {(t('podcasts.steps.items', { returnObjects: true }) as string[]).map((step, i) => (
+              <ol className="mt-4 grid gap-4 md:grid-cols-2">
+                {(t(options.payment.required ? 'podcasts.steps.items' : 'podcasts.trial.steps', { returnObjects: true }) as string[]).map((step, i) => (
                   <li key={step} className="flex gap-3 text-sm leading-relaxed text-[#E0E0E0]">
                     <b className="text-2xl leading-none text-[#FF3B30]">{i + 1}</b>
                     {step}

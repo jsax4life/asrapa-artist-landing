@@ -118,7 +118,7 @@ export default function ShowDetails({ show, options, onBack, onChanged }: Props)
           <Panel title={t('podcasts.send.heading')}>
             {show.coverUrl ? (
               <>
-                <p className="text-sm leading-relaxed text-[#C4C4C4]">{t('podcasts.send.intro', { price: number(options.payment.price) })}</p>
+                <p className="text-sm leading-relaxed text-[#C4C4C4]">{t(options.payment.required ? 'podcasts.send.intro' : 'podcasts.trial.send', { price: number(options.payment.price) })}</p>
                 {options.payment.credits > 0 && <p className="text-sm leading-relaxed text-[#8FD6AE]">{t('podcasts.payment.credits', { count: options.payment.credits })}</p>}
                 <SendEpisode showId={show.id} maxMegabytes={options.maxAudioMegabytes} onSent={onChanged} />
               </>

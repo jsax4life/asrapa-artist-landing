@@ -47,8 +47,8 @@ export interface PodcastOptions {
   sketchCategory: string;
   maxAudioMegabytes: number;
   maxShows: number;
-  /** Prix d'un épisode, paiements d'avance, et si le paiement mobile money est ouvert. */
-  payment: { price: number; credits: number; available: boolean };
+  /** required : faux pendant la période d'essai, un épisode accepté paraît alors sans paiement. available : mobile money ouvert. */
+  payment: { price: number; credits: number; available: boolean; required: boolean };
 }
 
 export interface PayMethod {

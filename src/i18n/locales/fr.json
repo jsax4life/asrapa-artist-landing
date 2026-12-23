@@ -2001,6 +2001,15 @@
         "network": "Connexion perdue. Vérifiez le paiement avant de recommencer.",
         "failed": "L’opérateur n’a pas répondu. Réessayez dans un instant."
       }
+    },
+    "trial": {
+      "intro": "Une émission regroupe vos épisodes. L’équipe AsraPa écoute chaque épisode ; s’il est accepté, il paraît dans l’application et ses abonnés sont prévenus. Pendant la période d’essai, vous ne payez rien.",
+      "steps": [
+        "Créez votre émission : un nom, une langue et une pochette.",
+        "Envoyez vos épisodes, un par un.",
+        "AsraPa les écoute. Une fois acceptés, ils paraissent dans l’application."
+      ],
+      "send": "Période d’essai : vous ne payez rien. L’épisode paraît après l’accord de l’équipe AsraPa. Ensuite, un épisode coûtera {{price}} FCFA."
     }
   }
 }

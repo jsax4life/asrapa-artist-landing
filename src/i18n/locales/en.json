@@ -2000,6 +2000,15 @@
         "network": "Connection lost. Check the payment before trying again.",
         "failed": "The operator did not answer. Try again in a moment."
       }
+    },
+    "trial": {
+      "intro": "A show holds your episodes. The AsraPa team listens to each episode; if it is accepted, it appears in the app and its followers are notified. During the trial period, you pay nothing.",
+      "steps": [
+        "Create your show: a name, a language and a cover.",
+        "Send your episodes one by one.",
+        "AsraPa listens to them. Once accepted, they appear in the app."
+      ],
+      "send": "Trial period: you pay nothing. The episode appears once the AsraPa team accepts it. Later, an episode will cost {{price}} FCFA."
     }
   }
 }
