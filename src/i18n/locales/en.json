@@ -1849,7 +1849,7 @@
   },
   "podcasts": {
     "pageTitle": "Podcasts and sketches",
-    "intro": "A show holds your episodes. The AsraPa team listens to each episode before it appears in the app; its followers are then notified.",
+    "intro": "A show holds your episodes. The AsraPa team listens to each episode; you pay only if it is accepted, then it appears in the app and its followers are notified.",
     "create": {
       "podcast": "Create a podcast",
       "sketch": "Create a sketch series"
@@ -1884,8 +1884,9 @@
       "title": "How it works",
       "items": [
         "Create your show: a name, a language and a cover.",
-        "Send your episodes one by one, and pay for them by mobile money.",
-        "AsraPa listens to them. Once accepted, they appear in the app."
+        "Send your episodes one by one. Sending is free.",
+        "AsraPa listens to them. If an episode is declined, you pay nothing.",
+        "If it is accepted, pay by mobile money: it goes online right away."
       ]
     },
     "counts": {
@@ -1898,13 +1899,15 @@
       "plays_one": "{{formatted}} play",
       "plays_other": "{{formatted}} plays",
       "followers_one": "{{formatted}} follower",
-      "followers_other": "{{formatted}} followers"
+      "followers_other": "{{formatted}} followers",
+      "accepted_one": "{{count}} episode to pay for",
+      "accepted_other": "{{count}} episodes to pay for"
     },
     "status": {
-      "pending": "Waiting for an answer",
+      "pending": "Being reviewed",
+      "accepted": "Accepted, to pay",
       "published": "Online",
-      "rejected": "Declined",
-      "toPay": "Waiting for payment"
+      "rejected": "Declined"
     },
     "cover": {
       "label": "Show cover",
@@ -1937,7 +1940,7 @@
     },
     "send": {
       "heading": "Send an episode",
-      "intro": "An episode costs {{price}} FCFA, paid by mobile money after sending. It appears in the app once the AsraPa team accepts it.",
+      "intro": "Sending is free. If AsraPa accepts the episode, it costs {{price}} FCFA, paid by mobile money. If it is declined, you pay nothing.",
       "needCover": "Add the show cover first.",
       "title": "Episode title",
       "description": "Description (optional)",
@@ -1952,7 +1955,7 @@
       "fileMissing": "Choose the episode’s audio file.",
       "sending": "Sending: {{percent}}%. Don’t close this page.",
       "submit": "Send the episode",
-      "done": "Episode sent."
+      "done": "Episode sent. AsraPa will listen to it."
     },
     "episodes": {
       "title": "My episodes",
@@ -1966,7 +1969,7 @@
       "showTitle": "Delete “{{title}}”?",
       "showText": "The show, all its episodes and its followers will be erased for good.",
       "episodeTitle": "Delete “{{title}}”?",
-      "episodeText": "The episode and its audio file will be erased for good. If it is paid and not out yet, your payment goes to your next episode.",
+      "episodeText": "The episode and its audio file will be erased for good.",
       "showDone": "Show deleted.",
       "episodeDone": "Episode deleted."
     },
@@ -1982,14 +1985,14 @@
       "check": "Check the payment",
       "checking": "Checking…",
       "received": "Paid: {{price}}",
-      "receivedToast": "Payment received. AsraPa will listen to your episode.",
-      "notDone": "The payment did not go through. Your episode is kept: you can try again.",
+      "receivedToast": "Payment received. Your episode is online.",
+      "notDone": "The payment did not go through. Your episode is still accepted: you can try again.",
       "closed": "The price is {{price}}. Mobile money payment is not open here yet.",
       "contact": "Message AsraPa on WhatsApp",
       "methodsFailed": "Operators can’t be shown. Try again in a moment.",
       "noMethod": "No operator is available at the moment.",
-      "credits_one": "You have {{count}} payment in advance: your next episode is already paid.",
-      "credits_other": "You have {{count}} payments in advance: your next episodes are already paid.",
+      "credits_one": "You have {{count}} payment in advance: your next accepted episode goes online at no cost.",
+      "credits_other": "You have {{count}} payments in advance: your next accepted episodes go online at no cost.",
       "errors": {
         "invalid": "Check the operator and the phone number.",
         "changed": "This episode’s payment has changed. See its status above.",

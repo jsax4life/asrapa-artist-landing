@@ -18,6 +18,7 @@ import ShowForm from './ShowForm';
 
 const STATUS_STYLE: Record<Episode['status'], string> = {
   pending: 'bg-white/10 text-white',
+  accepted: 'bg-white text-black',
   published: 'bg-[#8FD6AE]/15 text-[#8FD6AE]',
   rejected: 'bg-primary/15 text-[#FF8A80]',
 };
@@ -142,8 +143,8 @@ export default function ShowDetails({ show, options, onBack, onChanged }: Props)
                       {day(e.publishedAt ?? e.createdAt)} · {formatDuration(e.durationSeconds)}
                       {e.status === 'published' && ` · ${t('podcasts.counts.plays', { count: e.plays, formatted: number(e.plays) })}`}
                     </span>
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_STYLE[e.status]}`}>{t(e.status === 'pending' && e.payment.status !== 'received' ? 'podcasts.status.toPay' : `podcasts.status.${e.status}`)}</span>
-                    {e.status === 'pending' && <EpisodePayment episode={e} options={options.payment} onChanged={onChanged} />}
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_STYLE[e.status]}`}>{t(`podcasts.status.${e.status}`)}</span>
+                    {e.status === 'accepted' && <EpisodePayment episode={e} options={options.payment} onChanged={onChanged} />}
                     {e.status === 'rejected' && e.rejectReason && <p className="break-words text-sm text-[#E0E0E0]">{t('podcasts.episodes.reason', { reason: e.rejectReason })}</p>}
                   </div>
                   <button

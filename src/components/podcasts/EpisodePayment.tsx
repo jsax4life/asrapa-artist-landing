@@ -10,7 +10,7 @@ import { fetchPayMethods, payEpisode, paymentErrorKey, refreshPayment, type Epis
 const CHECK_EVERY_MS = 8000;
 const MAX_CHECKS = 20;
 
-/** Payer un épisode envoyé : par mobile money, avec l'accord du créateur sur son téléphone. */
+/** Payer un épisode accepté, qui paraît dès que l'argent est reçu : par mobile money, avec l'accord du créateur sur son téléphone. */
 export default function EpisodePayment({ episode, options, onChanged }: { episode: Episode; options: PodcastOptions['payment']; onChanged: () => Promise<unknown> }) {
   const { t, i18n } = useTranslation();
   const { status } = episode.payment;

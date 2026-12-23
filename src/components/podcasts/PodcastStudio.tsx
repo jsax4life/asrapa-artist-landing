@@ -108,7 +108,7 @@ export default function PodcastStudio({ kind }: { kind?: ShowKind }) {
 function ShowCard({ show, onOpen }: { show: Show; onOpen: () => void }) {
   const { t } = useTranslation();
   const number = useNumber();
-  const { published, pending, rejected } = show.episodes;
+  const { published, pending, accepted, rejected } = show.episodes;
   return (
     <li className={`${panel} flex flex-wrap items-center gap-4`}>
       <Cover url={show.coverUrl} className="size-24" />
@@ -120,9 +120,9 @@ function ShowCard({ show, onOpen }: { show: Show; onOpen: () => void }) {
         </p>
         {show.status === 'hidden' && <p className="text-sm text-[#FF8A80]">{t('podcasts.hidden')}</p>}
         {!show.coverUrl && <p className="text-sm text-[#FF8A80]">{t('podcasts.coverMissing')}</p>}
-        {(pending > 0 || rejected > 0) && (
+        {(accepted > 0 || pending > 0 || rejected > 0) && (
           <p className="text-sm text-[#E0E0E0]">
-            {[pending > 0 && t('podcasts.counts.pending', { count: pending }), rejected > 0 && t('podcasts.counts.rejected', { count: rejected })].filter(Boolean).join(' · ')}
+            {[accepted > 0 && t('podcasts.counts.accepted', { count: accepted }), pending > 0 && t('podcasts.counts.pending', { count: pending }), rejected > 0 && t('podcasts.counts.rejected', { count: rejected })].filter(Boolean).join(' · ')}
           </p>
         )}
       </div>

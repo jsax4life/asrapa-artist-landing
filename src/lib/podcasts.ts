@@ -5,7 +5,8 @@ import { sendInParts } from './audioUpload';
 import { audioType } from './radio';
 
 export type ShowKind = 'podcast' | 'sketch';
-export type EpisodeStatus = 'pending' | 'published' | 'rejected';
+/** pending : à écouter par l'équipe ; accepted : accepté, à payer ; published : payé et en ligne. */
+export type EpisodeStatus = 'pending' | 'accepted' | 'published' | 'rejected';
 /** due : à payer ; processing : demande partie, l'accord sur le téléphone est attendu ; received : payé. */
 export type PaymentStatus = 'due' | 'processing' | 'received';
 export interface Named {

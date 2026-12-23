@@ -1850,7 +1850,7 @@
   },
   "podcasts": {
     "pageTitle": "Podcasts et sketchs",
-    "intro": "Une émission regroupe vos épisodes. Chaque épisode est écouté par l’équipe AsraPa avant de paraître dans l’application ; ses abonnés sont alors prévenus.",
+    "intro": "Une émission regroupe vos épisodes. L’équipe AsraPa écoute chaque épisode ; vous payez seulement s’il est accepté, puis il paraît dans l’application et ses abonnés sont prévenus.",
     "create": {
       "podcast": "Créer un podcast",
       "sketch": "Créer une série de sketchs"
@@ -1885,8 +1885,9 @@
       "title": "Comment ça marche",
       "items": [
         "Créez votre émission : un nom, une langue et une pochette.",
-        "Envoyez vos épisodes, un par un, et payez-les par mobile money.",
-        "AsraPa les écoute. Une fois acceptés, ils paraissent dans l’application."
+        "Envoyez vos épisodes, un par un. L’envoi est gratuit.",
+        "AsraPa les écoute. Si un épisode est refusé, vous ne payez rien.",
+        "S’il est accepté, payez-le par mobile money : il paraît aussitôt."
       ]
     },
     "counts": {
@@ -1899,13 +1900,15 @@
       "plays_one": "{{formatted}} écoute",
       "plays_other": "{{formatted}} écoutes",
       "followers_one": "{{formatted}} abonné",
-      "followers_other": "{{formatted}} abonnés"
+      "followers_other": "{{formatted}} abonnés",
+      "accepted_one": "{{count}} épisode à payer",
+      "accepted_other": "{{count}} épisodes à payer"
     },
     "status": {
-      "pending": "En attente de réponse",
+      "pending": "En cours d’écoute",
+      "accepted": "Accepté, à payer",
       "published": "En ligne",
-      "rejected": "Refusé",
-      "toPay": "En attente de paiement"
+      "rejected": "Refusé"
     },
     "cover": {
       "label": "Pochette de l’émission",
@@ -1938,7 +1941,7 @@
     },
     "send": {
       "heading": "Envoyer un épisode",
-      "intro": "L’épisode coûte {{price}} FCFA, à payer par mobile money après l’envoi. Il paraît dans l’application après l’accord de l’équipe AsraPa.",
+      "intro": "L’envoi est gratuit. Si AsraPa accepte l’épisode, il coûte {{price}} FCFA, à payer par mobile money. S’il est refusé, vous ne payez rien.",
       "needCover": "Mettez d’abord la pochette de l’émission.",
       "title": "Titre de l’épisode",
       "description": "Description (facultatif)",
@@ -1953,7 +1956,7 @@
       "fileMissing": "Choisissez le fichier audio de l’épisode.",
       "sending": "Envoi : {{percent}} %. Ne fermez pas cette page.",
       "submit": "Envoyer l’épisode",
-      "done": "Épisode envoyé."
+      "done": "Épisode envoyé. AsraPa va l’écouter."
     },
     "episodes": {
       "title": "Mes épisodes",
@@ -1967,7 +1970,7 @@
       "showTitle": "Supprimer « {{title}} » ?",
       "showText": "L’émission, tous ses épisodes et ses abonnés seront effacés pour toujours.",
       "episodeTitle": "Supprimer « {{title}} » ?",
-      "episodeText": "L’épisode et son fichier audio seront effacés pour toujours. S’il est payé et pas encore paru, votre paiement servira au prochain épisode.",
+      "episodeText": "L’épisode et son fichier audio seront effacés pour toujours.",
       "showDone": "Émission supprimée.",
       "episodeDone": "Épisode supprimé."
     },
@@ -1983,14 +1986,14 @@
       "check": "Vérifier le paiement",
       "checking": "Vérification…",
       "received": "Payé : {{price}}",
-      "receivedToast": "Paiement reçu. AsraPa va écouter votre épisode.",
-      "notDone": "Le paiement n’a pas abouti. Votre épisode est gardé : vous pouvez réessayer.",
+      "receivedToast": "Paiement reçu. Votre épisode est en ligne.",
+      "notDone": "Le paiement n’a pas abouti. Votre épisode reste accepté : vous pouvez réessayer.",
       "closed": "Le prix est de {{price}}. Le paiement par mobile money n’est pas encore ouvert ici.",
       "contact": "Écrire à AsraPa sur WhatsApp",
       "methodsFailed": "Les opérateurs ne s’affichent pas. Réessayez dans un instant.",
       "noMethod": "Aucun opérateur n’est disponible pour le moment.",
-      "credits_one": "Vous avez {{count}} paiement d’avance : votre prochain épisode est déjà payé.",
-      "credits_other": "Vous avez {{count}} paiements d’avance : vos prochains épisodes sont déjà payés.",
+      "credits_one": "Vous avez {{count}} paiement d’avance : votre prochain épisode accepté paraîtra sans rien payer.",
+      "credits_other": "Vous avez {{count}} paiements d’avance : vos prochains épisodes acceptés paraîtront sans rien payer.",
       "errors": {
         "invalid": "Vérifiez l’opérateur et le numéro de téléphone.",
         "changed": "Le paiement de cet épisode a changé. Regardez son état ci-dessus.",
