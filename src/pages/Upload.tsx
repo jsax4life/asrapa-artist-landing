@@ -14,6 +14,8 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { UploadCloud, CheckCircle, XCircle, FileText, ChevronDown, X, Music, Disc, Podcast, Mic2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast"; // Added useToast
 import { api, ApiError, Artist, Genre, UploadedSong, UploadedAlbum, getGenreId } from "@/lib/api"; // Import api, ApiError, Artist, Genre, UploadedSong, and UploadedAlbum
+import { AUDIO_ACCEPT, MAX_ALBUM_SONGS, pickSongs, sendSongs, songsMetadata } from "@/lib/albumUpload";
+import { useSongPickNotice } from "@/hooks/use-song-pick-notice";
 import { useAuth } from "@/contexts/AuthContext"; // Import useAuth to get current user
 
 interface UploadFormData {
@@ -50,10 +52,6 @@ interface ContentFormData {
 
 type UploadType = 'single' | 'album' | 'podcast' | 'sketch';
 
-/** Limite dure côté backend (multer maxCount sur le champ "songFiles") — au-delà,
- * la connexion est coupée en pleine réception au lieu d'un message d'erreur propre. */
-const MAX_NEW_SONGS_PER_ALBUM = 10;
-
 const openDatePicker = (event: React.FocusEvent<HTMLInputElement> | React.MouseEvent<HTMLInputElement>) => {
   event.currentTarget.showPicker?.();
 };
@@ -65,6 +63,9 @@ const Upload = () => {
   const [coverPhotoFile, setCoverPhotoFile] = useState<File | null>(null);
   const [albumCoverPhotoFile, setAlbumCoverPhotoFile] = useState<File | null>(null);
   const [newSongFiles, setNewSongFiles] = useState<File[]>([]);
+  /** Album créé dont toutes les chansons ne sont pas encore arrivées. */
+  const [albumInProgress, setAlbumInProgress] = useState<{ id: string; done: number; total: number } | null>(null);
+  const [albumProgress, setAlbumProgress] = useState<{ current: number; total: number; percent: number } | null>(null);
   const [contentAudioFile, setContentAudioFile] = useState<File | null>(null);
   const [contentCoverPhotoFile, setContentCoverPhotoFile] = useState<File | null>(null);
   const [contentFormData, setContentFormData] = useState<ContentFormData>({ title: '', description: '' });
@@ -99,6 +100,7 @@ const Upload = () => {
   });
   const { toast } = useToast(); // Added useToast
   const { user } = useAuth(); // Get current user data
+  const noticeIgnoredSongs = useSongPickNotice();
 
   // Fetch artists and genres on component mount
   useEffect(() => {
@@ -277,7 +279,7 @@ const Upload = () => {
   }, [songFile, coverPhotoFile, formData, toast]);
 
   const handleAlbumSubmit = useCallback(async () => {
-    if (!albumCoverPhotoFile) {
+    if (!albumInProgress && !albumCoverPhotoFile) {
       toast({
         title: t('uploadPage.toast.missingCoverPhotoTitle'),
         description: t('uploadPage.toast.missingCoverPhotoAlbumDescription'),
@@ -295,57 +297,74 @@ const Upload = () => {
       return;
     }
 
-    // Le backend n'accepte que 10 nouveaux fichiers audio par album — au-delà, il
-    // coupe la connexion en pleine réception, ce qui remonte comme une fausse
-    // "erreur réseau" côté artiste. On bloque donc avant d'envoyer quoi que ce soit.
-    if (newSongFiles.length > MAX_NEW_SONGS_PER_ALBUM) {
-      toast({
-        title: t('uploadPage.toast.tooManySongsTitle'),
-        description: t('uploadPage.toast.tooManySongsDescription', { max: MAX_NEW_SONGS_PER_ALBUM, count: newSongFiles.length }),
-        variant: "destructive",
-      });
+    const existing = albumFormData.existingSongIds.length;
+    if (!albumInProgress && newSongFiles.length + existing > MAX_ALBUM_SONGS) {
+      noticeIgnoredSongs({ songs: [], notAudio: [], tooHeavy: [], sameTitle: [], overLimit: newSongFiles.length + existing - MAX_ALBUM_SONGS });
       return;
     }
 
-    setIsUploading(true);
-    setUploadProgress(0);
-
-    const formDataToSend = new FormData();
-    formDataToSend.append('title', albumFormData.title);
-    formDataToSend.append('releaseDate', albumFormData.releaseDate);
-    formDataToSend.append('explicit', albumFormData.explicit.toString());
-    formDataToSend.append('genreId', albumFormData.genreId);
-    if (albumFormData.caption) formDataToSend.append('caption', albumFormData.caption);
-    if (albumFormData.existingSongIds.length > 0) formDataToSend.append('existingSongIds', albumFormData.existingSongIds.join(','));
-    
-    // Add new songs metadata as JSON (always send, even if empty array)
-    const newSongsMetadata = newSongFiles.map((file, index) => ({
-      title: file.name.replace(/\.[^/.]+$/, ""), // Remove file extension
-      duration: 0, // This would need to be calculated or provided by user
-      collaborators: [],
-      isExplicit: albumFormData.explicit,
-      lyrics: ""
-    }));
-    formDataToSend.append('newSongs', JSON.stringify(newSongsMetadata));
-    
-    formDataToSend.append('coverPhoto', albumCoverPhotoFile);
-    
-    // Add new song files as an array (only if there are files)
-    if (newSongFiles.length > 0) {
-      newSongFiles.forEach((file) => {
-        formDataToSend.append('songFiles', file);
+    const total = albumInProgress?.total ?? newSongFiles.length;
+    const showProgress = (done: number, part: number) =>
+      setAlbumProgress({
+        current: Math.min(done + 1, Math.max(total, 1)),
+        total,
+        percent: Math.min(100, Math.round(((done + part) / Math.max(total, 1)) * 100)),
       });
+
+    setIsUploading(true);
+    let album = albumInProgress;
+    let files = newSongFiles;
+    let error: unknown;
+
+    // 1. L'album, avec sa pochette et sa première chanson.
+    if (!album) {
+      const [first, ...others] = files;
+      const form = new FormData();
+      form.append('title', albumFormData.title);
+      form.append('releaseDate', albumFormData.releaseDate);
+      form.append('explicit', albumFormData.explicit.toString());
+      form.append('genreId', albumFormData.genreId);
+      if (albumFormData.caption) form.append('caption', albumFormData.caption);
+      if (existing > 0) form.append('existingSongIds', albumFormData.existingSongIds.join(','));
+      if (files.length + existing > 0) form.append('songCount', String(files.length + existing));
+      form.append('newSongs', songsMetadata(first ? [first] : [], albumFormData.explicit));
+      form.append('coverPhoto', albumCoverPhotoFile);
+      if (first) form.append('songFiles', first);
+
+      showProgress(0, 0);
+      try {
+        const response = await api.uploadAlbum(form, (part) => showProgress(0, part));
+        album = { id: response.data.album._id, done: first ? 1 : 0, total };
+      } catch (e) {
+        const lost = e instanceof ApiError && e.status === 0 ? await api.findJustCreatedAlbum(albumFormData.title) : null;
+        if (lost) album = { id: lost, done: first ? 1 : 0, total };
+        else error = e;
+      }
+      if (album) files = others;
     }
 
-    try {
-      const response = await api.uploadAlbum(formDataToSend);
+    // 2. Les autres chansons, une par une.
+    if (album) {
+      const { id, done } = album;
+      const result = await sendSongs(files, {
+        send: (file, onPart) => api.addAlbumSong(id, file, albumFormData.explicit, onPart),
+        onProgress: (sent, part) => showProgress(done + sent, part),
+      });
+      error = result.error;
+      album = { id, total, done: done + files.length - result.remaining.length };
+      files = result.remaining;
+    }
+
+    setIsUploading(false);
+    setAlbumProgress(null);
+
+    if (album && files.length === 0) {
+      setAlbumInProgress(null);
       setUploadComplete(true);
       toast({
         title: t('uploadPage.toast.albumCreatedSuccessTitle'),
-        description: response.message || t('uploadPage.toast.albumCreatedSuccessDescription'),
+        description: t('uploadPage.toast.albumSongsReceived', { count: total + existing }),
       });
-      
-      // Reset form and files for next upload
       setAlbumCoverPhotoFile(null);
       setNewSongFiles([]);
       setAlbumFormData({
@@ -357,19 +376,23 @@ const Upload = () => {
         existingSongIds: [],
         newSongs: [],
       });
-    } catch (error) {
-      console.error("Album upload error:", error);
-      const errorMessage = error instanceof ApiError ? error.message : t('uploadPage.toast.unexpectedAlbumErrorDescription');
-      toast({
-        title: t('uploadPage.toast.albumCreationFailedTitle'),
-        description: errorMessage,
-        variant: "destructive",
-      });
-    } finally {
-      setIsUploading(false);
-      setUploadProgress(0);
+      return;
     }
-  }, [albumCoverPhotoFile, albumFormData, newSongFiles, toast]);
+
+    console.error("Album upload error:", error);
+    const reason = error instanceof ApiError ? error.message : t('uploadPage.toast.unexpectedAlbumErrorDescription');
+    if (album) {
+      setAlbumInProgress(album);
+      setNewSongFiles(files);
+    }
+    toast({
+      title: album ? t('uploadPage.toast.albumInterruptedTitle') : t('uploadPage.toast.albumCreationFailedTitle'),
+      description: album
+        ? `${t('uploadPage.toast.albumInterruptedDescription', { done: album.done, total: album.total })} ${reason}`
+        : reason,
+      variant: "destructive",
+    });
+  }, [albumCoverPhotoFile, albumFormData, newSongFiles, albumInProgress, noticeIgnoredSongs, toast, t]);
 
   const handleContentFileChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
@@ -1059,67 +1082,85 @@ const Upload = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="px-0">
-                      <div
-                        className="border-2 border-dashed border-border rounded-lg p-10 text-center cursor-pointer hover:bg-accent/10 transition-colors"
-                        onClick={() => document.getElementById('new-songs-input')?.click()}
-                      >
-                        {newSongFiles.length > 0 ? (
-                          <div className="flex flex-col items-center">
-                            <FileText className="h-12 w-12 text-primary mb-3" />
-                            <p className="text-foreground font-medium">{t('uploadPage.newSongs.filesSelected', { count: newSongFiles.length })}</p>
-                            <div className="mt-2 space-y-1">
-                              {newSongFiles.map((file, index) => (
-                                <p key={index} className="text-sm text-muted-foreground">{file.name}</p>
-                              ))}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="flex flex-col items-center">
-                            <UploadCloud className="h-12 w-12 text-muted-foreground mb-3" />
-                            <p className="text-foreground font-medium">{t('uploadPage.newSongs.dropzoneText')}</p>
-                            <p className="text-muted-foreground text-sm mt-1">{t('uploadPage.newSongs.acceptedFormats')}</p>
-                          </div>
-                        )}
-                        <input
-                          id="new-songs-input"
-                          type="file"
-                          accept=".mp3,.wav,.flac"
-                          multiple
-                          className="hidden"
-                          onChange={(e) => {
-                            if (e.target.files) {
-                              const files = Array.from(e.target.files);
-                              const validFiles = files.filter(file => file.type.startsWith('audio/'));
-                              if (validFiles.length !== files.length) {
-                                toast({
-                                  title: t('uploadPage.toast.invalidFileTypeTitle'),
-                                  description: t('uploadPage.toast.someFilesIgnoredDescription'),
-                                  variant: "destructive",
-                                });
-                              }
-                              if (validFiles.length > MAX_NEW_SONGS_PER_ALBUM) {
-                                toast({
-                                  title: t('uploadPage.toast.tooManySongsTitle'),
-                                  description: t('uploadPage.toast.tooManySongsDescription', { max: MAX_NEW_SONGS_PER_ALBUM, count: validFiles.length }),
-                                  variant: "destructive",
-                                });
-                              }
-                              setNewSongFiles(validFiles.slice(0, MAX_NEW_SONGS_PER_ALBUM));
-                            }
-                          }}
-                        />
-                      </div>
+                      {!albumInProgress && !isUploading && (
+                        <div
+                          className="border-2 border-dashed border-border rounded-lg p-10 text-center cursor-pointer hover:bg-accent/10 transition-colors"
+                          onClick={() => document.getElementById('new-songs-input')?.click()}
+                        >
+                          <UploadCloud className="h-12 w-12 text-muted-foreground mb-3 mx-auto" />
+                          <p className="text-foreground font-medium">{t('uploadPage.newSongs.dropzoneText')}</p>
+                          <p className="text-muted-foreground text-sm mt-1">{t('uploadPage.newSongs.acceptedFormats')}</p>
+                          <input
+                            id="new-songs-input"
+                            type="file"
+                            accept={AUDIO_ACCEPT}
+                            multiple
+                            className="hidden"
+                            onClick={(e) => e.stopPropagation()}
+                            onChange={(e) => {
+                              const picked = Array.from(e.target.files ?? []);
+                              e.target.value = '';
+                              const result = pickSongs(newSongFiles, picked, albumFormData.existingSongIds.length);
+                              setNewSongFiles(result.songs);
+                              noticeIgnoredSongs(result);
+                            }}
+                          />
+                        </div>
+                      )}
+                      {newSongFiles.length > 0 && (
+                        <div className="mt-4">
+                          <p className="text-foreground font-medium">
+                            {t('uploadPage.newSongs.filesSelected', { count: newSongFiles.length })}
+                            {!albumInProgress && ` / ${MAX_ALBUM_SONGS}`}
+                          </p>
+                          <ol className="mt-2 divide-y divide-border rounded-md border border-border">
+                            {newSongFiles.map((file, index) => (
+                              <li key={`${file.name}-${file.size}`} className="flex items-center gap-3 px-3 py-2 text-sm">
+                                <span className="w-6 text-right text-muted-foreground">
+                                  {(albumInProgress?.done ?? 0) + index + 1}
+                                </span>
+                                <span className="flex-1 truncate text-foreground">{file.name}</span>
+                                <span className="text-xs text-muted-foreground">
+                                  {t('uploadPage.newSongs.weight', { size: (file.size / 1048576).toFixed(1) })}
+                                </span>
+                                {!isUploading && (
+                                  <button
+                                    type="button"
+                                    aria-label={t('uploadPage.newSongs.remove', { name: file.name })}
+                                    className="text-muted-foreground hover:text-destructive"
+                                    onClick={() => setNewSongFiles((prev) => prev.filter((song) => song !== file))}
+                                  >
+                                    <X className="h-4 w-4" />
+                                  </button>
+                                )}
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
 
                   {/* Album Submit Button */}
+                  {albumProgress && (
+                    <div role="status">
+                      <Progress value={albumProgress.percent} className="w-full" />
+                      <p className="text-sm text-muted-foreground mt-2">
+                        {t('uploadPage.albumDetails.sendingSong', albumProgress)}
+                      </p>
+                    </div>
+                  )}
                   <div className="flex justify-end">
                     <Button
                       onClick={handleAlbumSubmit}
-                      disabled={!albumCoverPhotoFile || !albumFormData.title || !albumFormData.releaseDate || !albumFormData.genreId || isUploading}
+                      disabled={(!albumCoverPhotoFile && !albumInProgress) || !albumFormData.title || !albumFormData.releaseDate || !albumFormData.genreId || isUploading}
                       className="bg-primary hover:bg-primary-dark text-primary-foreground flex items-center gap-2"
                     >
-                      {isUploading ? t('uploadPage.albumDetails.creating') : t('uploadPage.albumDetails.createButton')}
+                      {isUploading
+                        ? t('uploadPage.albumDetails.creating')
+                        : albumInProgress
+                          ? t('uploadPage.albumDetails.resumeButton')
+                          : t('uploadPage.albumDetails.createButton')}
                     </Button>
                   </div>
                 </>

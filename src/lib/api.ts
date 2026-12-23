@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { songsMetadata } from './albumUpload';
 import axios, { AxiosResponse, AxiosError } from 'axios';
 import { authService } from './auth';
 import { mapLyricsList } from './lyrics/mappers';
@@ -1072,23 +1073,16 @@ export const api = {
     }
   },
 
-  async uploadAlbum(formData: FormData): Promise<ApiResponse<AlbumUploadResponse>> {
+  async uploadAlbum(formData: FormData, onPart?: (part: number) => void): Promise<ApiResponse<AlbumUploadResponse>> {
     try {
-      console.log('Uploading album with FormData:', formData);
-      console.log('FormData entries:');
-      for (const [key, value] of formData.entries()) {
-        console.log(`${key}:`, value);
-      }
-      
-      // Un album (plusieurs titres + pochette) peut largement dépasser le délai
-      // par défaut de l'API (60s) sur une connexion lente — d'où le délai plus long ici.
+      // La pochette et une chanson peuvent dépasser le délai habituel (60 s) sur une connexion lente.
       const response: AxiosResponse<ApiResponse<AlbumUploadResponse>> = await apiClient.post('/artist/create-album', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
         timeout: 600000,
+        onUploadProgress: (event) => onPart?.(event.progress ?? 0),
       });
-      console.log('Album upload response:', response);
       return response.data;
     } catch (error: any) {
       console.error('Album upload error:', error);
@@ -1263,6 +1257,38 @@ export const api = {
     }
   },
 
+  /** Ajoute une chanson à un album. Renvoyée deux fois, elle n'y entre qu'une fois. */
+  async addAlbumSong(albumId: string, file: File, explicit: boolean, onPart?: (part: number) => void): Promise<void> {
+    const formData = new FormData();
+    formData.append('newSongs', songsMetadata([file], explicit));
+    formData.append('songFiles', file);
+    try {
+      await apiClient.patch(`/artist/albums/${albumId}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 600000,
+        onUploadProgress: (event) => onPart?.(event.progress ?? 0),
+      });
+    } catch (error: any) {
+      if (error instanceof ApiError) throw error;
+      throw new ApiError(
+        error.response?.data?.message || 'Le réseau a coupé pendant l\'envoi de la chanson.',
+        error.response?.status ?? 0
+      );
+    }
+  },
+
+  /** Album créé à l'instant sous ce titre : le serveur l'a reçu, mais sa réponse s'est perdue en route. */
+  async findJustCreatedAlbum(title: string): Promise<string | null> {
+    try {
+      const { data } = await this.getUploadedAlbums(1, 5);
+      const recent = Date.now() - 20 * 60 * 1000;
+      const album = data.albums.find((a) => a.title === title.trim() && new Date(a.createdAt).getTime() > recent);
+      return album?._id ?? null;
+    } catch {
+      return null;
+    }
+  },
+
   async updateAlbum(albumId: string, data: {
     title?: string;
     releaseDate?: string;
@@ -1272,11 +1298,9 @@ export const api = {
     coverPhoto?: File;
     /** Titres déjà téléversés (hors de cet album) à y rattacher. */
     existingSongIds?: string[];
-    /** Nouveaux fichiers audio à ajouter directement à cet album. */
-    newSongFiles?: File[];
   }): Promise<ApiResponse<{ message: string }>> {
     try {
-      const hasFiles = Boolean(data.coverPhoto) || Boolean(data.newSongFiles?.length);
+      const hasFiles = Boolean(data.coverPhoto);
 
       if (hasFiles) {
         const formData = new FormData();
@@ -1287,19 +1311,7 @@ export const api = {
         if (data.caption !== undefined) formData.append('caption', data.caption);
         if (data.coverPhoto) formData.append('coverPhoto', data.coverPhoto);
         if (data.existingSongIds?.length) formData.append('existingSongIds', data.existingSongIds.join(','));
-        if (data.newSongFiles?.length) {
-          const newSongsMetadata = data.newSongFiles.map((file) => ({
-            title: file.name.replace(/\.[^/.]+$/, ''),
-            duration: 0,
-            collaborators: [],
-            isExplicit: data.explicit ?? false,
-            lyrics: '',
-          }));
-          formData.append('newSongs', JSON.stringify(newSongsMetadata));
-          data.newSongFiles.forEach((file) => formData.append('songFiles', file));
-        }
 
-        // Un ajout de plusieurs titres peut dépasser le délai par défaut de l'API (60s).
         const response: AxiosResponse<ApiResponse<{ message: string }>> = await apiClient.patch(
           `/artist/albums/${albumId}`,
           formData,

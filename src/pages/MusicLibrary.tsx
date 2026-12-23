@@ -18,6 +18,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api, ApiError, AlbumDetailTrack, DeletedSong, Genre, extractGenreId, getGenreId, UploadedSong } from "@/lib/api";
+import { AUDIO_ACCEPT, pickSongs, sendSongs } from "@/lib/albumUpload";
+import { useSongPickNotice } from "@/hooks/use-song-pick-notice";
 import { ROUTES } from "@/constants/routes";
 
 const toDateInputValue = (dateString: string) => {
@@ -76,10 +78,6 @@ type EditForm = {
   newSongFiles: File[];
 };
 
-/** Nombre max. de titres qu'on peut ajouter à un album existant en une fois — même
- * limite que celle imposée par le backend à la création (voir Upload.tsx). */
-const MAX_NEW_SONGS_PER_ALBUM = 10;
-
 const getSongAlbumId = (album: UploadedSong['album']): string | null => {
   if (!album) return null;
   if (typeof album === 'string') return album;
@@ -133,6 +131,9 @@ const MusicLibrary = () => {
   });
   const [isSaving, setIsSaving] = useState(false);
   const [analyticsRelease, setAnalyticsRelease] = useState<CombinedRelease | null>(null);
+  /** Chansons en cours d'ajout à un album. */
+  const [songsSent, setSongsSent] = useState<{ current: number; total: number } | null>(null);
+  const noticeIgnoredSongs = useSongPickNotice();
   const [albumTracksById, setAlbumTracksById] = useState<Record<string, AlbumDetailTrack[]>>({});
   const [loadingAlbumTracksId, setLoadingAlbumTracksId] = useState<string | null>(null);
   const [albumTracksErrorId, setAlbumTracksErrorId] = useState<string | null>(null);
@@ -423,26 +424,10 @@ const MusicLibrary = () => {
     event.target.value = '';
     if (files.length === 0) return;
 
-    const validFiles = files.filter(file => file.type.startsWith('audio/'));
-    if (validFiles.length !== files.length) {
-      toast({
-        title: t('uploadPage.toast.invalidFileTypeTitle'),
-        description: t('uploadPage.toast.someFilesIgnoredDescription'),
-        variant: "destructive",
-      });
-    }
-
-    setEditForm((prev) => {
-      const combined = [...prev.newSongFiles, ...validFiles];
-      if (combined.length > MAX_NEW_SONGS_PER_ALBUM) {
-        toast({
-          title: t('uploadPage.toast.tooManySongsTitle'),
-          description: t('uploadPage.toast.tooManySongsDescription', { max: MAX_NEW_SONGS_PER_ALBUM, count: combined.length }),
-          variant: "destructive",
-        });
-      }
-      return { ...prev, newSongFiles: combined.slice(0, MAX_NEW_SONGS_PER_ALBUM) };
-    });
+    const alreadyInAlbum = (editingRelease?.songsCount ?? 0) + editForm.existingSongIds.length;
+    const result = pickSongs(editForm.newSongFiles, files, alreadyInAlbum);
+    setEditForm((prev) => ({ ...prev, newSongFiles: result.songs }));
+    noticeIgnoredSongs(result);
   };
 
   const handleCoverPhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -494,8 +479,23 @@ const MusicLibrary = () => {
           caption: editForm.caption,
           coverPhoto: editForm.coverPhoto || undefined,
           existingSongIds: editForm.existingSongIds.length ? editForm.existingSongIds : undefined,
-          newSongFiles: editForm.newSongFiles.length ? editForm.newSongFiles : undefined,
         });
+        // Déjà enregistré : une reprise n'enverra plus que les chansons restantes.
+        setEditForm((prev) => ({ ...prev, coverPhoto: null, existingSongIds: [] }));
+
+        const total = editForm.newSongFiles.length;
+        const { remaining, error } = await sendSongs(editForm.newSongFiles, {
+          send: (file, onPart) => api.addAlbumSong(editingRelease.id, file, editForm.explicit, onPart),
+          onProgress: (sent) => setSongsSent({ current: Math.min(sent + 1, total), total }),
+        });
+        setEditForm((prev) => ({ ...prev, newSongFiles: remaining }));
+        if (remaining.length) {
+          refreshData();
+          throw new ApiError(
+            `${t('uploadPage.toast.albumInterruptedDescription', { done: total - remaining.length, total })} ${error instanceof ApiError ? error.message : ''}`,
+            0
+          );
+        }
       }
 
       toast({
@@ -514,6 +514,7 @@ const MusicLibrary = () => {
       });
     } finally {
       setIsSaving(false);
+      setSongsSent(null);
     }
   };
 
@@ -1538,8 +1539,9 @@ const MusicLibrary = () => {
                     <Input
                       id="edit-new-songs"
                       type="file"
-                      accept=".mp3,.wav,.flac"
+                      accept={AUDIO_ACCEPT}
                       multiple
+                      disabled={isSaving}
                       onChange={handleNewSongFilesChange}
                     />
                     {editForm.newSongFiles.length > 0 && (
@@ -1586,7 +1588,9 @@ const MusicLibrary = () => {
               {isSaving ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  {t('musicLibraryPage.editDialog.saving')}
+                  {songsSent && songsSent.total > 0
+                    ? t('musicLibraryPage.editDialog.sendingSong', songsSent)
+                    : t('musicLibraryPage.editDialog.saving')}
                 </>
               ) : (
                 t('musicLibraryPage.editDialog.save')
