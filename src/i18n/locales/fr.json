@@ -634,7 +634,8 @@
       "explicitLabel": "Contenu explicite",
       "cancel": "Annuler",
       "save": "Enregistrer",
-      "saving": "Enregistrement..."
+      "saving": "Enregistrement...",
+      "sendingSong": "Chanson {{current}} sur {{total}}…"
     },
     "analyticsDialog": {
       "subtitle": "Statistiques • {{genre}}",
@@ -783,7 +784,9 @@
       "existingSongsEmpty": "Aucun titre trouvé.",
       "existingSongsHint": "Sélectionnez des titres déjà téléversés à inclure dans cet album",
       "creating": "Création de l'album...",
-      "createButton": "Créer l'album"
+      "createButton": "Créer l'album",
+      "sendingSong": "Envoi de la chanson {{current}} sur {{total}} ({{percent}} %). Ne fermez pas cette page.",
+      "resumeButton": "Reprendre l'envoi"
     },
     "newSongs": {
       "title": "Nouveaux titres",
@@ -791,7 +794,9 @@
       "filesSelected_one": "{{count}} titre sélectionné",
       "filesSelected_other": "{{count}} titres sélectionnés",
       "dropzoneText": "Cliquez pour téléverser de nouveaux titres",
-      "acceptedFormats": "Formats acceptés : MP3, WAV, FLAC"
+      "acceptedFormats": "20 chansons au plus par album. Formats : MP3, WAV, FLAC, M4A, AAC (50 Mo par chanson)",
+      "weight": "{{size}} Mo",
+      "remove": "Retirer {{name}}"
     },
     "contentDetails": {
       "podcastTitle": "Détails de l'épisode",
@@ -820,8 +825,7 @@
       "missingCoverPhotoAlbumDescription": "Sélectionnez une photo de couverture pour votre album.",
       "missingRequiredFieldsTitle": "Champs obligatoires manquants",
       "missingRequiredFieldsDescription": "Remplissez tous les champs requis (titre, date de sortie, genre).",
-      "tooManySongsTitle": "Trop de titres sélectionnés",
-      "tooManySongsDescription": "Un album ne peut pas contenir plus de {{max}} nouveaux titres à la fois ({{count}} sélectionnés). Téléversez le reste dans un second temps, ou ajoutez-les à l'album ensuite depuis votre bibliothèque.",
+      "tooManySongsTitle": "Un album contient 20 chansons au plus",
       "uploadSuccessTitle": "Téléversement réussi",
       "uploadSuccessDescription": "Votre titre a été téléversé avec succès !",
       "unexpectedUploadErrorDescription": "Une erreur inattendue s'est produite pendant le téléversement.",
@@ -832,7 +836,17 @@
       "albumCreationFailedTitle": "Échec de la création de l'album",
       "someFilesIgnoredDescription": "Certains fichiers n'étaient pas des fichiers audio et ont été ignorés.",
       "featureNotReadyTitle": "Bientôt disponible",
-      "featureNotReadyDescription": "Le téléversement de ce type de contenu arrive très prochainement. Réessayez plus tard."
+      "featureNotReadyDescription": "Le téléversement de ce type de contenu arrive très prochainement. Réessayez plus tard.",
+      "tooManySongsDescription_one": "Un album contient {{max}} chansons au plus : {{count}} chanson n'a pas été ajoutée.",
+      "tooManySongsDescription_other": "Un album contient {{max}} chansons au plus : {{count}} chansons n'ont pas été ajoutées.",
+      "songsIgnoredTitle": "Certains fichiers n'ont pas été ajoutés",
+      "songsNotAudio": "Format non accepté : {{names}}.",
+      "songsTooHeavy": "Plus de 50 Mo : {{names}}.",
+      "songsSameTitle": "Titre déjà choisi : {{names}}.",
+      "albumSongsReceived_one": "Votre album et sa chanson sont bien arrivés. AsraPa va les vérifier.",
+      "albumSongsReceived_other": "Votre album et ses {{count}} chansons sont bien arrivés. AsraPa va les vérifier.",
+      "albumInterruptedTitle": "Envoi interrompu",
+      "albumInterruptedDescription": "{{done}} chansons sur {{total}} sont déjà dans l'album. Reprenez pour envoyer les autres."
     }
   },
   "accountSettingsPage": {

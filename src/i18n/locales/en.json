@@ -634,7 +634,8 @@
       "explicitLabel": "Explicit content",
       "cancel": "Cancel",
       "save": "Save",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "sendingSong": "Song {{current}} of {{total}}…"
     },
     "analyticsDialog": {
       "subtitle": "Statistics • {{genre}}",
@@ -783,7 +784,9 @@
       "existingSongsEmpty": "No track found.",
       "existingSongsHint": "Select tracks you've already uploaded to include in this album",
       "creating": "Creating album...",
-      "createButton": "Create album"
+      "createButton": "Create album",
+      "sendingSong": "Sending song {{current}} of {{total}} ({{percent}}%). Keep this page open.",
+      "resumeButton": "Resume upload"
     },
     "newSongs": {
       "title": "New tracks",
@@ -791,7 +794,9 @@
       "filesSelected_one": "{{count}} track selected",
       "filesSelected_other": "{{count}} tracks selected",
       "dropzoneText": "Click to upload new tracks",
-      "acceptedFormats": "Accepted formats: MP3, WAV, FLAC"
+      "acceptedFormats": "Up to 20 songs per album. Formats: MP3, WAV, FLAC, M4A, AAC (50 MB per song)",
+      "weight": "{{size}} MB",
+      "remove": "Remove {{name}}"
     },
     "contentDetails": {
       "podcastTitle": "Episode details",
@@ -820,8 +825,7 @@
       "missingCoverPhotoAlbumDescription": "Select a cover photo for your album.",
       "missingRequiredFieldsTitle": "Missing required fields",
       "missingRequiredFieldsDescription": "Fill in all required fields (title, release date, genre).",
-      "tooManySongsTitle": "Too many tracks selected",
-      "tooManySongsDescription": "An album can't include more than {{max}} new tracks at once ({{count}} selected). Upload the rest separately, or add them to the album afterward from your library.",
+      "tooManySongsTitle": "An album holds up to 20 songs",
       "uploadSuccessTitle": "Upload successful",
       "uploadSuccessDescription": "Your track was uploaded successfully!",
       "unexpectedUploadErrorDescription": "An unexpected error occurred during the upload.",
@@ -832,7 +836,17 @@
       "albumCreationFailedTitle": "Album creation failed",
       "someFilesIgnoredDescription": "Some files were not audio files and were ignored.",
       "featureNotReadyTitle": "Coming soon",
-      "featureNotReadyDescription": "Uploading this type of content is coming very soon. Please try again later."
+      "featureNotReadyDescription": "Uploading this type of content is coming very soon. Please try again later.",
+      "tooManySongsDescription_one": "An album holds up to {{max}} songs: {{count}} song was not added.",
+      "tooManySongsDescription_other": "An album holds up to {{max}} songs: {{count}} songs were not added.",
+      "songsIgnoredTitle": "Some files were not added",
+      "songsNotAudio": "Unsupported format: {{names}}.",
+      "songsTooHeavy": "Over 50 MB: {{names}}.",
+      "songsSameTitle": "Title already chosen: {{names}}.",
+      "albumSongsReceived_one": "Your album and its song have arrived. AsraPa will review them.",
+      "albumSongsReceived_other": "Your album and its {{count}} songs have arrived. AsraPa will review them.",
+      "albumInterruptedTitle": "Upload interrupted",
+      "albumInterruptedDescription": "{{done}} of {{total}} songs are already in the album. Resume to send the others."
     }
   },
   "accountSettingsPage": {
