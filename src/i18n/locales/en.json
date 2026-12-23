@@ -1003,23 +1003,23 @@
       },
       "podcast": {
         "name": "Audio podcast",
-        "price": "10,000 FCFA",
-        "detail": "per episode",
+        "price": "Free",
+        "detail": "at launch",
         "steps": [
           "Create your creator account.",
           "Upload your episode.",
-          "Pay and publish."
+          "Our team listens to it, then it goes live."
         ],
         "ctaLabel": "Create my account"
       },
       "sketches": {
         "name": "Sketches",
-        "price": "10,000 FCFA",
-        "detail": "per episode",
+        "price": "Free",
+        "detail": "at launch",
         "steps": [
           "Create your creator account.",
           "Upload your episode.",
-          "Pay and publish."
+          "Our team listens to it, then it goes live."
         ],
         "ctaLabel": "Create my account"
       }
@@ -1485,7 +1485,7 @@
         "items": [
           {
             "q": "How much does it cost to release my music?",
-            "a": "10,000 FCFA per year for a track, 15,000 FCFA for an EP and 25,000 FCFA for an album. Podcasts and sketches cost 10,000 FCFA per episode. Radio shows are quoted on request."
+            "a": "10,000 FCFA per year for a track, 15,000 FCFA for an EP and 25,000 FCFA for an album. Podcasts and sketches are free at launch. Radio shows are quoted on request."
           },
           {
             "q": "How do I get paid?",
