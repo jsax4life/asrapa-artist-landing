@@ -50,6 +50,7 @@
     "upload": "Upload",
     "trends": "Trends",
     "shorts": "My songs in Shorts",
+    "podcasts": "Podcasts and sketches",
     "events": "Events",
     "genres": "Genres",
     "logOut": "Log Out",
@@ -711,9 +712,9 @@
       "albumLabel": "Album",
       "albumHint": "Create an album with several tracks",
       "podcastLabel": "Podcast",
-      "podcastHint": "Upload a podcast episode",
+      "podcastHint": "Create a show, send an episode",
       "sketchLabel": "Sketch",
-      "sketchHint": "Upload a sketch"
+      "sketchHint": "Send your sketches"
     },
     "audioFile": {
       "title": "Audio file",
@@ -798,18 +799,6 @@
       "weight": "{{size}} MB",
       "remove": "Remove {{name}}"
     },
-    "contentDetails": {
-      "podcastTitle": "Episode details",
-      "podcastDescription": "Fill in the information about your podcast episode.",
-      "podcastAudioDescription": "Drag and drop your episode here, or click to browse. Accepted formats: MP3, WAV, FLAC (max size 50 MB)",
-      "sketchTitle": "Sketch details",
-      "sketchDescription": "Fill in the information about your sketch.",
-      "sketchAudioDescription": "Drag and drop your sketch here, or click to browse. Accepted formats: MP3, WAV, FLAC (max size 50 MB)",
-      "titleLabel": "Title",
-      "titlePlaceholder": "Episode title",
-      "descriptionLabel": "Description (optional)",
-      "descriptionPlaceholder": "Describe what this episode is about..."
-    },
     "toast": {
       "loadErrorTitle": "Loading error",
       "loadErrorDescription": "Unable to load artists and genres. Refresh the page.",
@@ -835,8 +824,6 @@
       "unexpectedAlbumErrorDescription": "An unexpected error occurred while creating the album.",
       "albumCreationFailedTitle": "Album creation failed",
       "someFilesIgnoredDescription": "Some files were not audio files and were ignored.",
-      "featureNotReadyTitle": "Coming soon",
-      "featureNotReadyDescription": "Uploading this type of content is coming very soon. Please try again later.",
       "tooManySongsDescription_one": "An album holds up to {{max}} songs: {{count}} song was not added.",
       "tooManySongsDescription_other": "An album holds up to {{max}} songs: {{count}} songs were not added.",
       "songsIgnoredTitle": "Some files were not added",
@@ -1829,6 +1816,129 @@
       "type": "Choose a JPG, PNG or WebP image.",
       "size": "Image too large (5 MB at most).",
       "alt": "{{name}} logo"
+    }
+  },
+  "podcasts": {
+    "pageTitle": "Podcasts and sketches",
+    "intro": "A show holds your episodes. The AsraPa team listens to each episode before it appears in the app; its followers are then notified.",
+    "create": {
+      "podcast": "Create a podcast",
+      "sketch": "Create a sketch series"
+    },
+    "kind": {
+      "podcast": "Podcast",
+      "sketch": "Sketches"
+    },
+    "maxShows": "{{max}} shows at most per account.",
+    "open": "Open",
+    "openNamed": "Open {{title}}",
+    "back": "All my shows",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "busy": "The server is busy. Try again in a moment.",
+    "failed": "Something went wrong. Try again.",
+    "hidden": "The AsraPa team removed this show from the app.",
+    "coverMissing": "Add the cover before sending an episode.",
+    "loading": {
+      "title": "Loading…"
+    },
+    "soon": {
+      "title": "Coming soon",
+      "text": "Podcasts and sketches are coming to AsraPa. You will be able to create your show and send your episodes here."
+    },
+    "error": {
+      "title": "Your shows can’t be displayed",
+      "text": "Check your Internet connection, then try again.",
+      "retry": "Try again"
+    },
+    "steps": {
+      "title": "How it works",
+      "items": [
+        "Create your show: a name, a language and a cover.",
+        "Send your episodes, one at a time.",
+        "AsraPa listens to them. Once accepted, they appear in the app."
+      ]
+    },
+    "counts": {
+      "published_one": "{{count}} episode online",
+      "published_other": "{{count}} episodes online",
+      "pending_one": "{{count}} episode waiting",
+      "pending_other": "{{count}} episodes waiting",
+      "rejected_one": "{{count}} episode declined",
+      "rejected_other": "{{count}} episodes declined",
+      "plays_one": "{{formatted}} play",
+      "plays_other": "{{formatted}} plays",
+      "followers_one": "{{formatted}} follower",
+      "followers_other": "{{formatted}} followers"
+    },
+    "status": {
+      "pending": "Waiting for an answer",
+      "published": "Online",
+      "rejected": "Declined"
+    },
+    "cover": {
+      "label": "Show cover",
+      "help": "Preferably square, JPG, PNG or WebP, at least 300 pixels, 5 MB at most.",
+      "add": "Add the cover",
+      "change": "Change the cover",
+      "done": "Cover saved.",
+      "required": "Choose the show cover.",
+      "type": "Choose a JPG, PNG or WebP image.",
+      "size": "Image too large (5 MB at most)."
+    },
+    "form": {
+      "editTitle": "Edit the show",
+      "name": "Show name",
+      "namePlaceholder": {
+        "podcast": "E.g. Grandmother’s tales",
+        "sketch": "E.g. Moursal laughs"
+      },
+      "description": "About the show (optional)",
+      "descriptionPlaceholder": "What do you talk about, and to whom?",
+      "category": "Category",
+      "language": "Language",
+      "choose": "Choose…",
+      "create": "Create the show",
+      "save": "Save",
+      "saving": "Saving…",
+      "created": "Show created. Send your first episode.",
+      "updated": "Show updated.",
+      "coverFailed": "The show was created, but the cover did not go through."
+    },
+    "send": {
+      "heading": "Send an episode",
+      "intro": "The episode appears in the app once the AsraPa team accepts it.",
+      "needCover": "Add the show cover first.",
+      "title": "Episode title",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Guests, topics…",
+      "file": "Audio file",
+      "fileHelp": "MP3, M4A or AAC, {{max}} MB at most",
+      "duration": "Length: {{duration}}",
+      "fileType": "Accepted formats: MP3, M4A or AAC.",
+      "fileSize": "File too large ({{max}} MB at most).",
+      "fileUnreadable": "The length of this audio file can’t be read.",
+      "fileTooLong": "An episode lasts 6 hours at most.",
+      "fileMissing": "Choose the episode’s audio file.",
+      "sending": "Sending: {{percent}}%. Don’t close this page.",
+      "submit": "Send the episode",
+      "done": "Episode sent. AsraPa will listen to it."
+    },
+    "episodes": {
+      "title": "My episodes",
+      "none": "No episodes yet.",
+      "reason": "Reason: {{reason}}"
+    },
+    "delete": {
+      "show": "Delete",
+      "confirm": "Delete",
+      "episodeNamed": "Delete {{title}}",
+      "showTitle": "Delete “{{title}}”?",
+      "showText": "The show, all its episodes and its followers will be erased for good.",
+      "episodeTitle": "Delete “{{title}}”?",
+      "episodeText": "The episode and its audio file will be erased for good.",
+      "showDone": "Show deleted.",
+      "episodeDone": "Episode deleted."
     }
   }
 }

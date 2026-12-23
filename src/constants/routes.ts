@@ -20,6 +20,7 @@ export const ROUTES = {
   UPLOAD: '/dashboard/upload',
   TRENDS: '/dashboard/trends',
   SHORTS: '/dashboard/shorts',
+  PODCASTS: '/dashboard/podcasts',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
   RADIO: '/radio',

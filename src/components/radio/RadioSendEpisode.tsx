@@ -3,25 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { btnRed, card } from '@/components/site/styles';
+import { readDuration } from '@/lib/audioUpload';
 import { audioType, chadDay, formatDuration, getPrograms, MAX_AUDIO_BYTES, RadioProgram, sendEpisode, shiftDay } from '@/lib/radio';
 import { ErrorText, Field, inputClass, isExpired, useRadioError } from './shared';
 
 const NEW = '__new';
-
-function readDuration(file: File): Promise<number | null> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const audio = new Audio();
-    const finish = (seconds: number | null) => {
-      URL.revokeObjectURL(url);
-      resolve(seconds);
-    };
-    audio.preload = 'metadata';
-    audio.onloadedmetadata = () => finish(Number.isFinite(audio.duration) && audio.duration > 0 ? Math.round(audio.duration) : null);
-    audio.onerror = () => finish(null);
-    audio.src = url;
-  });
-}
 
 export default function RadioSendEpisode({ onExpired, onSent }: { onExpired: () => void; onSent: () => void }) {
   const { t } = useTranslation();

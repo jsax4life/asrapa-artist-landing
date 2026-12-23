@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Calendar,
   Clapperboard,
+  Podcast,
   LogOut,
   Settings as SettingsIcon,
 } from "lucide-react";
@@ -51,6 +52,7 @@ export function AppSidebar() {
     { titleKey: "sidebar.upload", url: ROUTES.UPLOAD, icon: Upload },
     { titleKey: "sidebar.trends", url: ROUTES.TRENDS, icon: TrendingUp },
     { titleKey: "sidebar.shorts", url: ROUTES.SHORTS, icon: Clapperboard },
+    { titleKey: "sidebar.podcasts", url: ROUTES.PODCASTS, icon: Podcast },
     { titleKey: "sidebar.events", url: ROUTES.EVENTS, icon: Calendar },
   ];
 
