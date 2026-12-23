@@ -12,6 +12,7 @@ import { ErrorText } from '@/components/radio/shared';
 import { deleteEpisode, deleteShow, errorText, fetchEpisodes, sendCover, type Episode, type PodcastOptions, type Show } from '@/lib/podcasts';
 import { formatDuration } from '@/lib/radio';
 import { Cover, CoverPicker } from './Cover';
+import EpisodePayment from './EpisodePayment';
 import SendEpisode from './SendEpisode';
 import ShowForm from './ShowForm';
 
@@ -116,7 +117,8 @@ export default function ShowDetails({ show, options, onBack, onChanged }: Props)
           <Panel title={t('podcasts.send.heading')}>
             {show.coverUrl ? (
               <>
-                <p className="text-sm leading-relaxed text-[#C4C4C4]">{t('podcasts.send.intro')}</p>
+                <p className="text-sm leading-relaxed text-[#C4C4C4]">{t('podcasts.send.intro', { price: number(options.payment.price) })}</p>
+                {options.payment.credits > 0 && <p className="text-sm leading-relaxed text-[#8FD6AE]">{t('podcasts.payment.credits', { count: options.payment.credits })}</p>}
                 <SendEpisode showId={show.id} maxMegabytes={options.maxAudioMegabytes} onSent={onChanged} />
               </>
             ) : (
@@ -140,7 +142,8 @@ export default function ShowDetails({ show, options, onBack, onChanged }: Props)
                       {day(e.publishedAt ?? e.createdAt)} · {formatDuration(e.durationSeconds)}
                       {e.status === 'published' && ` · ${t('podcasts.counts.plays', { count: e.plays, formatted: number(e.plays) })}`}
                     </span>
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_STYLE[e.status]}`}>{t(`podcasts.status.${e.status}`)}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_STYLE[e.status]}`}>{t(e.status === 'pending' && e.payment.status !== 'received' ? 'podcasts.status.toPay' : `podcasts.status.${e.status}`)}</span>
+                    {e.status === 'pending' && <EpisodePayment episode={e} options={options.payment} onChanged={onChanged} />}
                     {e.status === 'rejected' && e.rejectReason && <p className="break-words text-sm text-[#E0E0E0]">{t('podcasts.episodes.reason', { reason: e.rejectReason })}</p>}
                   </div>
                   <button

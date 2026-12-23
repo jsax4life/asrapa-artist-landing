@@ -1885,7 +1885,7 @@
       "title": "Comment ça marche",
       "items": [
         "Créez votre émission : un nom, une langue et une pochette.",
-        "Envoyez vos épisodes, un par un.",
+        "Envoyez vos épisodes, un par un, et payez-les par mobile money.",
         "AsraPa les écoute. Une fois acceptés, ils paraissent dans l’application."
       ]
     },
@@ -1904,7 +1904,8 @@
     "status": {
       "pending": "En attente de réponse",
       "published": "En ligne",
-      "rejected": "Refusé"
+      "rejected": "Refusé",
+      "toPay": "En attente de paiement"
     },
     "cover": {
       "label": "Pochette de l’émission",
@@ -1937,7 +1938,7 @@
     },
     "send": {
       "heading": "Envoyer un épisode",
-      "intro": "L’épisode paraît dans l’application après l’accord de l’équipe AsraPa.",
+      "intro": "L’épisode coûte {{price}} FCFA, à payer par mobile money après l’envoi. Il paraît dans l’application après l’accord de l’équipe AsraPa.",
       "needCover": "Mettez d’abord la pochette de l’émission.",
       "title": "Titre de l’épisode",
       "description": "Description (facultatif)",
@@ -1952,7 +1953,7 @@
       "fileMissing": "Choisissez le fichier audio de l’épisode.",
       "sending": "Envoi : {{percent}} %. Ne fermez pas cette page.",
       "submit": "Envoyer l’épisode",
-      "done": "Épisode envoyé. AsraPa va l’écouter."
+      "done": "Épisode envoyé."
     },
     "episodes": {
       "title": "Mes épisodes",
@@ -1966,9 +1967,37 @@
       "showTitle": "Supprimer « {{title}} » ?",
       "showText": "L’émission, tous ses épisodes et ses abonnés seront effacés pour toujours.",
       "episodeTitle": "Supprimer « {{title}} » ?",
-      "episodeText": "L’épisode et son fichier audio seront effacés pour toujours.",
+      "episodeText": "L’épisode et son fichier audio seront effacés pour toujours. S’il est payé et pas encore paru, votre paiement servira au prochain épisode.",
       "showDone": "Émission supprimée.",
       "episodeDone": "Épisode supprimé."
+    },
+    "payment": {
+      "heading": "Payer l’épisode : {{price}}",
+      "pay": "Payer {{price}}",
+      "method": "Opérateur",
+      "phone": "Numéro qui paie",
+      "phoneHelp": "Une demande de confirmation arrive sur ce téléphone.",
+      "confirm": "Payer",
+      "sending": "Demande en cours…",
+      "processing": "Demande de {{price}} envoyée. Acceptez-la sur votre téléphone ; cette page se met à jour toute seule.",
+      "check": "Vérifier le paiement",
+      "checking": "Vérification…",
+      "received": "Payé : {{price}}",
+      "receivedToast": "Paiement reçu. AsraPa va écouter votre épisode.",
+      "notDone": "Le paiement n’a pas abouti. Votre épisode est gardé : vous pouvez réessayer.",
+      "closed": "Le prix est de {{price}}. Le paiement par mobile money n’est pas encore ouvert ici.",
+      "contact": "Écrire à AsraPa sur WhatsApp",
+      "methodsFailed": "Les opérateurs ne s’affichent pas. Réessayez dans un instant.",
+      "noMethod": "Aucun opérateur n’est disponible pour le moment.",
+      "credits_one": "Vous avez {{count}} paiement d’avance : votre prochain épisode est déjà payé.",
+      "credits_other": "Vous avez {{count}} paiements d’avance : vos prochains épisodes sont déjà payés.",
+      "errors": {
+        "invalid": "Vérifiez l’opérateur et le numéro de téléphone.",
+        "changed": "Le paiement de cet épisode a changé. Regardez son état ci-dessus.",
+        "tooMany": "Trop d’essais. Patientez quelques minutes.",
+        "network": "Connexion perdue. Vérifiez le paiement avant de recommencer.",
+        "failed": "L’opérateur n’a pas répondu. Réessayez dans un instant."
+      }
     }
   }
 }

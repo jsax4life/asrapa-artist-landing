@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { apiClient, ApiError } from './api';
-import { audioProblem, errorText, fetchStudio, sendEpisode } from './podcasts';
+import { audioProblem, errorText, fetchStudio, paymentErrorKey, sendEpisode } from './podcasts';
 
 const request = vi.spyOn(apiClient, 'request');
 afterEach(() => request.mockReset());
@@ -37,5 +37,11 @@ describe('espace podcasts et sketchs', () => {
     expect(errorText(new ApiError('Émission introuvable.', 404), texts)).toBe('Émission introuvable.');
     expect(errorText(new ApiError('HTTP error! status: 502', 502), texts)).toBe('occupé');
     expect(errorText(new Error('x'), texts)).toBe('autre');
+  });
+
+  it('explique une erreur de paiement sans texte technique', () => {
+    const key = (status: number) => paymentErrorKey(new ApiError('x', status));
+    expect([400, 409, 429, 0, 502, 503, 504].map(key)).toEqual(['invalid', 'changed', 'tooMany', 'network', 'failed', 'failed', 'failed']);
+    expect(paymentErrorKey(new Error('x'))).toBe('failed');
   });
 });

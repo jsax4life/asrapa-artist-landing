@@ -6,6 +6,8 @@ import { audioType } from './radio';
 
 export type ShowKind = 'podcast' | 'sketch';
 export type EpisodeStatus = 'pending' | 'published' | 'rejected';
+/** due : à payer ; processing : demande partie, l'accord sur le téléphone est attendu ; received : payé. */
+export type PaymentStatus = 'due' | 'processing' | 'received';
 export interface Named {
   slug: string;
   name: string;
@@ -35,6 +37,7 @@ export interface Episode {
   createdAt: string;
   publishedAt: string | null;
   plays: number;
+  payment: { status: PaymentStatus };
 }
 
 export interface PodcastOptions {
@@ -43,6 +46,14 @@ export interface PodcastOptions {
   sketchCategory: string;
   maxAudioMegabytes: number;
   maxShows: number;
+  /** Prix d'un épisode, paiements d'avance, et si le paiement mobile money est ouvert. */
+  payment: { price: number; credits: number; available: boolean };
+}
+
+export interface PayMethod {
+  id: string;
+  name: string;
+  phoneCountryCode: string;
 }
 
 export interface ShowFields {
@@ -76,6 +87,19 @@ export const sendCover = (id: string, file: File) =>
   call({ method: 'POST', url: `/${id}/cover`, data: file, headers: { 'Content-Type': file.type } });
 export const fetchEpisodes = (id: string) => call<{ episodes: Episode[] }>({ url: `/${id}/episodes` }).then((d) => d.episodes);
 export const deleteEpisode = (id: string) => call({ method: 'DELETE', url: `/episodes/${id}` });
+
+export const fetchPayMethods = () => call<{ methods: PayMethod[] }>({ url: '/payment-methods' }).then((d) => d.methods);
+/** Le serveur attend l'intégrateur jusqu'à 90 secondes (trois échanges). */
+export const payEpisode = (id: string, data: { method: string; phoneNumber: string }) =>
+  call({ method: 'POST', url: `/episodes/${id}/payment`, data, timeout: 100 * 1000 });
+export const refreshPayment = (id: string) =>
+  call<{ payment: { status: PaymentStatus | 'failed' } }>({ url: `/episodes/${id}/payment`, timeout: 40 * 1000 }).then((d) => d.payment);
+
+/** Clé de podcasts.payment.errors.* pour une erreur de paiement. */
+export const paymentErrorKey = (error: unknown) => {
+  const status = error instanceof ApiError ? error.status : -1;
+  return status === 400 ? 'invalid' : status === 409 ? 'changed' : status === 429 ? 'tooMany' : status === 0 ? 'network' : 'failed';
+};
 
 const isBusy = (error: unknown) => error instanceof ApiError && error.status >= 502 && error.status <= 504;
 const isTemporary = (error: unknown) => error instanceof ApiError && (error.status === 0 || isBusy(error));

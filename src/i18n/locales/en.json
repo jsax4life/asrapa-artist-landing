@@ -1884,7 +1884,7 @@
       "title": "How it works",
       "items": [
         "Create your show: a name, a language and a cover.",
-        "Send your episodes, one at a time.",
+        "Send your episodes one by one, and pay for them by mobile money.",
         "AsraPa listens to them. Once accepted, they appear in the app."
       ]
     },
@@ -1903,7 +1903,8 @@
     "status": {
       "pending": "Waiting for an answer",
       "published": "Online",
-      "rejected": "Declined"
+      "rejected": "Declined",
+      "toPay": "Waiting for payment"
     },
     "cover": {
       "label": "Show cover",
@@ -1936,7 +1937,7 @@
     },
     "send": {
       "heading": "Send an episode",
-      "intro": "The episode appears in the app once the AsraPa team accepts it.",
+      "intro": "An episode costs {{price}} FCFA, paid by mobile money after sending. It appears in the app once the AsraPa team accepts it.",
       "needCover": "Add the show cover first.",
       "title": "Episode title",
       "description": "Description (optional)",
@@ -1951,7 +1952,7 @@
       "fileMissing": "Choose the episode’s audio file.",
       "sending": "Sending: {{percent}}%. Don’t close this page.",
       "submit": "Send the episode",
-      "done": "Episode sent. AsraPa will listen to it."
+      "done": "Episode sent."
     },
     "episodes": {
       "title": "My episodes",
@@ -1965,9 +1966,37 @@
       "showTitle": "Delete “{{title}}”?",
       "showText": "The show, all its episodes and its followers will be erased for good.",
       "episodeTitle": "Delete “{{title}}”?",
-      "episodeText": "The episode and its audio file will be erased for good.",
+      "episodeText": "The episode and its audio file will be erased for good. If it is paid and not out yet, your payment goes to your next episode.",
       "showDone": "Show deleted.",
       "episodeDone": "Episode deleted."
+    },
+    "payment": {
+      "heading": "Pay for the episode: {{price}}",
+      "pay": "Pay {{price}}",
+      "method": "Operator",
+      "phone": "Paying number",
+      "phoneHelp": "A confirmation request arrives on this phone.",
+      "confirm": "Pay",
+      "sending": "Sending the request…",
+      "processing": "Request for {{price}} sent. Accept it on your phone; this page updates by itself.",
+      "check": "Check the payment",
+      "checking": "Checking…",
+      "received": "Paid: {{price}}",
+      "receivedToast": "Payment received. AsraPa will listen to your episode.",
+      "notDone": "The payment did not go through. Your episode is kept: you can try again.",
+      "closed": "The price is {{price}}. Mobile money payment is not open here yet.",
+      "contact": "Message AsraPa on WhatsApp",
+      "methodsFailed": "Operators can’t be shown. Try again in a moment.",
+      "noMethod": "No operator is available at the moment.",
+      "credits_one": "You have {{count}} payment in advance: your next episode is already paid.",
+      "credits_other": "You have {{count}} payments in advance: your next episodes are already paid.",
+      "errors": {
+        "invalid": "Check the operator and the phone number.",
+        "changed": "This episode’s payment has changed. See its status above.",
+        "tooMany": "Too many attempts. Wait a few minutes.",
+        "network": "Connection lost. Check the payment before trying again.",
+        "failed": "The operator did not answer. Try again in a moment."
+      }
     }
   }
 }
