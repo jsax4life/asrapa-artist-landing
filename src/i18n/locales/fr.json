@@ -846,7 +846,7 @@
       "albumSongsReceived_one": "Votre album et sa chanson sont bien arrivés. AsraPa va les vérifier.",
       "albumSongsReceived_other": "Votre album et ses {{count}} chansons sont bien arrivés. AsraPa va les vérifier.",
       "albumInterruptedTitle": "Envoi interrompu",
-      "albumInterruptedDescription": "{{done}} chansons sur {{total}} sont déjà dans l'album. Reprenez pour envoyer les autres."
+      "albumInterruptedDescription": "Déjà dans l'album : {{done}} sur {{total}}. Reprenez pour envoyer les autres."
     }
   },
   "accountSettingsPage": {

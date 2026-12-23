@@ -846,7 +846,7 @@
       "albumSongsReceived_one": "Your album and its song have arrived. AsraPa will review them.",
       "albumSongsReceived_other": "Your album and its {{count}} songs have arrived. AsraPa will review them.",
       "albumInterruptedTitle": "Upload interrupted",
-      "albumInterruptedDescription": "{{done}} of {{total}} songs are already in the album. Resume to send the others."
+      "albumInterruptedDescription": "Already in the album: {{done}} of {{total}}. Resume to send the others."
     }
   },
   "accountSettingsPage": {
