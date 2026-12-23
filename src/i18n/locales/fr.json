@@ -51,6 +51,7 @@
     "trends": "Tendances",
     "shorts": "Mes titres en Shorts",
     "podcasts": "Podcasts et sketchs",
+    "prepaidCard": "AsraPa prépayée",
     "events": "Événements",
     "genres": "Genres",
     "logOut": "Se déconnecter",
@@ -2010,6 +2011,97 @@
         "AsraPa les écoute. Une fois acceptés, ils paraissent dans l’application."
       ],
       "send": "Période d’essai : vous ne payez rien. L’épisode paraît après l’accord de l’équipe AsraPa. Ensuite, un épisode coûtera {{price}} FCFA."
+    }
+  },
+  "prepaid": {
+    "title": "AsraPa prépayée",
+    "tag": "Prépayée",
+    "balance": "Solde",
+    "loading": "Chargement…",
+    "soon": "La carte AsraPa prépayée n’est pas encore ouverte.",
+    "error": "Impossible de charger votre carte. Vérifiez votre connexion.",
+    "sending": "Envoi…",
+    "onlyAsraPa": "Le solde se dépense uniquement chez AsraPa. Il ne peut être ni retiré, ni dépensé ailleurs.",
+    "blocked": "Cette carte est bloquée. Votre solde est conservé. Contactez l’assistance AsraPa.",
+    "errors": {
+      "busy": "Le serveur est occupé. Réessayez dans un instant."
+    },
+    "actions": {
+      "topup": "Recharger",
+      "pay": "Payer un forfait"
+    },
+    "plans": {
+      "single": "Forfait Titre",
+      "ep": "Forfait EP",
+      "album": "Forfait Album"
+    },
+    "waiting": {
+      "title": "Demande en examen",
+      "text": "L’équipe AsraPa vérifie votre demande. Votre carte apparaîtra ici dès qu’elle est acceptée.",
+      "reference": "Référence {{reference}}",
+      "cancel": "Annuler ma demande"
+    },
+    "ask": {
+      "intro": "Une carte pour payer vos forfaits Titre, EP ou Album sans carte bancaire. Vous la rechargez, puis vous payez directement ici.",
+      "name": "Nom sur la carte",
+      "phone": "Téléphone (8 chiffres)",
+      "city": "Ville",
+      "accept": "J’accepte que le solde se dépense uniquement chez AsraPa et ne puisse pas être retiré.",
+      "button": "Demander ma carte",
+      "free": "Gratuit. L’équipe AsraPa examine chaque demande.",
+      "badPhone": "Le numéro compte 8 chiffres, sans l’indicatif.",
+      "refused": "Votre dernière demande n’a pas été acceptée",
+      "reasons": {
+        "phone_unreachable": "Numéro de téléphone injoignable.",
+        "duplicate_account": "Un autre compte utilise déjà ces informations.",
+        "incomplete_information": "Informations incomplètes."
+      }
+    },
+    "topup": {
+      "ways": {
+        "scratch": "Carte à gratter",
+        "gift": "Code cadeau",
+        "mobile": "Mobile money"
+      },
+      "help": {
+        "scratch": "Grattez la carte achetée chez un agent AsraPa, puis tapez les 16 caractères.",
+        "gift": "Tapez les 16 caractères du code cadeau reçu. Son montant s’ajoute à votre carte."
+      },
+      "badCode": "Le code compte 16 lettres ou chiffres. Vérifiez votre carte.",
+      "added": "{{amount}} ajoutés à votre carte.",
+      "closed": "Les recharges ne sont pas encore ouvertes.",
+      "operator": "Opérateur",
+      "amount": "Montant, de {{min}} à {{max}}",
+      "check": "Vérifier",
+      "confirmOnPhone": "Confirmez sur votre téléphone. La carte est créditée dès que l’opérateur valide.",
+      "failed": "La recharge n’a pas abouti. Rien n’a été débité."
+    },
+    "pay": {
+      "button": "Payer {{amount}}",
+      "done": "Forfait payé. Il est disponible sur votre compte.",
+      "missing": "Il manque {{amount}} sur votre carte.",
+      "note": "Si le forfait ne peut pas être activé, votre carte n’est pas débitée."
+    },
+    "pin": {
+      "label": "Code PIN",
+      "create": "Créer un code PIN",
+      "change": "Changer le code PIN",
+      "help": "4 chiffres, demandés à chaque paiement. Évitez 1234 ou quatre chiffres identiques.",
+      "current": "Code PIN actuel",
+      "new": "Nouveau code PIN",
+      "save": "Enregistrer",
+      "saved": "Code PIN enregistré."
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "Vos recharges et vos paiements apparaîtront ici.",
+      "types": {
+        "topup_scratch": "Carte à gratter",
+        "topup_gift": "Carte cadeau reçue",
+        "topup_mobile_money": "Mobile money",
+        "payment": "Forfait",
+        "reversal": "Remboursement ou correction"
+      }
     }
   }
 }

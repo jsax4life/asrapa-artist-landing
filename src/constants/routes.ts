@@ -21,6 +21,7 @@ export const ROUTES = {
   TRENDS: '/dashboard/trends',
   SHORTS: '/dashboard/shorts',
   PODCASTS: '/dashboard/podcasts',
+  PREPAID_CARD: '/dashboard/card',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
   RADIO: '/radio',

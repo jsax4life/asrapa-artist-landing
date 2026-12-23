@@ -51,6 +51,7 @@
     "trends": "Trends",
     "shorts": "My songs in Shorts",
     "podcasts": "Podcasts and sketches",
+    "prepaidCard": "AsraPa prepaid",
     "events": "Events",
     "genres": "Genres",
     "logOut": "Log Out",
@@ -2009,6 +2010,97 @@
         "AsraPa listens to them. Once accepted, they appear in the app."
       ],
       "send": "Trial period: you pay nothing. The episode appears once the AsraPa team accepts it. Later, an episode will cost {{price}} FCFA."
+    }
+  },
+  "prepaid": {
+    "title": "AsraPa prepaid",
+    "tag": "Prepaid",
+    "balance": "Balance",
+    "loading": "Loading…",
+    "soon": "The AsraPa prepaid card is not open yet.",
+    "error": "Your card could not be loaded. Check your connection.",
+    "sending": "Sending…",
+    "onlyAsraPa": "The balance can only be spent on AsraPa. It cannot be withdrawn or spent elsewhere.",
+    "blocked": "This card is blocked. Your balance is kept. Contact AsraPa support.",
+    "errors": {
+      "busy": "The server is busy. Try again in a moment."
+    },
+    "actions": {
+      "topup": "Top up",
+      "pay": "Pay for a package"
+    },
+    "plans": {
+      "single": "Single package",
+      "ep": "EP package",
+      "album": "Album package"
+    },
+    "waiting": {
+      "title": "Request under review",
+      "text": "The AsraPa team is checking your request. Your card will appear here once accepted.",
+      "reference": "Reference {{reference}}",
+      "cancel": "Cancel my request"
+    },
+    "ask": {
+      "intro": "A card to pay for your Single, EP or Album packages without a bank card. Top it up, then pay right here.",
+      "name": "Name on card",
+      "phone": "Phone (8 digits)",
+      "city": "City",
+      "accept": "I accept that the balance can only be spent on AsraPa and cannot be withdrawn.",
+      "button": "Request my card",
+      "free": "Free. The AsraPa team reviews each request.",
+      "badPhone": "The number has 8 digits, without the country code.",
+      "refused": "Your last request was not accepted",
+      "reasons": {
+        "phone_unreachable": "Phone number unreachable.",
+        "duplicate_account": "Another account already uses these details.",
+        "incomplete_information": "Incomplete details."
+      }
+    },
+    "topup": {
+      "ways": {
+        "scratch": "Scratch card",
+        "gift": "Gift code",
+        "mobile": "Mobile money"
+      },
+      "help": {
+        "scratch": "Scratch the card bought from an AsraPa agent, then type the 16 characters.",
+        "gift": "Type the 16 characters of the gift code. Its amount is added to your card."
+      },
+      "badCode": "The code has 16 letters or digits. Check your card.",
+      "added": "{{amount}} added to your card.",
+      "closed": "Top-ups are not open yet.",
+      "operator": "Operator",
+      "amount": "Amount, from {{min}} to {{max}}",
+      "check": "Check",
+      "confirmOnPhone": "Confirm on your phone. The card is credited once the operator approves.",
+      "failed": "The top-up did not go through. Nothing was debited."
+    },
+    "pay": {
+      "button": "Pay {{amount}}",
+      "done": "Package paid. It is available on your account.",
+      "missing": "You need {{amount}} more on your card.",
+      "note": "If the package cannot be activated, your card is not debited."
+    },
+    "pin": {
+      "label": "PIN",
+      "create": "Create a PIN",
+      "change": "Change the PIN",
+      "help": "4 digits, asked for each payment. Avoid 1234 or four identical digits.",
+      "current": "Current PIN",
+      "new": "New PIN",
+      "save": "Save",
+      "saved": "PIN saved."
+    },
+    "history": {
+      "title": "History",
+      "empty": "Your top-ups and payments will appear here.",
+      "types": {
+        "topup_scratch": "Scratch card",
+        "topup_gift": "Gift card received",
+        "topup_mobile_money": "Mobile money",
+        "payment": "Package",
+        "reversal": "Refund or correction"
+      }
     }
   }
 }
