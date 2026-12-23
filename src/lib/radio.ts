@@ -9,6 +9,8 @@ import axios, { AxiosError, AxiosRequestConfig } from 'axios';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api/v1';
 const SESSION_KEY = 'asrapa_radio_session';
 export const MAX_AUDIO_BYTES = 300 * 1024 * 1024;
+export const MAX_LOGO_BYTES = 5 * 1024 * 1024;
+const LOGO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 export type EpisodeStatus = 'pending' | 'published' | 'rejected' | 'deleted';
 
@@ -172,6 +174,19 @@ export async function changePassword(currentPassword: string, newPassword: strin
 
 export const getDashboard = (month: string) => call<RadioDashboard>({ url: '/radio/dashboard', params: { month } });
 export const getPrograms = () => call<{ programs: RadioProgram[] }>({ url: '/radio/programs' }).then((d) => d.programs);
+
+/** Ce qui empêche d'envoyer ce logo (clé radio.logo.*), ou null. */
+export const logoProblem = (file: { type: string; size: number }) =>
+  !LOGO_TYPES.includes(file.type) ? 'type' : file.size > MAX_LOGO_BYTES ? 'size' : null;
+
+/** Envoie le logo ; le serveur le met au bon format et rend son adresse. */
+export const sendLogo = (file: File) =>
+  call<{ station: { logoUrl: string } }>({
+    method: 'POST',
+    url: '/radio/logo',
+    data: file,
+    headers: { 'Content-Type': file.type },
+  }).then((d) => d.station.logoUrl);
 
 const PART_RETRY_MS = [1000, 3000, 8000];
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

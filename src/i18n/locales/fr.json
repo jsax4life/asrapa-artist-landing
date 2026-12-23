@@ -1804,6 +1804,18 @@
       "submit": "Envoyer pour validation",
       "done": "Émission envoyée. Elle sera visible après validation par AsraPa.",
       "fileMissing": "Choisissez le fichier audio de l’émission."
+    },
+    "logo": {
+      "title": "Logo de votre radio",
+      "help": "Il s’affiche dans l’onglet Radio de l’application. Image carrée de préférence, JPG, PNG ou WebP, 5 Mo au plus.",
+      "none": "Pas encore de logo",
+      "add": "Mettre le logo",
+      "change": "Changer le logo",
+      "busy": "Envoi…",
+      "done": "Logo enregistré. Les auditeurs le voient dans l’application.",
+      "type": "Choisissez une image JPG, PNG ou WebP.",
+      "size": "Image trop lourde (5 Mo au plus).",
+      "alt": "Logo de {{name}}"
     }
   }
 }
