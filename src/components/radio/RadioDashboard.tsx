@@ -14,6 +14,7 @@ import {
   shiftMonth,
   shortDay,
 } from '@/lib/radio';
+import RadioLogo from './RadioLogo';
 import { ErrorText, isExpired, useRadioError } from './shared';
 
 const DAY_COLORS = ['bg-[#4A2B2B]', 'bg-[#8A5A2B]', 'bg-[#7A5F1C]', 'bg-[#1F6B42]'];
@@ -78,6 +79,7 @@ export default function RadioDashboard({ onExpired, onSend }: { onExpired: () =>
 
   return (
     <div className="flex flex-col gap-6">
+      <RadioLogo name={data.station.name} logoUrl={data.station.logoUrl} onExpired={onExpired} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-bold">{t('radio.activity')}</h2>
         <div className="flex items-center gap-2">

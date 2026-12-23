@@ -1803,6 +1803,18 @@
       "submit": "Send for review",
       "done": "Show sent. It will appear after AsraPa approves it.",
       "fileMissing": "Choose the audio file of the show."
+    },
+    "logo": {
+      "title": "Your station’s logo",
+      "help": "It appears in the Radio tab of the app. Preferably a square image: JPG, PNG or WebP, 5 MB at most.",
+      "none": "No logo yet",
+      "add": "Add the logo",
+      "change": "Change the logo",
+      "busy": "Sending…",
+      "done": "Logo saved. Listeners see it in the app.",
+      "type": "Choose a JPG, PNG or WebP image.",
+      "size": "Image too large (5 MB at most).",
+      "alt": "{{name}} logo"
     }
   }
 }

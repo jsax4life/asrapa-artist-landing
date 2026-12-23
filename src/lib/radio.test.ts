@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { audioType, chadDay, formatDuration, monthDays, shiftDay, shiftMonth, shortDay } from './radio';
+import { audioType, chadDay, formatDuration, logoProblem, monthDays, shiftDay, shiftMonth, shortDay } from './radio';
 
 describe('espace radio', () => {
   it('compte les jours au Tchad (UTC+1)', () => {
@@ -18,6 +18,12 @@ describe('espace radio', () => {
     expect(audioType({ name: 'a.mp3', type: 'audio/mpeg' })).toBe('audio/mpeg');
     expect(audioType({ name: 'Émission.M4A', type: '' })).toBe('audio/mp4');
     expect(audioType({ name: 'photo.jpg', type: 'image/jpeg' })).toBeNull();
+  });
+
+  it('refuse un logo qui n’est pas une image ou trop lourd', () => {
+    expect(logoProblem({ type: 'image/png', size: 200_000 })).toBeNull();
+    expect(logoProblem({ type: 'image/svg+xml', size: 2_000 })).toBe('type');
+    expect(logoProblem({ type: 'image/jpeg', size: 6 * 1024 * 1024 })).toBe('size');
   });
 
   it('écrit les dates et les durées', () => {
