@@ -1691,7 +1691,8 @@
     "logout": "Sign out",
     "tabs": {
       "dashboard": "Dashboard",
-      "send": "Send a show"
+      "send": "Send a show",
+      "programs": "Programmes"
     },
     "signIn": {
       "title": "Radio space",
@@ -1777,9 +1778,6 @@
       "program": "Programme",
       "choose": "Choose a programme",
       "newProgram": "Create a new programme…",
-      "newName": "New programme name",
-      "newDescription": "Programme description (optional)",
-      "usualDays": "Usual broadcast days (indicative)",
       "days": [
         "Monday",
         "Tuesday",
@@ -1816,6 +1814,37 @@
       "type": "Choose a JPG, PNG or WebP image.",
       "size": "Image too large (5 MB at most).",
       "alt": "{{name}} logo"
+    },
+    "program": {
+      "intro": "Listeners see your programmes in the Radio tab: by theme, and in the weekly schedule.",
+      "add": "Add a programme",
+      "empty": "No programmes yet.",
+      "incomplete": "Theme, days and time to fill in",
+      "edit": "Edit",
+      "editName": "Edit {{name}}",
+      "name": "Programme name",
+      "description": "Programme description (optional)",
+      "theme": "Theme",
+      "noTheme": "No theme",
+      "themeHelp": "The programme appears under this theme in the app.",
+      "days": "Usual broadcast days",
+      "time": "Usual broadcast time",
+      "timeHelp": "Chad time.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "done": "Programme saved."
+    },
+    "themes": {
+      "journal": "News",
+      "matinale": "Morning show",
+      "sport": "Sport",
+      "musique": "Music",
+      "culture": "Culture",
+      "education": "Education",
+      "sante": "Health",
+      "religion": "Religion",
+      "jeunesse": "Youth",
+      "humour": "Comedy"
     }
   },
   "podcasts": {

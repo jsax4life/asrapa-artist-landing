@@ -44,10 +44,35 @@ export interface RadioEpisode {
   deleteReason: 'expired' | 'partnership_ended' | 'rejected' | null;
 }
 
-export interface RadioProgram {
+/** Ce que la radio remplit pour un programme. `usualDays` : 1 = lundi … 7 = dimanche ; `usualTime` : 'HH:MM'. */
+export interface ProgramDetails {
+  name: string;
+  description: string;
+  theme: string | null;
+  usualDays: number[];
+  usualTime: string | null;
+}
+
+export interface RadioProgram extends Partial<ProgramDetails> {
   _id: string;
   name: string;
 }
+
+export interface ProgramTheme {
+  slug: string;
+  name: string;
+}
+
+export const EMPTY_PROGRAM: ProgramDetails = { name: '', description: '', theme: null, usualDays: [], usualTime: null };
+
+/** Fiche complète d'un programme, même s'il a été créé avant les thèmes et les heures. */
+export const programDetails = (program: RadioProgram): ProgramDetails => ({
+  name: program.name,
+  description: program.description ?? '',
+  theme: program.theme ?? null,
+  usualDays: program.usualDays ?? [],
+  usualTime: program.usualTime ?? null,
+});
 
 export interface RadioDashboard {
   station: { id: string; name: string; logoUrl: string | null };
@@ -58,7 +83,7 @@ export interface RadioDashboard {
 
 export interface NewEpisode {
   programId?: string;
-  newProgram?: { name: string; description?: string; usualDays?: number[] };
+  newProgram?: ProgramDetails;
   title: string;
   description?: string;
   broadcastDay: string;
@@ -175,6 +200,23 @@ export async function changePassword(currentPassword: string, newPassword: strin
 
 export const getDashboard = (month: string) => call<RadioDashboard>({ url: '/radio/dashboard', params: { month } });
 export const getPrograms = () => call<{ programs: RadioProgram[] }>({ url: '/radio/programs' }).then((d) => d.programs);
+
+/** Sans la liste (serveur plus ancien), la fiche s'affiche simplement sans le choix du thème. */
+export const getThemes = () =>
+  call<{ themes: ProgramTheme[] }>({ url: '/radio/program-themes' })
+    .then((d) => d.themes)
+    .catch((error) => {
+      if (error instanceof RadioError && error.code === 'expired') throw error;
+      return [] as ProgramTheme[];
+    });
+
+/** Crée un programme, ou corrige celui dont on donne l'identifiant. */
+export const saveProgram = (details: ProgramDetails, id?: string) =>
+  call<{ program: RadioProgram }>({
+    method: id ? 'PATCH' : 'POST',
+    url: id ? `/radio/programs/${id}` : '/radio/programs',
+    data: { ...details, name: details.name.trim(), description: details.description.trim() },
+  }).then((d) => d.program);
 
 /** Ce qui empêche d'envoyer ce logo (clé radio.logo.*), ou null. */
 export const logoProblem = (file: { type: string; size: number }) =>

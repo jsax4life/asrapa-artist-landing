@@ -1691,7 +1691,8 @@
     "logout": "Se déconnecter",
     "tabs": {
       "dashboard": "Tableau de bord",
-      "send": "Envoyer une émission"
+      "send": "Envoyer une émission",
+      "programs": "Programmes"
     },
     "signIn": {
       "title": "Espace radio",
@@ -1778,9 +1779,6 @@
       "program": "Programme",
       "choose": "Choisir un programme",
       "newProgram": "Créer un nouveau programme…",
-      "newName": "Nom du nouveau programme",
-      "newDescription": "Description du programme (facultatif)",
-      "usualDays": "Jours de diffusion habituels (indicatif)",
       "days": [
         "Lundi",
         "Mardi",
@@ -1817,6 +1815,37 @@
       "type": "Choisissez une image JPG, PNG ou WebP.",
       "size": "Image trop lourde (5 Mo au plus).",
       "alt": "Logo de {{name}}"
+    },
+    "program": {
+      "intro": "Les auditeurs voient vos programmes dans l’onglet Radio : par thème, et dans le programme de la semaine.",
+      "add": "Ajouter un programme",
+      "empty": "Aucun programme pour le moment.",
+      "incomplete": "Thème, jours et heure à compléter",
+      "edit": "Modifier",
+      "editName": "Modifier {{name}}",
+      "name": "Nom du programme",
+      "description": "Description du programme (facultatif)",
+      "theme": "Thème",
+      "noTheme": "Aucun thème",
+      "themeHelp": "Le programme apparaît dans ce thème dans l’application.",
+      "days": "Jours de diffusion habituels",
+      "time": "Heure de diffusion habituelle",
+      "timeHelp": "Heure du Tchad.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "done": "Programme enregistré."
+    },
+    "themes": {
+      "journal": "Journal",
+      "matinale": "Matinale",
+      "sport": "Sport",
+      "musique": "Musique",
+      "culture": "Culture",
+      "education": "Éducation",
+      "sante": "Santé",
+      "religion": "Religion",
+      "jeunesse": "Jeunesse",
+      "humour": "Humour"
     }
   },
   "podcasts": {
