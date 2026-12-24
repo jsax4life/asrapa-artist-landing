@@ -58,7 +58,8 @@
     "musicArtist": "Artiste musical",
     "profilePhotoAlt": "Photo de profil",
     "logoutToastTitle": "Déconnexion réussie",
-    "logoutToastDescription": "Vous avez été déconnecté de votre compte."
+    "logoutToastDescription": "Vous avez été déconnecté de votre compte.",
+    "myShop": "Ma boutique"
   },
   "genres": {
     "title": "Gestion des genres",
@@ -2102,6 +2103,110 @@
         "payment": "Forfait",
         "reversal": "Remboursement ou correction"
       }
+    }
+  },
+  "shop": {
+    "title": "Ma boutique",
+    "loading": "Chargement de votre boutique…",
+    "error": "Votre boutique ne se charge pas. Vérifiez votre connexion.",
+    "soon": "La Boutique AsraPa arrive bientôt. Vous pourrez y vendre vos t-shirts, casquettes et affiches à vos fans.",
+    "headline": "Vendez à vos fans",
+    "intro": "Vous déposez vos produits. AsraPa les expose, les livre et encaisse. Vous touchez {{percent}} % du prix.",
+    "new": "Nouveau produit",
+    "edit": "Modifier le produit",
+    "products": "Mes produits",
+    "sales": "Mes ventes",
+    "noSale": "Vos ventes apparaîtront ici dès qu’un fan achètera un de vos produits.",
+    "youGet": "Vous touchez {{amount}} par article vendu",
+    "inStock_one": "{{count}} en stock",
+    "inStock_other": "{{count}} en stock",
+    "declared_one": "{{count}} article",
+    "declared_other": "{{count}} articles",
+    "kpi": {
+      "reserved": "En réserve",
+      "reservedHint": "Gardé jusqu’à la livraison et la fin du délai de retour",
+      "available": "À verser",
+      "availableHint": "Dans le prochain versement",
+      "paid": "Déjà versé",
+      "paidHint": "Par mobile money",
+      "units": "Articles vendus",
+      "live_one": "{{count}} produit en vente",
+      "live_other": "{{count}} produits en vente"
+    },
+    "steps": {
+      "1": "Créez votre produit et envoyez-le à l’équipe AsraPa.",
+      "2": "S’il est accepté, déposez votre stock chez AsraPa.",
+      "3": "Recevez votre part par mobile money."
+    },
+    "status": {
+      "draft": "Brouillon",
+      "in_review": "En vérification",
+      "awaiting_stock": "Stock à déposer",
+      "live": "En vente",
+      "sold_out": "Épuisé",
+      "rejected": "Refusé"
+    },
+    "next": {
+      "in_review": "L’équipe AsraPa vérifie votre produit. Vous serez prévenu dans l’application artiste.",
+      "awaiting_stock": "Produit accepté. Déposez votre stock chez AsraPa : il sera en vente dès qu’il est compté.",
+      "live": "Vos fans peuvent l’acheter dans la Boutique AsraPa et sur votre page.",
+      "sold_out": "Tout est vendu. Déposez un nouveau stock chez AsraPa pour le remettre en vente."
+    },
+    "earning": {
+      "reserved": "En réserve",
+      "available": "À verser",
+      "in_batch": "À verser",
+      "paid": "Versé",
+      "cancelled": "Annulé"
+    },
+    "categories": {
+      "tshirt": "T-shirt",
+      "cap": "Casquette",
+      "sweat": "Sweat",
+      "poster": "Affiche",
+      "other": "Autre"
+    },
+    "form": {
+      "name": "Nom du produit",
+      "category": "Catégorie",
+      "description": "Description",
+      "price": "Prix de vente en FCFA",
+      "quantities": "Quantités que vous déposez",
+      "single": "Unique",
+      "save": "Enregistrer",
+      "saved": "Produit enregistré",
+      "minPrice": "Le prix minimum est de {{amount}}.",
+      "noQuantity": "Indiquez au moins une quantité."
+    },
+    "product": {
+      "photos": "Photos",
+      "photosHelp": "4 photos au plus, nettes, sur fond uni, sans texte ajouté. La première est la photo principale.",
+      "photoAdd": "Ajouter une photo",
+      "photoRemove": "Retirer cette photo",
+      "photoAlt": "Photo {{n}} de {{name}}",
+      "photoRequired": "Ajoutez au moins une photo.",
+      "noPhoto": "Aucune photo pour l’instant.",
+      "left": "Stock restant",
+      "refused": "Refusé : {{reason}}\nCorrigez le produit, puis renvoyez-le.",
+      "rights": "Je possède les droits sur les visuels, noms et logos imprimés sur ce produit.",
+      "contract": "J’accepte le dépôt-vente : AsraPa encaisse pour moi et me verse {{percent}} % du prix de chaque vente.",
+      "submit": "Envoyer à l’équipe AsraPa",
+      "submitted": "Produit envoyé. L’équipe AsraPa le vérifie.",
+      "remove": "Retirer le produit",
+      "removeConfirm": "Retirer « {{name}} » de votre boutique ?"
+    },
+    "payout": {
+      "title": "Où recevoir votre argent",
+      "operator": "Opérateur",
+      "phone": "Numéro mobile money (8 chiffres)",
+      "badPhone": "Tapez les 8 chiffres d’un numéro qui commence par 6 ou 9.",
+      "holder": "Nom du titulaire du compte",
+      "help": "AsraPa vérifie chaque nouveau numéro avec vous avant d’y envoyer de l’argent.",
+      "save": "Enregistrer",
+      "saved": "Numéro enregistré. AsraPa va le vérifier.",
+      "change": "Changer de numéro",
+      "verified": "Numéro vérifié par AsraPa.",
+      "pending": "En attente de vérification par AsraPa."
     }
   }
 }

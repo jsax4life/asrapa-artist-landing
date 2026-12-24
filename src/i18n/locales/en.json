@@ -58,7 +58,8 @@
     "musicArtist": "Music Artist",
     "profilePhotoAlt": "Profile photo",
     "logoutToastTitle": "Successfully logged out",
-    "logoutToastDescription": "You have been logged out of your account."
+    "logoutToastDescription": "You have been logged out of your account.",
+    "myShop": "My shop"
   },
   "genres": {
     "title": "Genre Management",
@@ -2101,6 +2102,110 @@
         "payment": "Package",
         "reversal": "Refund or correction"
       }
+    }
+  },
+  "shop": {
+    "title": "My shop",
+    "loading": "Loading your shop…",
+    "error": "Your shop is not loading. Check your connection.",
+    "soon": "The AsraPa Shop is coming soon. You will be able to sell your T-shirts, caps and posters to your fans.",
+    "headline": "Sell to your fans",
+    "intro": "You bring your products. AsraPa displays them, delivers them and collects the money. You get {{percent}}% of the price.",
+    "new": "New product",
+    "edit": "Edit product",
+    "products": "My products",
+    "sales": "My sales",
+    "noSale": "Your sales will show here as soon as a fan buys one of your products.",
+    "youGet": "You get {{amount}} per item sold",
+    "inStock_one": "{{count}} in stock",
+    "inStock_other": "{{count}} in stock",
+    "declared_one": "{{count}} item",
+    "declared_other": "{{count}} items",
+    "kpi": {
+      "reserved": "On hold",
+      "reservedHint": "Kept until delivery and the end of the return period",
+      "available": "To be paid",
+      "availableHint": "In the next payout",
+      "paid": "Already paid",
+      "paidHint": "By mobile money",
+      "units": "Items sold",
+      "live_one": "{{count}} product on sale",
+      "live_other": "{{count}} products on sale"
+    },
+    "steps": {
+      "1": "Create your product and send it to the AsraPa team.",
+      "2": "If it is accepted, bring your stock to AsraPa.",
+      "3": "Receive your share by mobile money."
+    },
+    "status": {
+      "draft": "Draft",
+      "in_review": "Under review",
+      "awaiting_stock": "Stock to bring",
+      "live": "On sale",
+      "sold_out": "Sold out",
+      "rejected": "Not accepted"
+    },
+    "next": {
+      "in_review": "The AsraPa team is checking your product. You will be told in the artist app.",
+      "awaiting_stock": "Product accepted. Bring your stock to AsraPa: it goes on sale as soon as it is counted.",
+      "live": "Your fans can buy it in the AsraPa Shop and on your page.",
+      "sold_out": "All sold. Bring new stock to AsraPa to put it back on sale."
+    },
+    "earning": {
+      "reserved": "On hold",
+      "available": "To be paid",
+      "in_batch": "To be paid",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "categories": {
+      "tshirt": "T-shirt",
+      "cap": "Cap",
+      "sweat": "Sweatshirt",
+      "poster": "Poster",
+      "other": "Other"
+    },
+    "form": {
+      "name": "Product name",
+      "category": "Category",
+      "description": "Description",
+      "price": "Selling price in FCFA",
+      "quantities": "Quantities you will bring",
+      "single": "One size",
+      "save": "Save",
+      "saved": "Product saved",
+      "minPrice": "The minimum price is {{amount}}.",
+      "noQuantity": "Enter at least one quantity."
+    },
+    "product": {
+      "photos": "Photos",
+      "photosHelp": "Up to 4 sharp photos on a plain background, with no added text. The first one is the main photo.",
+      "photoAdd": "Add a photo",
+      "photoRemove": "Remove this photo",
+      "photoAlt": "Photo {{n}} of {{name}}",
+      "photoRequired": "Add at least one photo.",
+      "noPhoto": "No photo yet.",
+      "left": "Stock left",
+      "refused": "Not accepted: {{reason}}\nFix the product, then send it again.",
+      "rights": "I own the rights to the images, names and logos printed on this product.",
+      "contract": "I accept the consignment terms: AsraPa collects the money for me and pays me {{percent}}% of the price of each sale.",
+      "submit": "Send to the AsraPa team",
+      "submitted": "Product sent. The AsraPa team is checking it.",
+      "remove": "Remove the product",
+      "removeConfirm": "Remove “{{name}}” from your shop?"
+    },
+    "payout": {
+      "title": "Where to receive your money",
+      "operator": "Operator",
+      "phone": "Mobile money number (8 digits)",
+      "badPhone": "Enter the 8 digits of a number starting with 6 or 9.",
+      "holder": "Account holder’s name",
+      "help": "AsraPa checks every new number with you before sending money to it.",
+      "save": "Save",
+      "saved": "Number saved. AsraPa will check it.",
+      "change": "Change number",
+      "verified": "Number checked by AsraPa.",
+      "pending": "Waiting to be checked by AsraPa."
     }
   }
 }
