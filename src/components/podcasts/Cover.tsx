@@ -15,13 +15,15 @@ export function Cover({ url, className }: { url: string | null; className: strin
 
 interface CoverPickerProps {
   label: ReactNode;
+  /** Nom lu par les lecteurs d'écran ; la pochette d'une émission par défaut. */
+  name?: string;
   disabled?: boolean;
   onPick: (file: File) => void;
   /** Clé podcasts.cover.* : mauvais format ou image trop lourde. */
   onProblem: (key: 'type' | 'size') => void;
 }
 
-export function CoverPicker({ label, disabled, onPick, onProblem }: CoverPickerProps) {
+export function CoverPicker({ label, name, disabled, onPick, onProblem }: CoverPickerProps) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -31,7 +33,7 @@ export function CoverPicker({ label, disabled, onPick, onProblem }: CoverPickerP
         type="file"
         accept="image/jpeg,image/png,image/webp"
         className="hidden"
-        aria-label={t('podcasts.cover.label')}
+        aria-label={name ?? t('podcasts.cover.label')}
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = ''; // choisir deux fois le même fichier doit marcher
