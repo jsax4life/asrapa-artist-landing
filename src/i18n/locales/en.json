@@ -60,7 +60,8 @@
     "logoutToastTitle": "Successfully logged out",
     "logoutToastDescription": "You have been logged out of your account.",
     "myShop": "My shop",
-    "myDistinctions": "My awards"
+    "myDistinctions": "My awards",
+    "promoteRelease": "Promote my release"
   },
   "genres": {
     "title": "Genre Management",
@@ -2267,6 +2268,93 @@
       "legal": "An AsraPa award, not equivalent to certifications by international bodies.",
       "print": "Print or save as PDF",
       "close": "Close"
+    }
+  },
+  "regie": {
+    "title": "Promote my release",
+    "headline": "Get your release known all over town.",
+    "intro": "Your posters in the city, in shops and in the app. Prices before tax, posters included.",
+    "soon": "Poster promotion is not open yet.",
+    "error": "The page could not load. Check your connection, then try again.",
+    "loading": "Loading…",
+    "tabs": {
+      "packs": "Choose a pack",
+      "campaigns": "My campaigns"
+    },
+    "choosePack": "Choose a pack",
+    "ask": "Request the {{pack}} pack",
+    "renewal": "then {{price}} FCFA per month with the same posters",
+    "packs": {
+      "proximite": "Proximité",
+      "ville": "Ville",
+      "impact": "Impact",
+      "decouverte": "Découverte",
+      "percee": "Percée",
+      "tete_affiche": "Tête d'affiche"
+    },
+    "types": {
+      "panel_6x3": "6x3 billboard",
+      "panel_4x3": "4x3 billboard",
+      "presence_plus": "Présence Plus",
+      "news_board": "News board"
+    },
+    "contents": {
+      "weeks_one": "{{count}} week on the website and in the app",
+      "weeks_other": "{{count}} weeks on the website and in the app",
+      "posts_one": "{{count}} social media post",
+      "posts_other": "{{count}} social media posts",
+      "videos_one": "{{count}} sponsored short video",
+      "videos_other": "{{count}} sponsored short videos",
+      "news_board_one": "{{count}} News board poster in shops",
+      "news_board_other": "{{count}} News board posters in shops",
+      "panel_6x3_one": "{{count}} 6x3 billboard",
+      "panel_6x3_other": "{{count}} 6x3 billboards",
+      "panel_4x3_one": "{{count}} 4x3 billboard",
+      "panel_4x3_other": "{{count}} 4x3 billboards",
+      "presence_plus_one": "{{count}} Présence Plus side",
+      "presence_plus_other": "{{count}} Présence Plus sides"
+    },
+    "form": {
+      "name": "Your name or company",
+      "phone": "Phone or WhatsApp",
+      "month": "Display month",
+      "release": "Song or album to promote",
+      "product": "Product or event to advertise (optional)",
+      "send": "Send my request",
+      "sending": "Sending…",
+      "failed": "The request was not sent. Try again.",
+      "noPayment": "No payment here: AsraPa checks the free sites, then replies to you."
+    },
+    "sent": "Request sent. AsraPa will reply on the number you gave.",
+    "noCampaign": "No campaign yet. Choose a pack to make your first request.",
+    "progress": "Campaign progress",
+    "steps": {
+      "requested": "Requested",
+      "reserved": "Booked",
+      "paid": "Paid",
+      "running": "On display",
+      "ended": "Ended"
+    },
+    "tracking": {
+      "requested": "AsraPa is checking the free sites.",
+      "reserved": "Sites booked. Payment is expected.",
+      "paid": "Payment received. The posters are being prepared.",
+      "running": "Your posters are up.",
+      "ended": "Campaign ended.",
+      "cancelled": "Campaign cancelled."
+    },
+    "reason": "Reason: {{reason}}",
+    "photoAlt": "Your poster in place",
+    "views": "people saw your ad in the app",
+    "clicks": "tapped it",
+    "places_one": "See the site",
+    "places_other": "See the {{count}} sites",
+    "public": {
+      "eyebrow": "City advertising",
+      "title": "Your brand in the street, in shops and in the app.",
+      "lead": "One price per month, before tax. Poster printing is charged separately, except for the News board.",
+      "quote": "Request a quote: {{pack}} pack",
+      "sent": "Request sent. AsraPa checks the free sites and replies with a quote."
     }
   }
 }

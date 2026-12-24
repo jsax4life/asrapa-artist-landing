@@ -60,7 +60,8 @@
     "logoutToastTitle": "Déconnexion réussie",
     "logoutToastDescription": "Vous avez été déconnecté de votre compte.",
     "myShop": "Ma boutique",
-    "myDistinctions": "Mes distinctions"
+    "myDistinctions": "Mes distinctions",
+    "promoteRelease": "Promouvoir ma sortie"
   },
   "genres": {
     "title": "Gestion des genres",
@@ -2268,6 +2269,93 @@
       "legal": "Distinction propre à AsraPa, non équivalente aux certifications des organismes internationaux.",
       "print": "Imprimer ou enregistrer en PDF",
       "close": "Fermer"
+    }
+  },
+  "regie": {
+    "title": "Promouvoir ma sortie",
+    "headline": "Faites connaître votre sortie dans toute la ville.",
+    "intro": "Vos affiches dans la ville, dans les boutiques et dans l'application. Prix hors taxes, affiches incluses.",
+    "soon": "La promotion par affiches n'est pas encore ouverte.",
+    "error": "La page ne se charge pas. Vérifiez votre connexion, puis réessayez.",
+    "loading": "Chargement…",
+    "tabs": {
+      "packs": "Choisir un pack",
+      "campaigns": "Mes campagnes"
+    },
+    "choosePack": "Choisir un pack",
+    "ask": "Demander le pack {{pack}}",
+    "renewal": "puis {{price}} FCFA par mois avec les mêmes affiches",
+    "packs": {
+      "proximite": "Proximité",
+      "ville": "Ville",
+      "impact": "Impact",
+      "decouverte": "Découverte",
+      "percee": "Percée",
+      "tete_affiche": "Tête d'affiche"
+    },
+    "types": {
+      "panel_6x3": "Panneau 6x3",
+      "panel_4x3": "Panneau 4x3",
+      "presence_plus": "Présence Plus",
+      "news_board": "News board"
+    },
+    "contents": {
+      "weeks_one": "{{count}} semaine sur le site et dans l'application",
+      "weeks_other": "{{count}} semaines sur le site et dans l'application",
+      "posts_one": "{{count}} publication sur les réseaux",
+      "posts_other": "{{count}} publications sur les réseaux",
+      "videos_one": "{{count}} vidéo courte sponsorisée",
+      "videos_other": "{{count}} vidéos courtes sponsorisées",
+      "news_board_one": "{{count}} affiche News board en boutique",
+      "news_board_other": "{{count}} affiches News board en boutique",
+      "panel_6x3_one": "{{count}} panneau 6x3",
+      "panel_6x3_other": "{{count}} panneaux 6x3",
+      "panel_4x3_one": "{{count}} panneau 4x3",
+      "panel_4x3_other": "{{count}} panneaux 4x3",
+      "presence_plus_one": "{{count}} face Présence Plus",
+      "presence_plus_other": "{{count}} faces Présence Plus"
+    },
+    "form": {
+      "name": "Votre nom ou votre entreprise",
+      "phone": "Téléphone ou WhatsApp",
+      "month": "Mois d'affichage",
+      "release": "Titre ou album à promouvoir",
+      "product": "Produit ou événement à annoncer (facultatif)",
+      "send": "Envoyer ma demande",
+      "sending": "Envoi…",
+      "failed": "La demande n'est pas partie. Réessayez.",
+      "noPayment": "Aucun paiement ici : AsraPa vérifie les emplacements libres, puis vous répond."
+    },
+    "sent": "Demande envoyée. AsraPa vous répond au numéro indiqué.",
+    "noCampaign": "Aucune campagne pour le moment. Choisissez un pack pour faire votre première demande.",
+    "progress": "Avancement de la campagne",
+    "steps": {
+      "requested": "Demandée",
+      "reserved": "Réservée",
+      "paid": "Payée",
+      "running": "Affichée",
+      "ended": "Terminée"
+    },
+    "tracking": {
+      "requested": "AsraPa vérifie les emplacements libres.",
+      "reserved": "Emplacements réservés. Le paiement est attendu.",
+      "paid": "Paiement reçu. Les affiches se préparent.",
+      "running": "Vos affiches sont en place.",
+      "ended": "Campagne terminée.",
+      "cancelled": "Campagne annulée."
+    },
+    "reason": "Motif : {{reason}}",
+    "photoAlt": "Votre affiche en place",
+    "views": "personnes ont vu votre annonce dans l'application",
+    "clicks": "l'ont touchée",
+    "places_one": "Voir l'emplacement",
+    "places_other": "Voir les {{count}} emplacements",
+    "public": {
+      "eyebrow": "Affichage en ville",
+      "title": "Votre marque dans la rue, en boutique et dans l'application.",
+      "lead": "Un prix par mois, hors taxes. L'impression des affiches est facturée en plus, sauf pour le News board.",
+      "quote": "Demander un devis : pack {{pack}}",
+      "sent": "Demande envoyée. AsraPa vérifie les emplacements libres et vous répond avec un devis."
     }
   }
 }
