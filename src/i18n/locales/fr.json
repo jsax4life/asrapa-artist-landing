@@ -59,7 +59,8 @@
     "profilePhotoAlt": "Photo de profil",
     "logoutToastTitle": "Déconnexion réussie",
     "logoutToastDescription": "Vous avez été déconnecté de votre compte.",
-    "myShop": "Ma boutique"
+    "myShop": "Ma boutique",
+    "myDistinctions": "Mes distinctions"
   },
   "genres": {
     "title": "Gestion des genres",
@@ -223,7 +224,13 @@
       "passwordsMatch": "Les mots de passe correspondent",
       "passwordsNoMatch": "Les mots de passe ne correspondent pas",
       "available": "Disponible",
-      "strength": {"veryWeak": "Très faible", "weak": "Faible", "fair": "Moyen", "good": "Bon", "strong": "Fort"},
+      "strength": {
+        "veryWeak": "Très faible",
+        "weak": "Faible",
+        "fair": "Moyen",
+        "good": "Bon",
+        "strong": "Fort"
+      },
       "chars8": "8+ caractères",
       "uppercase": "Majuscule",
       "number": "Chiffre",
@@ -2209,6 +2216,58 @@
       "change": "Changer de numéro",
       "verified": "Numéro vérifié par AsraPa.",
       "pending": "En attente de vérification par AsraPa."
+    }
+  },
+  "legend": {
+    "title": "Mes distinctions",
+    "headline": "Un vrai public, une vraie distinction.",
+    "intro": "Vos titres avancent vers l’Argent, l’Or, le Platine et le Diamant. Compte comme auditeur tout abonné payant qui écoute le titre {{plays}} fois, et tout téléphone qui l’achète en pack chez un revendeur AsraPa. Le calcul est automatique, chaque nuit.",
+    "soon": "AsraPa Legend arrive bientôt. Vos titres pourront gagner l’Argent, l’Or, le Platine et le Diamant.",
+    "error": "Vos distinctions ne se chargent pas. Vérifiez votre connexion.",
+    "loading": "Chargement de vos distinctions…",
+    "startsOn": "Le décompte commence le {{date}}.",
+    "notStarted": "Le décompte commence au lancement officiel de la plateforme.",
+    "levels": {
+      "silver": "Argent",
+      "gold": "Or",
+      "platinum": "Platine",
+      "diamond": "Diamant"
+    },
+    "prime": "prime {{amount}} FCFA",
+    "onTheWay": "En route vers la prochaine distinction",
+    "unit": "en auditeurs qualifiés",
+    "noSong": "Publiez un premier titre pour commencer.",
+    "shown": "{{shown}} titres affichés sur {{total}}, les plus avancés d’abord.",
+    "toward": "Vers {{level}}",
+    "split": "{{subscribers}} abonnés · {{phones}} téléphones (packs)",
+    "review": {
+      "verification": "Seuil {{level}} atteint : vérification jusqu’au {{date}}",
+      "committee": "Seuil {{level}} atteint : le comité vote"
+    },
+    "certificates": "Mes certificats",
+    "noCertificate": "Votre premier certificat s’affichera ici.",
+    "seeCertificate": "Certificat",
+    "primePaid": "Prime de {{amount}} FCFA versée",
+    "primeWaiting": "Prime de {{amount}} FCFA à venir, dans la limite du fonds",
+    "together": "Tous vos titres ensemble",
+    "togetherHint": "auditeurs qualifiés, chaque personne comptée une seule fois.",
+    "rank": "n° {{rank}} en {{genre}}",
+    "benefitsTitle": "Primes et avantages",
+    "benefits": {
+      "silver": "certificat numéroté, badge sur votre profil, annonce sur les réseaux d’AsraPa.",
+      "gold": "en plus, un mois de forfait « access » sur AsraPa Maquis et une mise en avant en playlist.",
+      "platinum": "en plus, un visuel ou un clip et le relais des radios partenaires.",
+      "diamond": "en plus, un mini-documentaire et un trophée."
+    },
+    "primeRule": "Les primes sont versées dans l’ordre de validation et dans la limite du fonds. Sinon, elles sont reportées. Les vues de Shorts ne comptent pas.",
+    "certificate": {
+      "title": "Certificat AsraPa Legend",
+      "awardedTo": "Distinction décernée au titre",
+      "verified_one": "{{value}} auditeur payant vérifié",
+      "verified_other": "{{value}} auditeurs payants vérifiés",
+      "legal": "Distinction propre à AsraPa, non équivalente aux certifications des organismes internationaux.",
+      "print": "Imprimer ou enregistrer en PDF",
+      "close": "Fermer"
     }
   }
 }

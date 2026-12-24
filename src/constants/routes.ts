@@ -23,6 +23,7 @@ export const ROUTES = {
   PODCASTS: '/dashboard/podcasts',
   PREPAID_CARD: '/dashboard/card',
   MY_SHOP: '/dashboard/shop',
+  MY_DISTINCTIONS: '/dashboard/distinctions',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
   RADIO: '/radio',

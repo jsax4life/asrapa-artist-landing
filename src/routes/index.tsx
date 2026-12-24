@@ -30,6 +30,7 @@ const ShortsStats = lazyWithRetry(() => import('@/pages/ShortsStats'));
 const Podcasts = lazyWithRetry(() => import('@/pages/Podcasts'));
 const PrepaidCard = lazyWithRetry(() => import('@/pages/PrepaidCard'));
 const MyShop = lazyWithRetry(() => import('@/pages/MyShop'));
+const MyDistinctions = lazyWithRetry(() => import('@/pages/MyDistinctions'));
 const Events = lazyWithRetry(() => import('@/pages/Events'));
 const Settings = lazyWithRetry(() => import('@/pages/Settings'));
 const SongLyrics = lazyWithRetry(() => import('@/pages/SongLyrics'));
@@ -124,6 +125,10 @@ const routes: RouteConfig[] = [
   {
     path: ROUTES.MY_SHOP,
     element: MyShop,
+  },
+  {
+    path: ROUTES.MY_DISTINCTIONS,
+    element: MyDistinctions,
   },
   {
     path: ROUTES.EVENTS, // Added Events route
@@ -348,6 +353,16 @@ export const router = createBrowserRouter([
       <Suspense fallback={<LoadingSpinner />}>
         <RequireAuth>
           <PrepaidCard />
+        </RequireAuth>
+      </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.MY_DISTINCTIONS, // AsraPa Legend, avec RequireAuth
+    element: (
+      <Suspense fallback={<LoadingSpinner />}>
+        <RequireAuth>
+          <MyDistinctions />
         </RequireAuth>
       </Suspense>
     ),

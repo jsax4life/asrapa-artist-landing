@@ -12,6 +12,7 @@ import {
   Podcast,
   CreditCard,
   Store,
+  Trophy,
   LogOut,
   Settings as SettingsIcon,
 } from "lucide-react";
@@ -31,6 +32,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCardAccount } from "@/hooks/use-prepaid-card";
 import { useMyShop } from "@/hooks/use-my-shop";
+import { useMyLegend } from "@/hooks/use-my-legend";
 import { ROUTES } from "@/constants/routes";
 import { useToast } from "@/hooks/use-toast";
 import artistProfile from "@/assets/images/artist-profile.jpg";
@@ -46,6 +48,7 @@ export function AppSidebar() {
   const { toast } = useToast();
   const { data: cardAccount } = useCardAccount();
   const { data: myShop } = useMyShop();
+  const { data: myLegend } = useMyLegend();
 
   const mainItems = [
     { titleKey: "sidebar.dashboard", url: ROUTES.DASHBOARD, icon: Home },
@@ -60,6 +63,7 @@ export function AppSidebar() {
     { titleKey: "sidebar.shorts", url: ROUTES.SHORTS, icon: Clapperboard },
     { titleKey: "sidebar.podcasts", url: ROUTES.PODCASTS, icon: Podcast },
     { titleKey: "sidebar.events", url: ROUTES.EVENTS, icon: Calendar },
+    ...(myLegend ? [{ titleKey: "sidebar.myDistinctions", url: ROUTES.MY_DISTINCTIONS, icon: Trophy }] : []),
     ...(myShop ? [{ titleKey: "sidebar.myShop", url: ROUTES.MY_SHOP, icon: Store }] : []),
     ...(cardAccount ? [{ titleKey: "sidebar.prepaidCard", url: ROUTES.PREPAID_CARD, icon: CreditCard }] : []),
   ];
