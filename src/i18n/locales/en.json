@@ -49,7 +49,7 @@
     "audience": "Audience",
     "upload": "Upload",
     "trends": "Trends",
-    "shorts": "My songs in Shorts",
+    "shorts": "My songs in Vibes",
     "podcasts": "Podcasts and sketches",
     "prepaidCard": "AsraPa prepaid",
     "events": "Events",
@@ -59,7 +59,8 @@
     "profilePhotoAlt": "Profile photo",
     "logoutToastTitle": "Successfully logged out",
     "logoutToastDescription": "You have been logged out of your account.",
-    "myShop": "My shop"
+    "myShop": "My shop",
+    "myDistinctions": "My awards"
   },
   "genres": {
     "title": "Genre Management",
@@ -223,7 +224,13 @@
       "passwordsMatch": "Passwords match",
       "passwordsNoMatch": "Passwords do not match",
       "available": "Available",
-      "strength": {"veryWeak": "Very weak", "weak": "Weak", "fair": "Fair", "good": "Good", "strong": "Strong"},
+      "strength": {
+        "veryWeak": "Very weak",
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
       "chars8": "8+ characters",
       "uppercase": "Uppercase",
       "number": "Number",
@@ -1551,9 +1558,9 @@
       "allTime": "{{total}} since the beginning",
       "listeners": "Listeners",
       "listenersHint": "different people",
-      "fromShorts": "From Shorts",
-      "fromShortsHint": "plays started from a Short",
-      "shorts": "Shorts with my tracks",
+      "fromShorts": "From Vibes",
+      "fromShortsHint": "plays started from a Vibe",
+      "shorts": "Vibes with my tracks",
       "shortsHint": "published in this period",
       "revenue": "Estimated revenue",
       "revenueHint": "65% paid out, based on plays. Calculation in preparation.",
@@ -1571,10 +1578,10 @@
       "engagementHint": "of listeners like at least one of your tracks"
     },
     "chart": {
-      "title": "Plays: music and Shorts",
+      "title": "Plays: music and Vibes",
       "listenersTitle": "Listeners",
       "direct": "Direct plays",
-      "shorts": "From Shorts",
+      "shorts": "From Vibes",
       "none": "No plays in this period.",
       "unknown": "The chart will appear once detailed counting has started.",
       "per": {
@@ -1595,7 +1602,7 @@
       "unit": "plays",
       "none": "The origin of your plays will appear here.",
       "items": {
-        "short": "Shorts",
+        "short": "Vibes",
         "search": "Search",
         "playlist": "Playlists",
         "album": "Album",
@@ -1636,50 +1643,50 @@
     }
   },
   "shortsPage": {
-    "title": "My songs in Shorts",
-    "intro": "In the AsraPa app, listeners film videos on your songs: these are Shorts. Each Short helps people discover your music and leads to full plays. Here is what is happening with your songs.",
+    "title": "My songs in Vibes",
+    "intro": "In the AsraPa app, listeners film videos on your songs: these are Vibes. Each Vibe helps people discover your music and leads to full plays. Here is what is happening with your songs.",
     "notice": {
-      "loading": "Loading your Shorts…",
-      "error": "Your Shorts cannot be loaded right now. Please try again later.",
-      "soon": "This page is coming soon: it will open as soon as the Shorts community is open to everyone.",
-      "locked": "Shorts details are included in the artist subscription."
+      "loading": "Loading your Vibes…",
+      "error": "Your Vibes cannot be loaded right now. Please try again later.",
+      "soon": "This page is coming soon: it will open as soon as the Vibes community is open to everyone.",
+      "locked": "Vibes details are included in the artist subscription."
     },
     "kpi": {
-      "label": "Your songs in Shorts",
-      "shorts": "Shorts on your songs",
+      "label": "Your songs in Vibes",
+      "shorts": "Vibes on your songs",
       "shortsHint_one": "{{formatted}} in the last 30 days",
       "shortsHint_other": "{{formatted}} in the last 30 days",
       "creators": "Creators",
       "creatorsHint": "people who filmed on your music",
       "views": "Views",
-      "viewsHint": "views of these Shorts",
+      "viewsHint": "views of these Vibes",
       "likes": "Likes",
       "likesHint": "{{shares}} shares",
-      "listens": "Plays from Shorts",
+      "listens": "Plays from Vibes",
       "listensHint": "in the last 30 days ({{total}} in total). Counted since the app reports where plays come from."
     },
     "titles": {
       "title": "Your most filmed songs",
       "aside": "since the start",
-      "empty": "No Shorts on your songs yet. Share your songs: any listener can film a Short on them in one tap.",
+      "empty": "No Vibes on your songs yet. Share your songs: any listener can film a Vibe on them in one tap.",
       "detail": "{{creators}} creators · {{views}} views · {{likes}} likes",
-      "shorts_one": "{{formatted}} Short",
-      "shorts_other": "{{formatted}} Shorts",
+      "shorts_one": "{{formatted}} Vibe",
+      "shorts_other": "{{formatted}} Vibes",
       "week": "+{{formatted}} this week",
-      "without_one": "{{count}} song without a Short yet: {{titles}}.",
-      "without_other": "{{count}} songs without a Short yet, including {{titles}}."
+      "without_one": "{{count}} song without a Vibe yet: {{titles}}.",
+      "without_other": "{{count}} songs without a Vibe yet, including {{titles}}."
     },
     "top": {
-      "title": "The best Shorts on your songs",
+      "title": "The best Vibes on your songs",
       "aside": "most liked",
-      "empty": "The best Shorts will appear here.",
+      "empty": "The best Vibes will appear here.",
       "picked": "Picked",
-      "play": "Watch the Short by @{{creator}}",
+      "play": "Watch the Vibe by @{{creator}}",
       "close": "Close"
     },
     "challenges": {
       "title": "Your challenges",
-      "empty": "No challenges on your songs yet. A challenge invites every listener to film a Short on an excerpt of your song for a few days. Talk to the AsraPa team to launch one.",
+      "empty": "No challenges on your songs yet. A challenge invites every listener to film a Vibe on an excerpt of your song for a few days. Talk to the AsraPa team to launch one.",
       "dates": "from {{from}} to {{to}}",
       "entries_one": "{{formatted}} entry",
       "entries_other": "{{formatted}} entries",
@@ -1687,7 +1694,7 @@
       "picks_other": "{{formatted}} picked",
       "open": "Ongoing",
       "ended": "Ended",
-      "help": "During a challenge, pick your favourite Shorts in the AsraPa app (long press on a Short in the challenge page): their creators get the \"Picked by the artist\" badge. Sign in to the app with the same email address as your artist account."
+      "help": "During a challenge, pick your favourite Vibes in the AsraPa app (long press on a Vibe in the challenge page): their creators get the \"Picked by the artist\" badge. Sign in to the app with the same email address as your artist account."
     }
   },
   "radio": {
@@ -2208,6 +2215,58 @@
       "change": "Change number",
       "verified": "Number checked by AsraPa.",
       "pending": "Waiting to be checked by AsraPa."
+    }
+  },
+  "legend": {
+    "title": "My awards",
+    "headline": "A real audience, a real award.",
+    "intro": "Your tracks move towards Silver, Gold, Platinum and Diamond. A listener is any paying subscriber who plays the track {{plays}} times, or any phone that buys it in a pack from an AsraPa reseller. It is counted automatically every night.",
+    "soon": "AsraPa Legend is coming soon. Your tracks will be able to earn Silver, Gold, Platinum and Diamond.",
+    "error": "Your awards could not load. Check your connection.",
+    "loading": "Loading your awards…",
+    "startsOn": "Counting starts on {{date}}.",
+    "notStarted": "Counting starts at the official launch of the platform.",
+    "levels": {
+      "silver": "Silver",
+      "gold": "Gold",
+      "platinum": "Platinum",
+      "diamond": "Diamond"
+    },
+    "prime": "bonus {{amount}} FCFA",
+    "onTheWay": "On the way to the next award",
+    "unit": "in qualified listeners",
+    "noSong": "Publish a first track to get started.",
+    "shown": "{{shown}} of {{total}} tracks shown, the most advanced first.",
+    "toward": "Towards {{level}}",
+    "split": "{{subscribers}} subscribers · {{phones}} phones (packs)",
+    "review": {
+      "verification": "{{level}} threshold reached: under review until {{date}}",
+      "committee": "{{level}} threshold reached: the committee is voting"
+    },
+    "certificates": "My certificates",
+    "noCertificate": "Your first certificate will appear here.",
+    "seeCertificate": "Certificate",
+    "primePaid": "Bonus of {{amount}} FCFA paid",
+    "primeWaiting": "Bonus of {{amount}} FCFA to come, within the fund",
+    "together": "All your tracks together",
+    "togetherHint": "qualified listeners, each person counted once.",
+    "rank": "no. {{rank}} in {{genre}}",
+    "benefitsTitle": "Bonuses and benefits",
+    "benefits": {
+      "silver": "numbered certificate, badge on your profile, post on AsraPa’s networks.",
+      "gold": "plus one month of the “access” plan on AsraPa Maquis and a playlist feature.",
+      "platinum": "plus a visual or a video and airplay on partner radios.",
+      "diamond": "plus a short documentary and a trophy."
+    },
+    "primeRule": "Bonuses are paid in order of approval, within the fund. Otherwise they are carried over. Vibe views do not count.",
+    "certificate": {
+      "title": "AsraPa Legend certificate",
+      "awardedTo": "Awarded to the track",
+      "verified_one": "{{value}} verified paying listener",
+      "verified_other": "{{value}} verified paying listeners",
+      "legal": "An AsraPa award, not equivalent to certifications by international bodies.",
+      "print": "Print or save as PDF",
+      "close": "Close"
     }
   }
 }
