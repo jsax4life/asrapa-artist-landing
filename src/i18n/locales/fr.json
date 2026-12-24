@@ -50,6 +50,8 @@
     "upload": "Téléverser",
     "trends": "Tendances",
     "shorts": "Mes titres en Shorts",
+    "podcasts": "Podcasts et sketchs",
+    "prepaidCard": "AsraPa prépayée",
     "events": "Événements",
     "genres": "Genres",
     "logOut": "Se déconnecter",
@@ -711,9 +713,9 @@
       "albumLabel": "Album",
       "albumHint": "Créer un album avec plusieurs titres",
       "podcastLabel": "Podcast",
-      "podcastHint": "Téléverser un épisode de podcast",
+      "podcastHint": "Créer une émission, envoyer un épisode",
       "sketchLabel": "Sketch",
-      "sketchHint": "Téléverser un sketch"
+      "sketchHint": "Envoyer vos sketchs"
     },
     "audioFile": {
       "title": "Fichier audio",
@@ -798,18 +800,6 @@
       "weight": "{{size}} Mo",
       "remove": "Retirer {{name}}"
     },
-    "contentDetails": {
-      "podcastTitle": "Détails de l'épisode",
-      "podcastDescription": "Renseignez les informations sur votre épisode de podcast.",
-      "podcastAudioDescription": "Glissez-déposez votre épisode ici, ou cliquez pour parcourir. Formats acceptés : MP3, WAV, FLAC (taille max. 50 Mo)",
-      "sketchTitle": "Détails du sketch",
-      "sketchDescription": "Renseignez les informations sur votre sketch.",
-      "sketchAudioDescription": "Glissez-déposez votre sketch ici, ou cliquez pour parcourir. Formats acceptés : MP3, WAV, FLAC (taille max. 50 Mo)",
-      "titleLabel": "Titre",
-      "titlePlaceholder": "Titre de l'épisode",
-      "descriptionLabel": "Description (optionnel)",
-      "descriptionPlaceholder": "Décrivez le contenu de cet épisode..."
-    },
     "toast": {
       "loadErrorTitle": "Erreur de chargement",
       "loadErrorDescription": "Impossible de charger les artistes et les genres. Actualisez la page.",
@@ -835,8 +825,6 @@
       "unexpectedAlbumErrorDescription": "Une erreur inattendue s'est produite pendant la création de l'album.",
       "albumCreationFailedTitle": "Échec de la création de l'album",
       "someFilesIgnoredDescription": "Certains fichiers n'étaient pas des fichiers audio et ont été ignorés.",
-      "featureNotReadyTitle": "Bientôt disponible",
-      "featureNotReadyDescription": "Le téléversement de ce type de contenu arrive très prochainement. Réessayez plus tard.",
       "tooManySongsDescription_one": "Un album contient {{max}} chansons au plus : {{count}} chanson n'a pas été ajoutée.",
       "tooManySongsDescription_other": "Un album contient {{max}} chansons au plus : {{count}} chansons n'ont pas été ajoutées.",
       "songsIgnoredTitle": "Certains fichiers n'ont pas été ajoutés",
@@ -1704,7 +1692,8 @@
     "logout": "Se déconnecter",
     "tabs": {
       "dashboard": "Tableau de bord",
-      "send": "Envoyer une émission"
+      "send": "Envoyer une émission",
+      "programs": "Programmes"
     },
     "signIn": {
       "title": "Espace radio",
@@ -1791,9 +1780,6 @@
       "program": "Programme",
       "choose": "Choisir un programme",
       "newProgram": "Créer un nouveau programme…",
-      "newName": "Nom du nouveau programme",
-      "newDescription": "Description du programme (facultatif)",
-      "usualDays": "Jours de diffusion habituels (indicatif)",
       "days": [
         "Lundi",
         "Mardi",
@@ -1830,6 +1816,292 @@
       "type": "Choisissez une image JPG, PNG ou WebP.",
       "size": "Image trop lourde (5 Mo au plus).",
       "alt": "Logo de {{name}}"
+    },
+    "program": {
+      "intro": "Les auditeurs voient vos programmes dans l’onglet Radio : par thème, et dans le programme de la semaine.",
+      "add": "Ajouter un programme",
+      "empty": "Aucun programme pour le moment.",
+      "incomplete": "Thème, jours et heure à compléter",
+      "edit": "Modifier",
+      "editName": "Modifier {{name}}",
+      "name": "Nom du programme",
+      "description": "Description du programme (facultatif)",
+      "theme": "Thème",
+      "noTheme": "Aucun thème",
+      "themeHelp": "Le programme apparaît dans ce thème dans l’application.",
+      "days": "Jours de diffusion habituels",
+      "time": "Heure de diffusion habituelle",
+      "timeHelp": "Heure du Tchad.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "done": "Programme enregistré."
+    },
+    "themes": {
+      "journal": "Journal",
+      "matinale": "Matinale",
+      "sport": "Sport",
+      "musique": "Musique",
+      "culture": "Culture",
+      "education": "Éducation",
+      "sante": "Santé",
+      "religion": "Religion",
+      "jeunesse": "Jeunesse",
+      "humour": "Humour"
+    }
+  },
+  "podcasts": {
+    "pageTitle": "Podcasts et sketchs",
+    "intro": "Une émission regroupe vos épisodes. L’équipe AsraPa écoute chaque épisode ; vous payez seulement s’il est accepté, puis il paraît dans l’application et ses abonnés sont prévenus.",
+    "create": {
+      "podcast": "Créer un podcast",
+      "sketch": "Créer une série de sketchs"
+    },
+    "kind": {
+      "podcast": "Podcast",
+      "sketch": "Sketchs"
+    },
+    "maxShows": "{{max}} émissions au plus par compte.",
+    "open": "Ouvrir",
+    "openNamed": "Ouvrir {{title}}",
+    "back": "Toutes mes émissions",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "busy": "Le serveur est occupé. Réessayez dans un instant.",
+    "failed": "Une erreur est survenue. Réessayez.",
+    "hidden": "Cette émission a été retirée de l’application par l’équipe AsraPa.",
+    "coverMissing": "Il manque la pochette pour envoyer un épisode.",
+    "loading": {
+      "title": "Chargement…"
+    },
+    "soon": {
+      "title": "Bientôt disponible",
+      "text": "Les podcasts et les sketchs arrivent sur AsraPa. Vous pourrez créer votre émission et envoyer vos épisodes ici."
+    },
+    "error": {
+      "title": "Vos émissions ne s’affichent pas",
+      "text": "Vérifiez votre connexion Internet, puis réessayez.",
+      "retry": "Réessayer"
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "items": [
+        "Créez votre émission : un nom, une langue et une pochette.",
+        "Envoyez vos épisodes, un par un. L’envoi est gratuit.",
+        "AsraPa les écoute. Si un épisode est refusé, vous ne payez rien.",
+        "S’il est accepté, payez-le par mobile money : il paraît aussitôt."
+      ]
+    },
+    "counts": {
+      "published_one": "{{count}} épisode en ligne",
+      "published_other": "{{count}} épisodes en ligne",
+      "pending_one": "{{count}} épisode en attente",
+      "pending_other": "{{count}} épisodes en attente",
+      "rejected_one": "{{count}} épisode refusé",
+      "rejected_other": "{{count}} épisodes refusés",
+      "plays_one": "{{formatted}} écoute",
+      "plays_other": "{{formatted}} écoutes",
+      "followers_one": "{{formatted}} abonné",
+      "followers_other": "{{formatted}} abonnés",
+      "accepted_one": "{{count}} épisode à payer",
+      "accepted_other": "{{count}} épisodes à payer"
+    },
+    "status": {
+      "pending": "En cours d’écoute",
+      "accepted": "Accepté, à payer",
+      "published": "En ligne",
+      "rejected": "Refusé"
+    },
+    "cover": {
+      "label": "Pochette de l’émission",
+      "help": "Image carrée de préférence, JPG, PNG ou WebP, au moins 300 pixels, 5 Mo au plus.",
+      "add": "Mettre la pochette",
+      "change": "Changer la pochette",
+      "done": "Pochette enregistrée.",
+      "required": "Choisissez la pochette de l’émission.",
+      "type": "Choisissez une image JPG, PNG ou WebP.",
+      "size": "Image trop lourde (5 Mo au plus)."
+    },
+    "form": {
+      "editTitle": "Modifier l’émission",
+      "name": "Nom de l’émission",
+      "namePlaceholder": {
+        "podcast": "Ex. Les contes de grand-mère",
+        "sketch": "Ex. Rires de Moursal"
+      },
+      "description": "Présentation (facultatif)",
+      "descriptionPlaceholder": "De quoi parlez-vous, et à qui ?",
+      "category": "Catégorie",
+      "language": "Langue",
+      "choose": "Choisir…",
+      "create": "Créer l’émission",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "created": "Émission créée. Envoyez votre premier épisode.",
+      "updated": "Émission modifiée.",
+      "coverFailed": "L’émission est créée, mais la pochette n’est pas passée."
+    },
+    "send": {
+      "heading": "Envoyer un épisode",
+      "intro": "L’envoi est gratuit. Si AsraPa accepte l’épisode, il coûte {{price}} FCFA, à payer par mobile money. S’il est refusé, vous ne payez rien.",
+      "needCover": "Mettez d’abord la pochette de l’émission.",
+      "title": "Titre de l’épisode",
+      "description": "Description (facultatif)",
+      "descriptionPlaceholder": "Invités, sujets abordés…",
+      "file": "Fichier audio",
+      "fileHelp": "MP3, M4A ou AAC, {{max}} Mo au plus",
+      "duration": "Durée : {{duration}}",
+      "fileType": "Format accepté : MP3, M4A ou AAC.",
+      "fileSize": "Fichier trop lourd ({{max}} Mo au plus).",
+      "fileUnreadable": "Impossible de lire la durée de ce fichier audio.",
+      "fileTooLong": "Un épisode dure 6 heures au plus.",
+      "fileMissing": "Choisissez le fichier audio de l’épisode.",
+      "sending": "Envoi : {{percent}} %. Ne fermez pas cette page.",
+      "submit": "Envoyer l’épisode",
+      "done": "Épisode envoyé. AsraPa va l’écouter."
+    },
+    "episodes": {
+      "title": "Mes épisodes",
+      "none": "Aucun épisode pour le moment.",
+      "reason": "Raison : {{reason}}"
+    },
+    "delete": {
+      "show": "Supprimer",
+      "confirm": "Supprimer",
+      "episodeNamed": "Supprimer {{title}}",
+      "showTitle": "Supprimer « {{title}} » ?",
+      "showText": "L’émission, tous ses épisodes et ses abonnés seront effacés pour toujours.",
+      "episodeTitle": "Supprimer « {{title}} » ?",
+      "episodeText": "L’épisode et son fichier audio seront effacés pour toujours.",
+      "showDone": "Émission supprimée.",
+      "episodeDone": "Épisode supprimé."
+    },
+    "payment": {
+      "heading": "Payer l’épisode : {{price}}",
+      "pay": "Payer {{price}}",
+      "method": "Opérateur",
+      "phone": "Numéro qui paie",
+      "phoneHelp": "Une demande de confirmation arrive sur ce téléphone.",
+      "confirm": "Payer",
+      "sending": "Demande en cours…",
+      "processing": "Demande de {{price}} envoyée. Acceptez-la sur votre téléphone ; cette page se met à jour toute seule.",
+      "check": "Vérifier le paiement",
+      "checking": "Vérification…",
+      "received": "Payé : {{price}}",
+      "receivedToast": "Paiement reçu. Votre épisode est en ligne.",
+      "notDone": "Le paiement n’a pas abouti. Votre épisode reste accepté : vous pouvez réessayer.",
+      "closed": "Le prix est de {{price}}. Le paiement par mobile money n’est pas encore ouvert ici.",
+      "contact": "Écrire à AsraPa sur WhatsApp",
+      "methodsFailed": "Les opérateurs ne s’affichent pas. Réessayez dans un instant.",
+      "noMethod": "Aucun opérateur n’est disponible pour le moment.",
+      "credits_one": "Vous avez {{count}} paiement d’avance : votre prochain épisode accepté paraîtra sans rien payer.",
+      "credits_other": "Vous avez {{count}} paiements d’avance : vos prochains épisodes acceptés paraîtront sans rien payer.",
+      "errors": {
+        "invalid": "Vérifiez l’opérateur et le numéro de téléphone.",
+        "changed": "Le paiement de cet épisode a changé. Regardez son état ci-dessus.",
+        "tooMany": "Trop d’essais. Patientez quelques minutes.",
+        "network": "Connexion perdue. Vérifiez le paiement avant de recommencer.",
+        "failed": "L’opérateur n’a pas répondu. Réessayez dans un instant."
+      }
+    },
+    "trial": {
+      "intro": "Une émission regroupe vos épisodes. L’équipe AsraPa écoute chaque épisode ; s’il est accepté, il paraît dans l’application et ses abonnés sont prévenus. Pendant la période d’essai, vous ne payez rien.",
+      "steps": [
+        "Créez votre émission : un nom, une langue et une pochette.",
+        "Envoyez vos épisodes, un par un.",
+        "AsraPa les écoute. Une fois acceptés, ils paraissent dans l’application."
+      ],
+      "send": "Période d’essai : vous ne payez rien. L’épisode paraît après l’accord de l’équipe AsraPa. Ensuite, un épisode coûtera {{price}} FCFA."
+    }
+  },
+  "prepaid": {
+    "title": "AsraPa prépayée",
+    "tag": "Prépayée",
+    "balance": "Solde",
+    "loading": "Chargement…",
+    "soon": "La carte AsraPa prépayée n’est pas encore ouverte.",
+    "error": "Impossible de charger votre carte. Vérifiez votre connexion.",
+    "sending": "Envoi…",
+    "onlyAsraPa": "Le solde se dépense uniquement chez AsraPa. Il ne peut être ni retiré, ni dépensé ailleurs.",
+    "blocked": "Cette carte est bloquée. Votre solde est conservé. Contactez l’assistance AsraPa.",
+    "errors": {
+      "busy": "Le serveur est occupé. Réessayez dans un instant."
+    },
+    "actions": {
+      "topup": "Recharger",
+      "pay": "Payer un forfait"
+    },
+    "plans": {
+      "single": "Forfait Titre",
+      "ep": "Forfait EP",
+      "album": "Forfait Album"
+    },
+    "waiting": {
+      "title": "Demande en examen",
+      "text": "L’équipe AsraPa vérifie votre demande. Votre carte apparaîtra ici dès qu’elle est acceptée.",
+      "reference": "Référence {{reference}}",
+      "cancel": "Annuler ma demande"
+    },
+    "ask": {
+      "intro": "Une carte pour payer vos forfaits Titre, EP ou Album sans carte bancaire. Vous la rechargez, puis vous payez directement ici.",
+      "name": "Nom sur la carte",
+      "phone": "Téléphone (8 chiffres)",
+      "city": "Ville",
+      "accept": "J’accepte que le solde se dépense uniquement chez AsraPa et ne puisse pas être retiré.",
+      "button": "Demander ma carte",
+      "free": "Gratuit. L’équipe AsraPa examine chaque demande.",
+      "badPhone": "Le numéro compte 8 chiffres, sans l’indicatif.",
+      "refused": "Votre dernière demande n’a pas été acceptée",
+      "reasons": {
+        "phone_unreachable": "Numéro de téléphone injoignable.",
+        "duplicate_account": "Un autre compte utilise déjà ces informations.",
+        "incomplete_information": "Informations incomplètes."
+      }
+    },
+    "topup": {
+      "ways": {
+        "scratch": "Carte à gratter",
+        "gift": "Code cadeau",
+        "mobile": "Mobile money"
+      },
+      "help": {
+        "scratch": "Grattez la carte achetée chez un agent AsraPa, puis tapez les 16 caractères.",
+        "gift": "Tapez les 16 caractères du code cadeau reçu. Son montant s’ajoute à votre carte."
+      },
+      "badCode": "Le code compte 16 lettres ou chiffres. Vérifiez votre carte.",
+      "added": "{{amount}} ajoutés à votre carte.",
+      "closed": "Les recharges ne sont pas encore ouvertes.",
+      "operator": "Opérateur",
+      "amount": "Montant, de {{min}} à {{max}}",
+      "check": "Vérifier",
+      "confirmOnPhone": "Confirmez sur votre téléphone. La carte est créditée dès que l’opérateur valide.",
+      "failed": "La recharge n’a pas abouti. Rien n’a été débité."
+    },
+    "pay": {
+      "button": "Payer {{amount}}",
+      "done": "Forfait payé. Il est disponible sur votre compte.",
+      "missing": "Il manque {{amount}} sur votre carte.",
+      "note": "Si le forfait ne peut pas être activé, votre carte n’est pas débitée."
+    },
+    "pin": {
+      "label": "Code PIN",
+      "create": "Créer un code PIN",
+      "change": "Changer le code PIN",
+      "help": "4 chiffres, demandés à chaque paiement. Évitez 1234 ou quatre chiffres identiques.",
+      "current": "Code PIN actuel",
+      "new": "Nouveau code PIN",
+      "save": "Enregistrer",
+      "saved": "Code PIN enregistré."
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "Vos recharges et vos paiements apparaîtront ici.",
+      "types": {
+        "topup_scratch": "Carte à gratter",
+        "topup_gift": "Carte cadeau reçue",
+        "topup_mobile_money": "Mobile money",
+        "payment": "Forfait",
+        "reversal": "Remboursement ou correction"
+      }
     }
   }
 }

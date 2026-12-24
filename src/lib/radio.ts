@@ -5,6 +5,7 @@
  * d'un studio est souvent partagé.
  */
 import axios, { AxiosError, AxiosRequestConfig } from 'axios';
+import { sendInParts } from './audioUpload';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api/v1';
 const SESSION_KEY = 'asrapa_radio_session';
@@ -43,10 +44,35 @@ export interface RadioEpisode {
   deleteReason: 'expired' | 'partnership_ended' | 'rejected' | null;
 }
 
-export interface RadioProgram {
+/** Ce que la radio remplit pour un programme. `usualDays` : 1 = lundi … 7 = dimanche ; `usualTime` : 'HH:MM'. */
+export interface ProgramDetails {
+  name: string;
+  description: string;
+  theme: string | null;
+  usualDays: number[];
+  usualTime: string | null;
+}
+
+export interface RadioProgram extends Partial<ProgramDetails> {
   _id: string;
   name: string;
 }
+
+export interface ProgramTheme {
+  slug: string;
+  name: string;
+}
+
+export const EMPTY_PROGRAM: ProgramDetails = { name: '', description: '', theme: null, usualDays: [], usualTime: null };
+
+/** Fiche complète d'un programme, même s'il a été créé avant les thèmes et les heures. */
+export const programDetails = (program: RadioProgram): ProgramDetails => ({
+  name: program.name,
+  description: program.description ?? '',
+  theme: program.theme ?? null,
+  usualDays: program.usualDays ?? [],
+  usualTime: program.usualTime ?? null,
+});
 
 export interface RadioDashboard {
   station: { id: string; name: string; logoUrl: string | null };
@@ -57,7 +83,7 @@ export interface RadioDashboard {
 
 export interface NewEpisode {
   programId?: string;
-  newProgram?: { name: string; description?: string; usualDays?: number[] };
+  newProgram?: ProgramDetails;
   title: string;
   description?: string;
   broadcastDay: string;
@@ -175,6 +201,23 @@ export async function changePassword(currentPassword: string, newPassword: strin
 export const getDashboard = (month: string) => call<RadioDashboard>({ url: '/radio/dashboard', params: { month } });
 export const getPrograms = () => call<{ programs: RadioProgram[] }>({ url: '/radio/programs' }).then((d) => d.programs);
 
+/** Sans la liste (serveur plus ancien), la fiche s'affiche simplement sans le choix du thème. */
+export const getThemes = () =>
+  call<{ themes: ProgramTheme[] }>({ url: '/radio/program-themes' })
+    .then((d) => d.themes)
+    .catch((error) => {
+      if (error instanceof RadioError && error.code === 'expired') throw error;
+      return [] as ProgramTheme[];
+    });
+
+/** Crée un programme, ou corrige celui dont on donne l'identifiant. */
+export const saveProgram = (details: ProgramDetails, id?: string) =>
+  call<{ program: RadioProgram }>({
+    method: id ? 'PATCH' : 'POST',
+    url: id ? `/radio/programs/${id}` : '/radio/programs',
+    data: { ...details, name: details.name.trim(), description: details.description.trim() },
+  }).then((d) => d.program);
+
 /** Ce qui empêche d'envoyer ce logo (clé radio.logo.*), ou null. */
 export const logoProblem = (file: { type: string; size: number }) =>
   !LOGO_TYPES.includes(file.type) ? 'type' : file.size > MAX_LOGO_BYTES ? 'size' : null;
@@ -188,52 +231,31 @@ export const sendLogo = (file: File) =>
     headers: { 'Content-Type': file.type },
   }).then((d) => d.station.logoUrl);
 
-const PART_RETRY_MS = [1000, 3000, 8000];
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const isTemporary = (error: unknown) => error instanceof RadioError && (error.code === 'network' || error.code === 'busy');
 
-/** Une coupure ou un serveur occupé : on renvoie le même morceau. Une vraie erreur (4xx) s'arrête tout de suite. */
-async function withRetry<T>(send: () => Promise<T>): Promise<T> {
-  for (const pause of PART_RETRY_MS) {
-    try {
-      return await send();
-    } catch (error) {
-      if (!(error instanceof RadioError) || (error.code !== 'network' && error.code !== 'busy')) throw error;
-      await wait(pause);
-    }
-  }
-  return send();
-}
-
-/** Le fichier part par morceaux : après une coupure, seul le morceau perdu est renvoyé. */
+/** Envoie l'enregistrement (voir lib/audioUpload.ts), puis enregistre l'émission. */
 export async function sendEpisode(
   file: File,
   contentType: string,
   episode: Omit<NewEpisode, 'audioKey'>,
   onProgress: (percent: number) => void
 ) {
-  const { audioKey, uploadId, partBytes } = await call<{ audioKey: string; uploadId: string; partBytes: number }>({
-    method: 'POST',
-    url: '/radio/uploads',
-    data: { contentType, sizeBytes: file.size },
-  });
-  onProgress(0);
-  const etags: string[] = [];
-  for (let start = 0; start < file.size; start += partBytes) {
-    const body = file.slice(start, start + partBytes);
-    const { etag } = await withRetry(() =>
-      call<{ etag: string }>({
+  const audioKey = await sendInParts(file, {
+    open: () => call({ method: 'POST', url: '/radio/uploads', data: { contentType, sizeBytes: file.size } }),
+    sendPart: (params, data, onLoaded) =>
+      call({
         method: 'POST',
         url: '/radio/uploads/part',
-        params: { audioKey, uploadId, part: etags.length + 1 },
-        data: body,
+        params,
+        data,
         headers: { 'Content-Type': 'application/octet-stream' },
         timeout: 10 * 60 * 1000,
-        onUploadProgress: (e) => onProgress(Math.min(99, Math.floor(((start + Math.min(e.loaded, body.size)) / file.size) * 100))),
-      })
-    );
-    etags.push(etag);
-  }
-  await call({ method: 'POST', url: '/radio/uploads/finish', data: { audioKey, uploadId, etags } });
+        onUploadProgress: (e) => onLoaded(e.loaded),
+      }),
+    finish: (data) => call({ method: 'POST', url: '/radio/uploads/finish', data }),
+    canRetry: isTemporary,
+    onProgress,
+  });
   await call({ method: 'POST', url: '/radio/episodes', data: { ...episode, audioKey } });
 }
 

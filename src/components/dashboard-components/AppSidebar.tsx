@@ -9,6 +9,8 @@ import {
   TrendingUp,
   Calendar,
   Clapperboard,
+  Podcast,
+  CreditCard,
   LogOut,
   Settings as SettingsIcon,
 } from "lucide-react";
@@ -26,6 +28,7 @@ import {
 } from "@/components/ui/dashboard-sidebar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCardAccount } from "@/hooks/use-prepaid-card";
 import { ROUTES } from "@/constants/routes";
 import { useToast } from "@/hooks/use-toast";
 import artistProfile from "@/assets/images/artist-profile.jpg";
@@ -39,6 +42,7 @@ export function AppSidebar() {
   const { logout, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { data: cardAccount } = useCardAccount();
 
   const mainItems = [
     { titleKey: "sidebar.dashboard", url: ROUTES.DASHBOARD, icon: Home },
@@ -51,7 +55,9 @@ export function AppSidebar() {
     { titleKey: "sidebar.upload", url: ROUTES.UPLOAD, icon: Upload },
     { titleKey: "sidebar.trends", url: ROUTES.TRENDS, icon: TrendingUp },
     { titleKey: "sidebar.shorts", url: ROUTES.SHORTS, icon: Clapperboard },
+    { titleKey: "sidebar.podcasts", url: ROUTES.PODCASTS, icon: Podcast },
     { titleKey: "sidebar.events", url: ROUTES.EVENTS, icon: Calendar },
+    ...(cardAccount ? [{ titleKey: "sidebar.prepaidCard", url: ROUTES.PREPAID_CARD, icon: CreditCard }] : []),
   ];
 
   // Le bouton (asChild) ne sait pas lire une className sous forme de fonction : on passe le texte final.

@@ -3,33 +3,33 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { btnRed, card } from '@/components/site/styles';
-import { audioType, chadDay, formatDuration, getPrograms, MAX_AUDIO_BYTES, RadioProgram, sendEpisode, shiftDay } from '@/lib/radio';
+import { readDuration } from '@/lib/audioUpload';
+import {
+  audioType,
+  chadDay,
+  EMPTY_PROGRAM,
+  formatDuration,
+  getPrograms,
+  getThemes,
+  MAX_AUDIO_BYTES,
+  ProgramTheme,
+  RadioProgram,
+  sendEpisode,
+  shiftDay,
+} from '@/lib/radio';
+import ProgramFields from './ProgramFields';
 import { ErrorText, Field, inputClass, isExpired, useRadioError } from './shared';
 
 const NEW = '__new';
-
-function readDuration(file: File): Promise<number | null> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const audio = new Audio();
-    const finish = (seconds: number | null) => {
-      URL.revokeObjectURL(url);
-      resolve(seconds);
-    };
-    audio.preload = 'metadata';
-    audio.onloadedmetadata = () => finish(Number.isFinite(audio.duration) && audio.duration > 0 ? Math.round(audio.duration) : null);
-    audio.onerror = () => finish(null);
-    audio.src = url;
-  });
-}
 
 export default function RadioSendEpisode({ onExpired, onSent }: { onExpired: () => void; onSent: () => void }) {
   const { t } = useTranslation();
   const errorText = useRadioError();
   const today = chadDay();
   const [programs, setPrograms] = useState<RadioProgram[] | null>(null);
-  const [form, setForm] = useState({ programId: '', newName: '', newDescription: '', title: '', description: '', day: today });
-  const [days, setDays] = useState<number[]>([]);
+  const [form, setForm] = useState({ programId: '', title: '', description: '', day: today });
+  const [program, setProgram] = useState(EMPTY_PROGRAM);
+  const [themes, setThemes] = useState<ProgramTheme[]>([]);
   const [audio, setAudio] = useState<{ file: File; type: string; seconds: number } | null>(null);
   const [fileError, setFileError] = useState('');
   const [error, setError] = useState('');
@@ -40,6 +40,7 @@ export default function RadioSendEpisode({ onExpired, onSent }: { onExpired: () 
 
   useEffect(() => {
     getPrograms().then(setPrograms).catch(fail);
+    getThemes().then(setThemes).catch(fail);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -85,7 +86,7 @@ export default function RadioSendEpisode({ onExpired, onSent }: { onExpired: () 
           broadcastDay: form.day,
           durationSeconds: audio.seconds,
           ...(isNew
-            ? { newProgram: { name: form.newName.trim(), description: form.newDescription.trim(), usualDays: [...days].sort() } }
+            ? { newProgram: { ...program, name: program.name.trim(), description: program.description.trim() } }
             : { programId: form.programId }),
         },
         setPercent
@@ -117,33 +118,7 @@ export default function RadioSendEpisode({ onExpired, onSent }: { onExpired: () 
 
       {isNew && (
         <div className="flex flex-col gap-4 rounded-xl border border-line p-4">
-          <Field label={t('radio.form.newName')}>
-            <input required minLength={2} maxLength={120} value={form.newName} disabled={busy} onChange={set('newName')} className={inputClass} />
-          </Field>
-          <Field label={t('radio.form.newDescription')}>
-            <input maxLength={1000} value={form.newDescription} disabled={busy} onChange={set('newDescription')} className={inputClass} />
-          </Field>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-[0.9375rem] font-medium">{t('radio.form.usualDays')}</legend>
-            <div className="flex flex-wrap gap-2">
-              {(t('radio.form.days', { returnObjects: true }) as string[]).map((label, i) => {
-                const day = i + 1;
-                const on = days.includes(day);
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={on}
-                    disabled={busy}
-                    onClick={() => setDays(on ? days.filter((d) => d !== day) : [...days, day])}
-                    className={`min-h-11 rounded-full border-2 px-4 text-[0.9375rem] ${on ? 'border-primary bg-primary/15' : 'border-[#3A3A3A] text-text-2'}`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
+          <ProgramFields value={program} onChange={setProgram} themes={themes} disabled={busy} />
         </div>
       )}
 

@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { btnOutlineSmall, container, eyebrow } from '@/components/site/styles';
 import { RadioPasswordForm, RadioSignIn } from '@/components/radio/RadioAccess';
 import RadioDashboard from '@/components/radio/RadioDashboard';
+import RadioPrograms from '@/components/radio/RadioPrograms';
 import RadioSendEpisode from '@/components/radio/RadioSendEpisode';
 import { loadSession, logout, RadioSession } from '@/lib/radio';
 
-type Tab = 'dashboard' | 'send';
+type Tab = 'dashboard' | 'send' | 'programs';
 
 /** Espace des radios partenaires : connexion, premier mot de passe, puis tableau de bord et envoi. */
 export default function Radio() {
@@ -43,7 +44,7 @@ export default function Radio() {
       </div>
 
       <div role="tablist" className="flex flex-wrap gap-2">
-        {(['dashboard', 'send'] as const).map((id) => (
+        {(['dashboard', 'send', 'programs'] as const).map((id) => (
           <button
             key={id}
             type="button"
@@ -59,11 +60,9 @@ export default function Radio() {
         ))}
       </div>
 
-      {tab === 'dashboard' ? (
-        <RadioDashboard onExpired={onExpired} onSend={() => setTab('send')} />
-      ) : (
-        <RadioSendEpisode onExpired={onExpired} onSent={() => setTab('dashboard')} />
-      )}
+      {tab === 'dashboard' && <RadioDashboard onExpired={onExpired} onSend={() => setTab('send')} />}
+      {tab === 'send' && <RadioSendEpisode onExpired={onExpired} onSent={() => setTab('dashboard')} />}
+      {tab === 'programs' && <RadioPrograms onExpired={onExpired} />}
     </div>
   );
 }

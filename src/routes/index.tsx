@@ -27,6 +27,8 @@ const Audience = lazyWithRetry(() => import('@/pages/Audience'));
 const Upload = lazyWithRetry(() => import('@/pages/Upload'));
 const Trends = lazyWithRetry(() => import('@/pages/Trends'));
 const ShortsStats = lazyWithRetry(() => import('@/pages/ShortsStats'));
+const Podcasts = lazyWithRetry(() => import('@/pages/Podcasts'));
+const PrepaidCard = lazyWithRetry(() => import('@/pages/PrepaidCard'));
 const Events = lazyWithRetry(() => import('@/pages/Events'));
 const Settings = lazyWithRetry(() => import('@/pages/Settings'));
 const SongLyrics = lazyWithRetry(() => import('@/pages/SongLyrics'));
@@ -109,6 +111,14 @@ const routes: RouteConfig[] = [
   {
     path: ROUTES.SHORTS,
     element: ShortsStats,
+  },
+  {
+    path: ROUTES.PODCASTS,
+    element: Podcasts,
+  },
+  {
+    path: ROUTES.PREPAID_CARD,
+    element: PrepaidCard,
   },
   {
     path: ROUTES.EVENTS, // Added Events route
@@ -313,6 +323,26 @@ export const router = createBrowserRouter([
       <Suspense fallback={<LoadingSpinner />}>
         <RequireAuth>
           <ShortsStats />
+        </RequireAuth>
+      </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.PODCASTS, // Podcasts et sketchs du créateur, avec RequireAuth
+    element: (
+      <Suspense fallback={<LoadingSpinner />}>
+        <RequireAuth>
+          <Podcasts />
+        </RequireAuth>
+      </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.PREPAID_CARD, // Carte AsraPa prépayée de l'artiste, avec RequireAuth
+    element: (
+      <Suspense fallback={<LoadingSpinner />}>
+        <RequireAuth>
+          <PrepaidCard />
         </RequireAuth>
       </Suspense>
     ),
