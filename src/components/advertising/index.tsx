@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import heroImage from '@/assets/images/asrapa-ads-hero.png';
 import { WHATSAPP_ADS_URL } from '@/config/app';
+import { PublicPacks } from '@/components/regie/PublicPacks';
 import { btnRed, card, container, section } from '@/components/site/styles';
 
 /*
@@ -206,6 +207,8 @@ const AdvertisingPage: React.FC = () => {
           </article>
         </div>
       </section>
+
+      <PublicPacks />
 
       <section className={container}>
         <div className="grid gap-8 rounded-[28px] border border-[#4A0A0A] bg-[radial-gradient(120%_140%_at_50%_0%,#B30000_0%,#3A0000_45%,#0B0B0B_80%)] px-6 py-12 min-[960px]:grid-cols-[0.9fr_1.1fr] min-[960px]:items-center min-[960px]:px-14 min-[960px]:py-16">

@@ -24,6 +24,7 @@ export const ROUTES = {
   PREPAID_CARD: '/dashboard/card',
   MY_SHOP: '/dashboard/shop',
   MY_DISTINCTIONS: '/dashboard/distinctions',
+  PROMOTE_RELEASE: '/dashboard/promote',
   EVENTS: '/dashboard/events',
   SETTINGS: '/dashboard/settings',
   RADIO: '/radio',
