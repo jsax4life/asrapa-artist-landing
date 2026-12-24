@@ -49,7 +49,7 @@
     "audience": "Audience",
     "upload": "Téléverser",
     "trends": "Tendances",
-    "shorts": "Mes titres en Shorts",
+    "shorts": "Mes titres en Vibes",
     "podcasts": "Podcasts et sketchs",
     "prepaidCard": "AsraPa prépayée",
     "events": "Événements",
@@ -1558,9 +1558,9 @@
       "allTime": "{{total}} depuis le début",
       "listeners": "Auditeurs",
       "listenersHint": "personnes différentes",
-      "fromShorts": "Venues des Shorts",
-      "fromShortsHint": "écoutes lancées depuis un Short",
-      "shorts": "Shorts sur mes titres",
+      "fromShorts": "Venues des Vibes",
+      "fromShortsHint": "écoutes lancées depuis une Vibe",
+      "shorts": "Vibes sur mes titres",
       "shortsHint": "publiés sur la période",
       "revenue": "Revenus estimés",
       "revenueHint": "65 % reversés, selon les écoutes. Calcul en préparation.",
@@ -1578,10 +1578,10 @@
       "engagementHint": "des auditeurs aiment au moins un de vos titres"
     },
     "chart": {
-      "title": "Écoutes : musique et Shorts",
+      "title": "Écoutes : musique et Vibes",
       "listenersTitle": "Auditeurs",
       "direct": "Écoutes directes",
-      "shorts": "Venues des Shorts",
+      "shorts": "Venues des Vibes",
       "none": "Aucune écoute sur cette période.",
       "unknown": "La courbe s'affichera dès que le comptage détaillé aura commencé.",
       "per": {
@@ -1602,7 +1602,7 @@
       "unit": "écoutes",
       "none": "L'origine des écoutes s'affichera ici.",
       "items": {
-        "short": "Shorts",
+        "short": "Vibes",
         "search": "Recherche",
         "playlist": "Playlists",
         "album": "Album",
@@ -1643,50 +1643,50 @@
     }
   },
   "shortsPage": {
-    "title": "Mes titres en Shorts",
-    "intro": "Dans l’application AsraPa, les auditeurs filment des vidéos sur vos titres : ce sont les Shorts. Chaque Short fait découvrir votre musique et mène à des écoutes complètes. Voici ce qui se passe avec vos titres.",
+    "title": "Mes titres en Vibes",
+    "intro": "Dans l’application AsraPa, les auditeurs filment des vidéos sur vos titres : ce sont les Vibes. Chaque Vibe fait découvrir votre musique et mène à des écoutes complètes. Voici ce qui se passe avec vos titres.",
     "notice": {
-      "loading": "Chargement de vos Shorts…",
-      "error": "Impossible de charger vos Shorts pour le moment. Réessayez plus tard.",
-      "soon": "Cette page arrive bientôt : elle s’ouvrira dès que la communauté des Shorts sera ouverte à tous.",
-      "locked": "Le détail des Shorts est compris dans l’abonnement artiste."
+      "loading": "Chargement de vos Vibes…",
+      "error": "Impossible de charger vos Vibes pour le moment. Réessayez plus tard.",
+      "soon": "Cette page arrive bientôt : elle s’ouvrira dès que la communauté des Vibes sera ouverte à tous.",
+      "locked": "Le détail des Vibes est compris dans l’abonnement artiste."
     },
     "kpi": {
-      "label": "Vos titres dans les Shorts",
-      "shorts": "Shorts sur vos titres",
+      "label": "Vos titres dans les Vibes",
+      "shorts": "Vibes sur vos titres",
       "shortsHint_one": "{{formatted}} ces 30 derniers jours",
       "shortsHint_other": "{{formatted}} ces 30 derniers jours",
       "creators": "Créateurs",
       "creatorsHint": "personnes qui ont filmé sur votre musique",
       "views": "Vues",
-      "viewsHint": "vues de ces Shorts",
+      "viewsHint": "vues de ces Vibes",
       "likes": "J’aime",
       "likesHint": "{{shares}} partages",
-      "listens": "Écoutes venues des Shorts",
+      "listens": "Écoutes venues des Vibes",
       "listensHint": "ces 30 derniers jours ({{total}} au total). Comptées depuis que l’application indique d’où vient l’écoute."
     },
     "titles": {
       "title": "Vos titres les plus filmés",
       "aside": "depuis le début",
-      "empty": "Aucun Short sur vos titres pour l’instant. Partagez vos titres : chaque auditeur peut filmer un Short dessus en un geste.",
+      "empty": "Aucune Vibe sur vos titres pour l’instant. Partagez vos titres : chaque auditeur peut filmer une Vibe dessus en un geste.",
       "detail": "{{creators}} créateurs · {{views}} vues · {{likes}} j’aime",
-      "shorts_one": "{{formatted}} Short",
-      "shorts_other": "{{formatted}} Shorts",
+      "shorts_one": "{{formatted}} Vibe",
+      "shorts_other": "{{formatted}} Vibes",
       "week": "+{{formatted}} cette semaine",
-      "without_one": "{{count}} titre sans Short pour l’instant : {{titles}}.",
-      "without_other": "{{count}} titres sans Short pour l’instant, dont {{titles}}."
+      "without_one": "{{count}} titre sans Vibe pour l’instant : {{titles}}.",
+      "without_other": "{{count}} titres sans Vibe pour l’instant, dont {{titles}}."
     },
     "top": {
-      "title": "Les meilleurs Shorts sur vos titres",
+      "title": "Les meilleures Vibes sur vos titres",
       "aside": "les plus aimés",
-      "empty": "Les meilleurs Shorts apparaîtront ici.",
+      "empty": "Les meilleures Vibes apparaîtront ici.",
       "picked": "Choisi",
-      "play": "Regarder le Short de @{{creator}}",
+      "play": "Regarder la Vibe de @{{creator}}",
       "close": "Fermer"
     },
     "challenges": {
       "title": "Vos défis",
-      "empty": "Aucun défi sur vos titres pour l’instant. Un défi invite tous les auditeurs à filmer un Short sur un extrait de votre titre, pendant quelques jours. Parlez-en à l’équipe AsraPa pour en lancer un.",
+      "empty": "Aucun défi sur vos titres pour l’instant. Un défi invite tous les auditeurs à filmer une Vibe sur un extrait de votre titre, pendant quelques jours. Parlez-en à l’équipe AsraPa pour en lancer un.",
       "dates": "du {{from}} au {{to}}",
       "entries_one": "{{formatted}} participation",
       "entries_other": "{{formatted}} participations",
@@ -1694,7 +1694,7 @@
       "picks_other": "{{formatted}} choisis",
       "open": "En cours",
       "ended": "Terminé",
-      "help": "Pendant un défi, choisissez vos Shorts préférés depuis l’application AsraPa (appui long sur un Short dans la page du défi) : leurs auteurs reçoivent le badge « Choisi par l’artiste ». Connectez-vous à l’application avec la même adresse e-mail que votre compte artiste."
+      "help": "Pendant un défi, choisissez vos Vibes préférées depuis l’application AsraPa (appui long sur une Vibe dans la page du défi) : leurs auteurs reçoivent le badge « Choisi par l’artiste ». Connectez-vous à l’application avec la même adresse e-mail que votre compte artiste."
     }
   },
   "radio": {
@@ -2259,7 +2259,7 @@
       "platinum": "en plus, un visuel ou un clip et le relais des radios partenaires.",
       "diamond": "en plus, un mini-documentaire et un trophée."
     },
-    "primeRule": "Les primes sont versées dans l’ordre de validation et dans la limite du fonds. Sinon, elles sont reportées. Les vues de Shorts ne comptent pas.",
+    "primeRule": "Les primes sont versées dans l’ordre de validation et dans la limite du fonds. Sinon, elles sont reportées. Les vues de Vibes ne comptent pas.",
     "certificate": {
       "title": "Certificat AsraPa Legend",
       "awardedTo": "Distinction décernée au titre",
