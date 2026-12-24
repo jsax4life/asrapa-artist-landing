@@ -103,11 +103,11 @@ export const SignUpForm: React.FC = () => {
     if (/[@$!%*?&]/.test(password)) score++;
     
     const strengthMap = {
-      0: { label: 'Very Weak', color: 'text-red-500' },
-      1: { label: 'Weak', color: 'text-orange-500' },
-      2: { label: 'Fair', color: 'text-yellow-500' },
-      3: { label: 'Good', color: 'text-blue-500' },
-      4: { label: 'Strong', color: 'text-green-500' }
+      0: { label: t('signup.form.strength.veryWeak'), color: 'text-red-500' },
+      1: { label: t('signup.form.strength.weak'), color: 'text-orange-500' },
+      2: { label: t('signup.form.strength.fair'), color: 'text-yellow-500' },
+      3: { label: t('signup.form.strength.good'), color: 'text-blue-500' },
+      4: { label: t('signup.form.strength.strong'), color: 'text-green-500' }
     };
     
     return { score, ...strengthMap[score as keyof typeof strengthMap] };

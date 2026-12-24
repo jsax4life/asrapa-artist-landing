@@ -222,6 +222,8 @@
       "readyToCreate": "Ready to Create Account",
       "passwordsMatch": "Passwords match",
       "passwordsNoMatch": "Passwords do not match",
+      "available": "Available",
+      "strength": {"veryWeak": "Very weak", "weak": "Weak", "fair": "Fair", "good": "Good", "strong": "Strong"},
       "chars8": "8+ characters",
       "uppercase": "Uppercase",
       "number": "Number",

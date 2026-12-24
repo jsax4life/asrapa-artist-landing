@@ -222,6 +222,8 @@
       "readyToCreate": "Prêt à créer le compte",
       "passwordsMatch": "Les mots de passe correspondent",
       "passwordsNoMatch": "Les mots de passe ne correspondent pas",
+      "available": "Disponible",
+      "strength": {"veryWeak": "Très faible", "weak": "Faible", "fair": "Moyen", "good": "Bon", "strong": "Fort"},
       "chars8": "8+ caractères",
       "uppercase": "Majuscule",
       "number": "Chiffre",

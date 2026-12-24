@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface FormFieldProps {
   label: string;
@@ -27,6 +28,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   isLoading = false,
   status = 'idle'
 }) => {
+  const { t } = useTranslation();
   const getStatusIcon = () => {
     switch (status) {
       case 'checking':
@@ -73,7 +75,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   const getStatusMessage = () => {
     switch (status) {
       case 'available':
-        return <p className="text-green-500 text-xs mt-1">✓ Available</p>;
+        return <p className="text-green-500 text-xs mt-1">✓ {t('signup.form.available')}</p>;
       case 'unavailable':
         return null; // Error message is already shown
       default:
