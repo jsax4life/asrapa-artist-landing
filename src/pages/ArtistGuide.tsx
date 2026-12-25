@@ -1,12 +1,12 @@
 import React from 'react';
 import Hero from '@/components/Hero';
-import ArticleGrid from '@/components/ArticleGrid';
+import EpisodeGrid from '@/components/academy/EpisodeGrid';
 
 const ArtistGuide = () => {
   return (
     <div className="flex flex-col items-stretch">
       <Hero />
-      <ArticleGrid />
+      <EpisodeGrid />
     </div>
   );
 };
