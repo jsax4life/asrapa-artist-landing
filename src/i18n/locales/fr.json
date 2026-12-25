@@ -9,7 +9,7 @@
     "aboutUs": "À propos",
     "prices": "Tarifs",
     "registration": "Inscription",
-    "artistGuide": "Guide de l'artiste",
+    "artistGuide": "AsraPa Academy",
     "advertising": "Publicité"
   },
   "footer": {
@@ -321,9 +321,6 @@
         "quote": "Vivre à l'étranger m'éloigne parfois de ma culture et de la musique de chez moi. Grâce à AsraPa, je retrouve les artistes tchadiens que j'aime et je découvre de nouvelles chansons. Chaque écoute me rapproche du Tchad et me permet de rester connectée à mes racines, où que je sois."
       }
     }
-  },
-  "artistGuide": {
-    "title": "On s'informe un peu ?"
   },
   "terms": {
     "backToRegistration": "← Retour à l'inscription",
@@ -1173,7 +1170,7 @@
     "heroImageAlt": "Silhouette d'un artiste sur scène pendant un concert",
     "readMore": "Lire la suite",
     "readArticle": "Lire l'article : {{title}}",
-    "tagline": "AsraPa · Un Son, Une Identité, Un Peuple.",
+    "tagline": "AsraPa · Un son - Une identité - Un peuple.",
     "article1": {
       "title": "Pourquoi un artiste a-t-il besoin d'un manager ?",
       "description": "Découvrez comment un manager accompagne la carrière d'un artiste et l'aide à transformer son talent en véritable projet professionnel.",
@@ -1213,6 +1210,103 @@
         "Pour le public, AsraPa permet de retrouver plus facilement les artistes, les chansons et les sonorités qui représentent le Tchad. Pour les créateurs, la plateforme constitue une nouvelle vitrine numérique capable d'accompagner leur visibilité et le développement de leur carrière.",
         "En choisissant AsraPa, artistes et auditeurs participent ensemble à la construction d'un écosystème musical plus fort. Notre musique mérite d'être écoutée, valorisée et transmise. AsraPa lui offre un espace pour rayonner."
       ]
+    }
+  },
+  "academy": {
+    "title": "AsraPa Academy",
+    "episode": "Épisode {{number}}",
+    "subtitle": "Des épisodes courts pour vivre de ta musique : gagner, trouver tes fans, réussir tes sorties.",
+    "episodesTitle": "Les épisodes",
+    "articlesTitle": "À lire aussi",
+    "withVideo": "Vidéo · {{length}}",
+    "videoSize": "{{length}} · {{size}} Mo",
+    "videoLabel": "Vidéo de l'épisode {{number}}",
+    "videoFailed": "La vidéo ne s’ouvre pas. Vérifiez votre connexion, puis réessayez.",
+    "episodes": {
+      "ep1": {
+        "title": "Ta musique peut te payer",
+        "body": [
+          "Combien te rapporte ta musique quand elle est vendue au marché, sur des cartes mémoire ? Zéro franc. Les vendeurs remplissent les cartes avec tes sons. Eux gagnent. Toi, rien.",
+          "Sur AsraPa, c’est l’inverse. Chaque mois, les fans paient leur abonnement, et 65 % du montant net revient aux artistes, partagé selon les écoutes.",
+          "Ce que chaque abonné apporte aux artistes qu’il écoute, chaque mois :\n• Famille : 3 250 FCFA\n• Premium : 1 950 FCFA\n• Moins de 26 ans : environ 708 FCFA",
+          "Plus tes fans t’écoutent sur AsraPa, plus ta part est grande. Ton travail maintenant : les amener là."
+        ]
+      },
+      "ep2": {
+        "title": "Les fans sans smartphone : Asra Point",
+        "body": [
+          "Beaucoup de tes fans ont un téléphone à touches. Pas d’application ? Pas grave.",
+          "Dans les points Asra Point, ils achètent un pack sur carte mémoire : 6 titres au choix pour 150 FCFA, 20 titres pour 500 FCFA.",
+          "C’est le fan qui choisit. Alors dis-lui de demander tes titres, par ton nom. Sur chaque titre vendu, tu touches la moitié, environ 12,50 FCFA. Le revendeur prend 20 % pour son travail de terrain, AsraPa 30 %.",
+          "Un commerçant de ton quartier ou de ton village veut devenir revendeur ? Qu’il contacte l’équipe AsraPa."
+        ]
+      },
+      "ep3": {
+        "title": "Quand et comment tu touches ton argent",
+        "body": [
+          "Tes fans t’écoutent. Mais quand est-ce que tu touches ton argent ?",
+          "Le versement se fait tous les trois mois, dès que tu as au moins 30 000 FCFA.",
+          "Moins de 30 000 FCFA ? Rien n’est perdu. Ton solde s’additionne, trimestre après trimestre, jusqu’à atteindre le seuil.",
+          "Tu choisis comment recevoir : compte bancaire, Moov Money ou Airtel Money.",
+          "Et tes écoutes, tu les suis toi-même, dans l’onglet Audience de ton application artiste. Tes gains sont dans l’onglet Redevances."
+        ]
+      },
+      "ep4": {
+        "title": "Prépare ton profil",
+        "body": [
+          "Un fan clique sur ton lien et tombe sur un profil vide. Tu crois qu’il revient ? Non.",
+          "• Une photo nette, ton visage bien visible.\n• Le même nom d’artiste partout : AsraPa, Facebook, TikTok, affiches.\n• Une bio courte : d’où tu viens, ton style, les langues dans lesquelles tu chantes.\n• Au moins trois titres en ligne. Un seul titre ne retient personne.\n• Des pochettes propres.",
+          "Copie ton lien AsraPa dans ton téléphone, et mets-le dans la bio de tous tes réseaux.",
+          "Besoin d’aide pour mettre tes titres en ligne ? Contacte l’équipe AsraPa."
+        ]
+      },
+      "ep5": {
+        "title": "Trouve tes 30 premiers fans",
+        "body": [
+          "Ton public, ce n’est pas tout le monde. Ce sont des gens qui te connaissent déjà : ta famille et tes amis, ton quartier, les gens de ton village, ta communauté religieuse, la diaspora et tes fans en ligne.",
+          "Les ressortissants de ton village, en ville ou à l’étranger, aiment la musique de chez eux, dans leur langue. Ce sont souvent les plus fidèles. Va les chercher en premier.",
+          "Prends ton téléphone et écris 30 noms. Des vraies personnes, avec leur numéro. Ces 30 personnes, ce sont tes premiers ambassadeurs."
+        ]
+      },
+      "ep6": {
+        "title": "Sortir un titre en 4 semaines",
+        "body": [
+          "Ne sors jamais un titre en silence. Voici le plan.",
+          "• Deux semaines avant : un extrait de 15 secondes et la date de sortie. Préviens tes 30 ambassadeurs.\n• Une semaine avant : demande-leur de créer leur compte AsraPa pour écouter dès la sortie.\n• Le jour J : envoie ton lien à toute ta liste, un par un si tu peux. Statut, réseaux, et un live le soir.\n• Une semaine après : remercie publiquement ceux qui ont écouté, et relance les autres.\n• Ensuite, continue : coulisses, histoire du titre, défi TikTok.",
+          "Un titre se pousse au moins quatre semaines. La plupart lâchent après trois jours."
+        ]
+      },
+      "ep7": {
+        "title": "Les messages qui marchent",
+        "body": [
+          "Un message personnel à 30 proches vaut plus qu’une affiche vue par des milliers d’inconnus. Envoie-le un par un, avec le prénom.",
+          "Dis ce que tu as sorti, et pourquoi c’est important : sur AsraPa, tu es payé.",
+          "Encore mieux : un message vocal. Ta voix touche plus qu’un texte, surtout dans les groupes.",
+          "Pour les gens de ton village, parle dans votre langue. Dis d’où tu viens, de quelle famille.",
+          "Pour la diaspora : où qu’ils soient, ils peuvent t’écouter et te soutenir."
+        ]
+      },
+      "ep9": {
+        "title": "Réponds à tes fans",
+        "body": [
+          "Tes fans vont te poser des questions. Voici quoi répondre.",
+          "« Pourquoi payer, c’est gratuit au marché ? »\nAu marché, je ne touche rien. Sur AsraPa, je suis payé. C’est comme acheter mon CD.",
+          "« Je n’ai pas de smartphone. »\nVa chez un Asra Point, demande mes titres. 6 titres, 150 FCFA.",
+          "« Je n’ai pas de data. »\nTélécharge mes titres quand tu as du Wi-Fi, puis écoute hors connexion.",
+          "« Je paie comment ? »\nAvec Airtel Money ou Moov Money.",
+          "Tu ne sais pas répondre ? Ne promets rien. Demande à l’équipe AsraPa."
+        ]
+      },
+      "ep10": {
+        "title": "Les règles du jeu",
+        "body": [
+          "Acheter des écoutes, faire tourner tes sons sur plein de téléphones, créer de faux comptes… ça ne marche pas. Les écoutes frauduleuses ne sont jamais payées.",
+          "Et les sanctions montent : d’abord un avertissement, puis le gel de tes revenus, puis le retrait de tes titres.",
+          "Tu n’en as pas besoin. Tes vrais fans suffisent.",
+          "Chaque lundi, prends dix minutes : regarde tes statistiques, note ce qui a marché, et recommence.",
+          "Ta musique a de la valeur. Ta communauté est prête à payer. Il suffit de lui demander."
+        ]
+      }
     }
   },
   "lyricsPage": {
@@ -1304,7 +1398,7 @@
       "main": "Navigation principale",
       "pricing": "Tarifs",
       "howItWorks": "Comment ça marche",
-      "artistGuide": "Guide de l'artiste",
+      "artistGuide": "AsraPa Academy",
       "about": "À propos",
       "advertising": "Publicité",
       "login": "Se connecter",

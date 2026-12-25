@@ -1,12 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+import { Dialog, DialogTrigger } from '@/components/ui/dialog';
+import GuideReader from '@/components/academy/GuideReader';
 import { btnRedSmall } from '@/components/site/styles';
 
 interface ArticleCardProps {
@@ -46,20 +41,9 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ id, image, title, description
           </DialogTrigger>
         </div>
       </article>
-      <DialogContent
-        closeLabel={t('site.guide.close')}
-        className="max-h-[85vh] w-[calc(100%-32px)] max-w-2xl overflow-y-auto rounded-[20px] border-line bg-surface text-white"
-      >
-        <DialogHeader>
-          <DialogTitle className="pr-8 text-left font-display text-[clamp(1.5rem,4vw,2rem)] font-extrabold leading-tight text-white">
-            {title}
-          </DialogTitle>
-        </DialogHeader>
-        <div className="space-y-4 text-[1.0625rem] leading-relaxed text-[#DADADA]">
-          {body.length > 0 ? body.map((paragraph, i) => <p key={i}>{paragraph}</p>) : <p>{description}</p>}
-        </div>
-        <p className="mt-2 text-xs font-bold uppercase tracking-[0.15em] text-primary">{t('articleGuidePage.tagline')}</p>
-      </DialogContent>
+      <GuideReader title={title}>
+        {body.length > 0 ? body.map((paragraph, i) => <p key={i}>{paragraph}</p>) : <p>{description}</p>}
+      </GuideReader>
     </Dialog>
   );
 };

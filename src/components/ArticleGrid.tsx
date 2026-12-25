@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ArticleCard from './ArticleCard';
-import { container } from '@/components/site/styles';
+import { container, sectionTitle } from '@/components/site/styles';
 import artistProfile from '@/assets/images/artist-profile.jpg';
 import artistHome from '@/assets/images/artist-home.png';
 import heroImage from '@/assets/images/hero.jpg';
@@ -15,14 +15,15 @@ const ARTICLES = [
   { key: 'article4', image: musicImage },
 ];
 
-/** Les 4 articles du Guide. Une ancre #article-N ouvre directement l'article. */
+/** Les 4 articles de fond. Une ancre #article-N ouvre directement l'article. */
 const ArticleGrid = () => {
   const { t } = useTranslation();
   const { hash } = useLocation();
 
   return (
     <section className={container}>
-      <div className="grid gap-4 pb-6 pt-12 min-[700px]:grid-cols-2 min-[700px]:gap-5 min-[1100px]:grid-cols-4">
+      <h2 className={sectionTitle}>{t('academy.articlesTitle')}</h2>
+      <div className="grid gap-4 pb-16 pt-8 min-[700px]:grid-cols-2 min-[700px]:gap-5 min-[1100px]:grid-cols-4">
         {ARTICLES.map((article, index) => {
           const id = `article-${index + 1}`;
           return (

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import artistGuideHero from '@/assets/images/artist-guide-hero.jpg';
-import { container } from '@/components/site/styles';
+import { container, lead } from '@/components/site/styles';
 
-/** En-tête du Guide de l'artiste : photo plein cadre, titre en très grand. */
+/** En-tête d'AsraPa Academy : photo plein cadre, titre en très grand. */
 const Hero = () => {
   const { t } = useTranslation();
 
@@ -20,8 +20,9 @@ const Hero = () => {
       />
       <div className={`${container} relative pb-14 lg:pb-20`}>
         <h1 className="max-w-[14ch] font-display text-[clamp(2.75rem,11vw,5.5rem)] font-black leading-[1.02] text-white">
-          {t('artistGuide.title')}
+          {t('academy.title')}
         </h1>
+        <p className={lead}>{t('academy.subtitle')}</p>
       </div>
     </section>
   );
