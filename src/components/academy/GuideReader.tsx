@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
-/** Fenêtre de lecture sombre, commune aux épisodes et aux articles d'AsraPa Academy. */
+/** Fenêtre de lecture sombre, des épisodes d'AsraPa Academy. */
 const GuideReader = ({ title, children }: { title: string; children: React.ReactNode }) => {
   const { t } = useTranslation();
   return (
