@@ -1,0 +1,22 @@
+{
+  "ep3": {
+    "file": "ep03.mp4",
+    "seconds": 84,
+    "mb": 2.3
+  },
+  "ep4": {
+    "file": "ep04.mp4",
+    "seconds": 80,
+    "mb": 1.9
+  },
+  "ep5": {
+    "file": "ep05.mp4",
+    "seconds": 91,
+    "mb": 2.7
+  },
+  "ep6": {
+    "file": "ep06.mp4",
+    "seconds": 93,
+    "mb": 2.7
+  }
+}
