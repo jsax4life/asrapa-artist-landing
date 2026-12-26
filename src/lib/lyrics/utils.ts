@@ -184,9 +184,46 @@ export const linesToPlainText = (lines: LyricLine[] | LyricLineInput[]): string 
     .map((l) => l.text)
     .join('\n');
 
-export const DEFAULT_LYRIC_LANGUAGES = ['en', 'fr'] as const;
+/**
+ * Noms des langues (codes officiels ISO 639) : nom anglais, nom français.
+ * 'und' = langue non précisée. La même liste existe dans l'application artiste et l'administration.
+ */
+const LYRIC_LANGUAGE_NAMES: Record<string, [string, string]> = {
+  fr: ['French', 'Français'],
+  shu: ['Chadian Arabic', 'Arabe tchadien'],
+  ar: ['Arabic', 'Arabe'],
+  sba: ['Ngambay', 'Ngambay'],
+  mwm: ['Sara (Sar)', 'Sara (sar)'],
+  myb: ['Sara (Mbay)', 'Sara (mbay)'],
+  nmc: ['Sara (Ngam)', 'Sara (ngam)'],
+  gvl: ['Gulay', 'Goulay'],
+  bjv: ['Bedjond', 'Bedjond'],
+  dzg: ['Gorane (Dazaga)', 'Gorane (dazaga)'],
+  tuq: ['Teda (Tedaga)', 'Toubou (tédaga)'],
+  kbl: ['Kanembu', 'Kanembou'],
+  zag: ['Zaghawa', 'Zaghawa'],
+  mde: ['Maba (Ouaddai)', 'Maba (Ouaddaï)'],
+  mne: ['Naba (Bilala, Kuka)', 'Naba (bilala, kouka)'],
+  daa: ['Dangaleat (Hadjarai)', 'Dangaléat (Hadjaraï)'],
+  mua: ['Mundang', 'Moundang'],
+  tui: ['Tupuri', 'Toupouri'],
+  mcn: ['Massa', 'Massa'],
+  mse: ['Musey', 'Moussey'],
+  mpg: ['Marba', 'Marba'],
+  bdm: ['Buduma', 'Boudouma'],
+  ff: ['Fula', 'Peul (foulfouldé)'],
+  ha: ['Hausa', 'Haoussa'],
+  en: ['English', 'Anglais'],
+  es: ['Spanish', 'Espagnol'],
+  und: ['Language not specified', 'Langue non précisée'],
+};
+
+/** Langues proposées : français et anglais pour le moment (décision du 26/12/2026). */
+export const DEFAULT_LYRIC_LANGUAGES = ['fr', 'en'] as const;
 
 export const languageLabel = (code: string, locale: string): string => {
+  const names = LYRIC_LANGUAGE_NAMES[code];
+  if (names) return names[locale.startsWith('fr') ? 1 : 0];
   try {
     const display = new Intl.DisplayNames([locale], { type: 'language' });
     return display.of(code) ?? code;

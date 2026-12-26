@@ -629,6 +629,7 @@
       "durationLabel": "Duration (seconds)",
       "lyricsLabel": "Lyrics",
       "lyricsPlaceholder": "Song lyrics (optional)",
+      "lyricsLanguagePlaceholder": "Language of the lyrics",
       "releaseDateLabel": "Release date",
       "captionLabel": "Description",
       "captionPlaceholder": "Describe this album...",

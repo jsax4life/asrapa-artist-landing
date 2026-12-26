@@ -629,6 +629,7 @@
       "durationLabel": "Durée (secondes)",
       "lyricsLabel": "Paroles",
       "lyricsPlaceholder": "Paroles du titre (optionnel)",
+      "lyricsLanguagePlaceholder": "Langue des paroles",
       "releaseDateLabel": "Date de sortie",
       "captionLabel": "Description",
       "captionPlaceholder": "Décrivez cet album...",

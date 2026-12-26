@@ -15,6 +15,7 @@ import { UploadCloud, CheckCircle, XCircle, FileText, ChevronDown, X, Music, Dis
 import { useToast } from "@/components/ui/use-toast"; // Added useToast
 import { api, ApiError, Artist, Genre, UploadedSong, UploadedAlbum, getGenreId } from "@/lib/api"; // Import api, ApiError, Artist, Genre, UploadedSong, and UploadedAlbum
 import { AUDIO_ACCEPT, MAX_ALBUM_SONGS, pickSongs, sendSongs, songsMetadata } from "@/lib/albumUpload";
+import { DEFAULT_LYRIC_LANGUAGES, languageLabel } from "@/lib/lyrics/utils";
 import { useSongPickNotice } from "@/hooks/use-song-pick-notice";
 import PodcastStudio from "@/components/podcasts/PodcastStudio";
 import { useAuth } from "@/contexts/AuthContext"; // Import useAuth to get current user
@@ -27,6 +28,7 @@ interface UploadFormData {
   collaborators: string[]; // Array of artist IDs
   isExplicit: boolean;
   lyrics?: string;
+  lyricsLanguage?: string;
   releaseDate: string;
 }
 
@@ -53,7 +55,7 @@ const openDatePicker = (event: React.FocusEvent<HTMLInputElement> | React.MouseE
 };
 
 const Upload = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [uploadType, setUploadType] = useState<UploadType>('single');
   const [songFile, setSongFile] = useState<File | null>(null);
   const [coverPhotoFile, setCoverPhotoFile] = useState<File | null>(null);
@@ -234,7 +236,10 @@ const Upload = () => {
     formDataToSend.append('isExplicit', formData.isExplicit.toString());
     if (formData.albumId) formDataToSend.append('albumId', formData.albumId);
     if (formData.collaborators.length > 0) formDataToSend.append('collaborators', JSON.stringify(formData.collaborators));
-    if (formData.lyrics) formDataToSend.append('lyrics', formData.lyrics);
+    if (formData.lyrics) {
+      formDataToSend.append('lyrics', formData.lyrics);
+      if (formData.lyricsLanguage) formDataToSend.append('lyricsLanguage', formData.lyricsLanguage);
+    }
     formDataToSend.append('songFile', songFile);
     formDataToSend.append('coverPhoto', coverPhotoFile);
 
@@ -735,6 +740,16 @@ const Upload = () => {
                         rows={6}
                         maxLength={10000}
                       />
+                      <Select value={formData.lyricsLanguage || ''} onValueChange={(value) => handleSelectChange('lyricsLanguage', value)}>
+                        <SelectTrigger aria-label={t('uploadPage.songDetails.lyricsLanguagePlaceholder')}>
+                          <SelectValue placeholder={t('uploadPage.songDetails.lyricsLanguagePlaceholder')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {DEFAULT_LYRIC_LANGUAGES.map((code) => (
+                            <SelectItem key={code} value={code}>{languageLabel(code, i18n.language)}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
                     <div className="md:col-span-2 flex justify-end">
                       <Button type="submit" disabled={!songFile || !coverPhotoFile || isUploading} className="bg-primary hover:bg-primary-dark text-primary-foreground flex items-center gap-2">
