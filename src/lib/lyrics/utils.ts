@@ -185,7 +185,7 @@ export const linesToPlainText = (lines: LyricLine[] | LyricLineInput[]): string 
     .join('\n');
 
 /**
- * Langues proposées, celles du Tchad d'abord (codes officiels ISO 639) : nom anglais, nom français.
+ * Noms des langues (codes officiels ISO 639) : nom anglais, nom français.
  * 'und' = langue non précisée. La même liste existe dans l'application artiste et l'administration.
  */
 const LYRIC_LANGUAGE_NAMES: Record<string, [string, string]> = {
@@ -215,10 +215,11 @@ const LYRIC_LANGUAGE_NAMES: Record<string, [string, string]> = {
   ha: ['Hausa', 'Haoussa'],
   en: ['English', 'Anglais'],
   es: ['Spanish', 'Espagnol'],
-  und: ['Other language', 'Autre langue'],
+  und: ['Language not specified', 'Langue non précisée'],
 };
 
-export const DEFAULT_LYRIC_LANGUAGES = Object.keys(LYRIC_LANGUAGE_NAMES);
+/** Langues proposées : français et anglais pour le moment (décision du 26/12/2026). */
+export const DEFAULT_LYRIC_LANGUAGES = ['fr', 'en'] as const;
 
 export const languageLabel = (code: string, locale: string): string => {
   const names = LYRIC_LANGUAGE_NAMES[code];
