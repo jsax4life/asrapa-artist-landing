@@ -5,6 +5,7 @@ import { authService } from './auth';
 import { mapLyricsList } from './lyrics/mappers';
 import type { ListenStats } from './listen-stats';
 import type { ShortsStats } from './shorts-stats';
+import type { Story, StoryOptions } from './stories';
 import type { CreateLyricPayload, Lyric, UpdateLyricPayload } from './lyrics/types';
 
 // API service for AsraPa backend
@@ -1494,6 +1495,22 @@ export const api = {
   async getListenStats(period: string): Promise<ListenStats> {
     const response: AxiosResponse<ApiResponse<ListenStats>> = await apiClient.get('/artist/analytics/listens', { params: { period } });
     return response.data.data as ListenStats;
+  },
+
+  /** « Mon statut », 24 heures ; voir lib/stories.ts. */
+  async getStories(): Promise<Story[]> {
+    const response = await apiClient.get<{ data: { stories: Story[] } }>('/artist/stories');
+    return response.data.data.stories;
+  },
+  async getStoryOptions(): Promise<StoryOptions> {
+    const response = await apiClient.get<{ data: StoryOptions }>('/artist/stories/options');
+    return response.data.data;
+  },
+  async publishStory(form: FormData): Promise<void> {
+    await apiClient.post('/artist/stories', form, { headers: { 'Content-Type': 'multipart/form-data' } });
+  },
+  async deleteStory(id: string): Promise<void> {
+    await apiClient.delete(`/artist/stories/${id}`);
   },
 
   /** « Mes titres en Shorts » ; voir lib/shorts-stats.ts. */

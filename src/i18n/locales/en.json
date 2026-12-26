@@ -1705,6 +1705,53 @@
       }
     }
   },
+  "stories": {
+    "title": "My status",
+    "aside": "24 hours",
+    "intro": "Talk to all listeners: a concert, a release, a thank you. Those who follow you see it first. It disappears after 24 hours.",
+    "kindLabel": "Kind of status",
+    "kind": {
+      "text": "Text",
+      "photo": "Photo",
+      "vibe": "My Vibe"
+    },
+    "choosePhoto": "Choose a photo",
+    "changePhoto": "Change the photo",
+    "photoError": "This photo cannot be opened. Please choose another one.",
+    "chooseVibe": "Choose one of your Vibes",
+    "vibeNumber": "Vibe {{number}}",
+    "noVibe": "You have no published Vibe yet.",
+    "text": "Your text",
+    "textOptional": "Your text (optional)",
+    "colorLabel": "Background colour",
+    "color": {
+      "0": "Red",
+      "1": "Green",
+      "2": "Yellow",
+      "3": "Black"
+    },
+    "song": "Add one of your songs",
+    "noSong": "No song",
+    "help": "Visible for 24 hours to all listeners. {{count}} statuses a day at most.",
+    "vibeHelp": "The status shows a picture and opens your Vibe. The video is not copied.",
+    "publish": "Publish",
+    "publishing": "Sending…",
+    "published": "Published. Visible to all listeners.",
+    "preview": {
+      "text": "Your text",
+      "photo": "Your photo appears here",
+      "vibe": "Your Vibe appears here"
+    },
+    "online": "Online now",
+    "left_one": "{{count}} h left",
+    "left_other": "{{count}} h left",
+    "likes": "Likes",
+    "erase": "Delete",
+    "confirmErase": "Delete for everyone",
+    "keep": "Keep",
+    "erased": "Status deleted.",
+    "error": "Not possible right now. Check your connection and try again."
+  },
   "shortsPage": {
     "title": "My songs in Vibes",
     "intro": "In the AsraPa app, listeners film videos on your songs: these are Vibes. Each Vibe helps people discover your music and leads to full plays. Here is what is happening with your songs.",
