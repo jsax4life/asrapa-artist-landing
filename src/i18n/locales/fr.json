@@ -1755,7 +1755,16 @@
     "confirmErase": "Effacer pour tous",
     "keep": "Garder",
     "erased": "Statut effacé.",
-    "error": "Impossible pour le moment. Vérifiez votre connexion et réessayez."
+    "error": "Impossible pour le moment. Vérifiez votre connexion et réessayez.",
+    "views_one": "{{count}} vue",
+    "views_other": "{{count}} vues",
+    "viewedBy_one": "Vu par {{count}} personne",
+    "viewedBy_other": "Vu par {{count}} personnes",
+    "viewedByHelp": "Cette liste s’efface avec le statut.",
+    "viewedByNobody": "Personne ne l’a encore vu.",
+    "liked": "A aimé",
+    "loading": "Chargement…",
+    "retry": "Réessayer"
   },
   "shortsPage": {
     "title": "Mes titres en Vibes",

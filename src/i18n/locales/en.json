@@ -1755,7 +1755,16 @@
     "confirmErase": "Delete for everyone",
     "keep": "Keep",
     "erased": "Status deleted.",
-    "error": "Not possible right now. Check your connection and try again."
+    "error": "Not possible right now. Check your connection and try again.",
+    "views_one": "{{count}} view",
+    "views_other": "{{count}} views",
+    "viewedBy_one": "Viewed by {{count}} person",
+    "viewedBy_other": "Viewed by {{count}} people",
+    "viewedByHelp": "This list disappears with the status.",
+    "viewedByNobody": "Nobody has seen it yet.",
+    "liked": "Liked",
+    "loading": "Loading…",
+    "retry": "Try again"
   },
   "shortsPage": {
     "title": "My songs in Vibes",
