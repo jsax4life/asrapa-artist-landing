@@ -71,7 +71,7 @@ export const TermsCheckbox: React.FC<TermsCheckboxProps> = ({
         </div>
       </div>
       {error && (
-        <p className="text-red-500 text-xs mt-1">{error}</p>
+        <p role="alert" className="text-red-500 text-xs mt-1">{error}</p>
       )}
     </div>
   );

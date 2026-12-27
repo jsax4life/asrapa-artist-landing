@@ -124,7 +124,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
           aria-label={t('signup.form.whatsapp')}
         />
       </div>
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <p role="alert" className="text-red-500 text-xs mt-1">{error}</p>}
     </div>
   );
 };

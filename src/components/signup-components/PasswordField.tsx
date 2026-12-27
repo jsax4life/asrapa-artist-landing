@@ -47,7 +47,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
         </button>
       </div>
       {error && (
-        <p className="text-red-500 text-xs mt-1">{error}</p>
+        <p role="alert" className="text-red-500 text-xs mt-1">{error}</p>
       )}
     </div>
   );
