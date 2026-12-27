@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import SocialAuthButtons from '@/components/auth/SocialAuthButtons';
 import citiesByCountry from '@/lib/citiesByCountry.json';
 import dialCodesByCountry from '@/lib/dialCodesByCountry.json';
+import { signupProblems, type SignupField } from '@/lib/signup-form';
 
 type ArtistType = 'independent' | 'labelled';
 
@@ -32,19 +33,7 @@ interface FormData {
   agreeToTerms: boolean;
 }
 
-interface FormErrors {
-  fullName?: string;
-  stageName?: string;
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
-  country?: string;
-  city?: string;
-  whatsappLocalNumber?: string;
-  labelName?: string;
-  labelManagerContact?: string;
-  agreeToTerms?: string;
-}
+type FormErrors = Partial<Record<SignupField, string>>;
 
 export const SignUpForm: React.FC = () => {
   const { t } = useTranslation();
@@ -77,21 +66,17 @@ export const SignUpForm: React.FC = () => {
   const [emailStatus, setEmailStatus] = useState<'idle' | 'checking' | 'available' | 'unavailable' | 'error'>('idle');
   const [stageNameStatus, setStageNameStatus] = useState<'idle' | 'checking' | 'available' | 'unavailable' | 'error'>('idle');
   
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failedSubmits, setFailedSubmits] = useState(0);
+  const submittingRef = useRef(false);
+  const formRef = useRef<HTMLDivElement>(null);
+
   const { signup, isSigningUp, checkEmailAvailability, checkStageNameAvailability } = useArtistSignup();
   const { toast } = useToast();
 
   // Use refs to store stable debounced functions
   const debouncedEmailCheckRef = useRef<((email: string) => void) | null>(null);
   const debouncedStageNameCheckRef = useRef<((stageName: string) => void) | null>(null);
-
-  const validatePassword = (password: string): boolean => {
-    const minLength = password.length >= 8;
-    const hasUpperCase = /[A-Z]/.test(password);
-    const hasNumber = /\d/.test(password);
-    const hasSpecialChar = /[@$!%*?&]/.test(password);
-    
-    return minLength && hasUpperCase && hasNumber && hasSpecialChar;
-  };
 
   const getPasswordStrength = (password: string) => {
     if (!password) return { score: 0, label: '', color: '' };
@@ -113,87 +98,31 @@ export const SignUpForm: React.FC = () => {
     return { score, ...strengthMap[score as keyof typeof strengthMap] };
   };
 
+  /** Dit tout ce qui manque en une fois, puis demande au serveur si le nom et l'e-mail sont libres. */
   const validateForm = async (): Promise<boolean> => {
-    const newErrors: FormErrors = {};
+    const newErrors: FormErrors = Object.fromEntries(
+      Object.entries(signupProblems(formData)).map(([field, key]) => [field, t(key)]));
 
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = t('signup.errors.fullNameRequired');
-    }
-
-    if (!formData.stageName.trim()) {
-      newErrors.stageName = t('signup.errors.stageNameRequired');
-    } else {
-      // Check stage name availability
-      setIsCheckingStageName(true);
+    const checkFree = async (
+      field: 'email' | 'stageName',
+      check: (value: string) => Promise<boolean>,
+      setStatus: typeof setEmailStatus,
+    ) => {
+      if (newErrors[field]) return;
       try {
-        const isAvailable = await checkStageNameAvailability(formData.stageName);
-        if (!isAvailable) {
-          newErrors.stageName = t('signup.errors.stageNameTaken');
-        }
+        const isAvailable = await check(formData[field]);
+        if (!isAvailable) newErrors[field] = t(`signup.errors.${field}Taken`);
+        setStatus(isAvailable ? 'available' : 'unavailable');
       } catch (error) {
-        console.error('Error checking stage name:', error);
-      } finally {
-        setIsCheckingStageName(false);
+        console.error(`Error checking ${field}:`, error);
+        newErrors[field] = t(`signup.errors.${field}CheckFailed`);
+        setStatus('error');
       }
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = t('auth.emailRequired');
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = t('signup.errors.emailInvalid');
-    } else {
-      // Check email availability
-      setIsCheckingEmail(true);
-      try {
-        const isAvailable = await checkEmailAvailability(formData.email);
-        if (!isAvailable) {
-          newErrors.email = t('signup.errors.emailTaken');
-        }
-      } catch (error) {
-        console.error('Error checking email:', error);
-      } finally {
-        setIsCheckingEmail(false);
-      }
-    }
-
-    if (!formData.password) {
-      newErrors.password = t('auth.passwordRequired');
-    } else if (!validatePassword(formData.password)) {
-      newErrors.password = t('signup.errors.passwordRequirements');
-    }
-
-    if (!formData.confirmPassword) {
-      newErrors.confirmPassword = t('signup.errors.confirmPasswordRequired');
-    } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = t('signup.form.passwordsNoMatch');
-    }
-
-    if (!formData.country) {
-      newErrors.country = t('signup.errors.countryRequired');
-    }
-
-    if (formData.country && !formData.city.trim()) {
-      newErrors.city = t('signup.errors.cityRequired');
-    }
-
-    if (!formData.whatsappLocalNumber.trim()) {
-      newErrors.whatsappLocalNumber = t('signup.errors.whatsappRequired');
-    } else if (!/^[\d\s-]{6,}$/.test(formData.whatsappLocalNumber.trim())) {
-      newErrors.whatsappLocalNumber = t('signup.errors.whatsappInvalid');
-    }
-
-    if (formData.artistType === 'labelled') {
-      if (!formData.labelName.trim()) {
-        newErrors.labelName = t('signup.errors.labelNameRequired');
-      }
-      if (!formData.labelManagerContact.trim()) {
-        newErrors.labelManagerContact = t('signup.errors.labelManagerContactRequired');
-      }
-    }
-
-    if (!formData.agreeToTerms) {
-      newErrors.agreeToTerms = t('signup.errors.agreeToTermsRequired');
-    }
+    };
+    await Promise.all([
+      checkFree('stageName', checkStageNameAvailability, setStageNameStatus),
+      checkFree('email', checkEmailAvailability, setEmailStatus),
+    ]);
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -202,17 +131,19 @@ export const SignUpForm: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Ensure no availability checks are pending and no errors exist before submitting
-    if (isCheckingEmail || isCheckingStageName || emailStatus === 'error' || stageNameStatus === 'error') {
-      toast({
-        title: t('signup.errors.validationErrorTitle'),
-        description: t('signup.errors.validationErrorBody'),
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    if (await validateForm()) {
+    // Un seul envoi à la fois, même avec plusieurs appuis rapides.
+    if (submittingRef.current || isSigningUp) return;
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    const release = () => {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    };
+    const valid = await validateForm();
+    setFailedSubmits((n) => (valid ? 0 : n + 1));
+    if (!valid) release();
+
+    if (valid) {
       const { confirmPassword, city, country, whatsappDialCode, whatsappLocalNumber, artistType, labelName, labelManagerName, labelManagerContact, agreeToTerms, ...rest } = formData;
       const signupData = {
         ...rest,
@@ -228,7 +159,7 @@ export const SignUpForm: React.FC = () => {
         // Les informations du label ne sont envoyées que pour les artistes labellisés.
         ...(!isContentCreator && artistType === 'labelled' ? { labelName, labelManagerName, labelManagerContact } : {}),
       };
-      signup(signupData);
+      signup(signupData, { onSettled: release });
     }
   };
 
@@ -249,8 +180,9 @@ export const SignUpForm: React.FC = () => {
         : {}),
     }));
     // Clear error when user starts typing
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: undefined }));
+    const shown = field === 'whatsappDialCode' ? 'whatsappLocalNumber' : field;
+    if (errors[shown as SignupField]) {
+      setErrors(prev => ({ ...prev, [shown]: undefined }));
     }
 
     // Reset status when user starts typing
@@ -260,6 +192,11 @@ export const SignUpForm: React.FC = () => {
       setStageNameStatus('idle');
     }
   };
+
+  // Après un envoi refusé : la page remonte au premier champ à corriger.
+  useEffect(() => {
+    if (failedSubmits) formRef.current?.querySelector('[role="alert"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [failedSubmits]);
 
   // Initialize debounced functions once - 3000ms wait
   useEffect(() => {
@@ -408,13 +345,12 @@ export const SignUpForm: React.FC = () => {
     }
   };
 
-  // La ville est exigée dès qu'un pays est choisi (Tchadiens de la diaspora inclus).
-  const cityOk = !formData.country || Boolean(formData.city.trim());
   const citiesForSelectedCountry: string[] =
     (citiesByCountry as Record<string, string[]>)[formData.country] || [];
-  // Les infos de label ne sont exigées que pour les artistes labellisés.
-  const labelInfoOk = formData.artistType !== 'labelled' || (Boolean(formData.labelName) && Boolean(formData.labelManagerContact));
-  const whatsappOk = Boolean(formData.whatsappDialCode) && Boolean(formData.whatsappLocalNumber.trim());
+  // Vert quand tout est prêt ; le bouton reste cliquable dans tous les cas, pour montrer ce qui manque.
+  const isReady = emailStatus === 'available' && stageNameStatus === 'available' && Object.keys(signupProblems(formData)).length === 0;
+  const isBusy = isSigningUp || isSubmitting;
+  const remaining = Object.values(errors).filter(Boolean).length;
 
   return (
     <div className="flex w-full flex-col items-center max-w-4xl mx-auto px-4 sm:px-6">
@@ -432,8 +368,8 @@ export const SignUpForm: React.FC = () => {
         <SocialAuthButtons stageName={formData.stageName} disabled={isSigningUp} />
       </div>
 
-      <div className="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-      <form id="artist-signup-form" onSubmit={handleSubmit} className="contents">
+      <div ref={formRef} className="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      <form id="artist-signup-form" onSubmit={handleSubmit} noValidate className="contents">
         <FormField
           label={t('signup.form.fullName')}
           placeholder={t('signup.form.fullNamePlaceholder')}
@@ -636,50 +572,25 @@ export const SignUpForm: React.FC = () => {
           />
         </div>
 
-        <div className="md:col-span-2 flex justify-center mt-4">
+        <div className="md:col-span-2 flex flex-col items-center gap-3 mt-4">
           <button
             type="submit"
             form="artist-signup-form"
             className={`w-full sm:w-auto min-w-[280px] max-w-[328px] min-h-12 px-8 py-3 text-sm sm:text-base text-white font-semibold rounded-full transition-all duration-300 ${
-              isSigningUp
+              isBusy
                 ? 'bg-[#FF0000]/30 text-white/50 cursor-not-allowed'
-                : formData.agreeToTerms && 
-                  formData.fullName && 
-                  formData.stageName && 
-                  formData.email && 
-                  formData.password && 
-                  formData.confirmPassword && 
-                  formData.country &&
-                  cityOk &&
-                  whatsappOk &&
-                  labelInfoOk &&
-                  emailStatus === 'available' &&
-                  stageNameStatus === 'available' &&
-                  formData.password === formData.confirmPassword &&
-                  validatePassword(formData.password)
+                : isReady
                 ? 'bg-green-600 hover:bg-green-700 shadow-lg'
-                : 'bg-primary-strong hover:bg-[hsl(0_100%_33%)] disabled:opacity-50 disabled:cursor-not-allowed'
+                : 'bg-primary-strong hover:bg-[hsl(0_100%_33%)]'
             }`}
-            disabled={!formData.agreeToTerms || isSigningUp || isCheckingEmail || isCheckingStageName || !cityOk || !whatsappOk || !labelInfoOk || !validatePassword(formData.password) || emailStatus === 'unavailable' || stageNameStatus === 'unavailable' || emailStatus === 'error' || stageNameStatus === 'error'}
+            disabled={isBusy}
           >
-            {isSigningUp ? (
-              <div className="flex items-center gap-2">
+            {isBusy ? (
+              <div className="flex items-center justify-center gap-2">
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                {t('signup.form.creatingAccount')}
+                {t(isSigningUp ? 'signup.form.creatingAccount' : 'signup.form.checking')}
               </div>
-            ) : formData.agreeToTerms && 
-                formData.fullName && 
-                formData.stageName && 
-                formData.email && 
-                formData.password && 
-                formData.confirmPassword && 
-                formData.country &&
-                  cityOk &&
-                  whatsappOk &&
-                emailStatus === 'available' &&
-                stageNameStatus === 'available' &&
-                formData.password === formData.confirmPassword &&
-                validatePassword(formData.password) ? (
+            ) : isReady ? (
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -690,6 +601,11 @@ export const SignUpForm: React.FC = () => {
               t('signup.form.continue')
             )}
           </button>
+          {failedSubmits > 0 && remaining > 0 && (
+            <p aria-live="polite" className="text-red-500 text-sm text-center">
+              {t('signup.errors.fixMarked', { count: remaining })}
+            </p>
+          )}
         </div>
       </div>
     </div>

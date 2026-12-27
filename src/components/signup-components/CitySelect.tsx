@@ -10,6 +10,9 @@ interface CitySelectProps {
   error?: string;
 }
 
+/** « moundou » trouve « Moundou », « abeche » trouve « Abéché ». */
+const plain = (text: string) => text.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 /** Sélecteur de ville avec recherche, alimenté par la liste de villes du pays choisi. */
 export const CitySelect: React.FC<CitySelectProps> = ({
   value,
@@ -25,10 +28,14 @@ export const CitySelect: React.FC<CitySelectProps> = ({
   const searchRef = useRef<HTMLInputElement>(null);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = plain(query);
     if (!q) return cities;
-    return cities.filter((c) => c.toLowerCase().includes(q));
+    return cities.filter((c) => plain(c).includes(q));
   }, [cities, query]);
+
+  // Aucune liste n'est complète : la ville tapée peut toujours être gardée telle quelle.
+  const typed = query.trim();
+  const canUseTyped = typed.length >= 2 && !cities.some((c) => plain(c) === plain(typed));
 
   const open = () => {
     setIsOpen(true);
@@ -65,7 +72,7 @@ export const CitySelect: React.FC<CitySelectProps> = ({
         >
           {t('signup.form.cityBackToList')}
         </button>
-        {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+        {error && <p role="alert" className="text-red-500 text-xs mt-1">{error}</p>}
       </div>
     );
   }
@@ -107,7 +114,16 @@ export const CitySelect: React.FC<CitySelectProps> = ({
               />
             </div>
             <div className="max-h-56 overflow-y-auto">
-              {filtered.length === 0 ? (
+              {canUseTyped && (
+                <button
+                  type="button"
+                  onClick={() => selectCity(typed)}
+                  className="w-full text-left px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[rgba(210,216,218,0.12)]"
+                >
+                  {t('signup.form.cityUse', { city: typed })}
+                </button>
+              )}
+              {filtered.length === 0 && !canUseTyped ? (
                 <p className="px-4 py-3 text-sm text-[#D2D8DA]/60">
                   {t('signup.form.cityNoResults')}
                 </p>
@@ -141,7 +157,7 @@ export const CitySelect: React.FC<CitySelectProps> = ({
           </div>
         )}
       </div>
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <p role="alert" className="text-red-500 text-xs mt-1">{error}</p>}
     </div>
   );
 };
