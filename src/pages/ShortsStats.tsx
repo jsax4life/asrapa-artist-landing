@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Heart, Music, Play, Star } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { DashboardPage } from '@/components/dashboard-components/DashboardPage';
+import { MyStories } from '@/components/stories/MyStories';
 import { Empty, Kpi, KpiGrid, Panel, useNumber } from '@/components/dashboard-components/ListenStatsParts';
 import { fetchShortsStats, splitTitles, type ShortsStats } from '@/lib/shorts-stats';
 
@@ -35,6 +36,8 @@ const ShortsStatsPage = () => {
           {t(`shortsPage.notice.${state}`)}
         </p>
       )}
+
+      <MyStories />
 
       <KpiGrid label={t('shortsPage.kpi.label')}>
         <Kpi label={t('shortsPage.kpi.shorts')} value={number(stats?.totals.shorts)} hint={t('shortsPage.kpi.shortsHint', { count: stats?.totals.last30Days ?? 0, formatted: number(stats?.totals.last30Days) })} />

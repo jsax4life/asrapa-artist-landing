@@ -1705,6 +1705,53 @@
       }
     }
   },
+  "stories": {
+    "title": "Mon statut",
+    "aside": "24 heures",
+    "intro": "Parlez à tous les auditeurs : un concert, une sortie, un merci. Ceux qui vous suivent le voient en premier. Après 24 heures, il s’efface.",
+    "kindLabel": "Genre de statut",
+    "kind": {
+      "text": "Texte",
+      "photo": "Photo",
+      "vibe": "Ma Vibe"
+    },
+    "choosePhoto": "Choisir une photo",
+    "changePhoto": "Changer la photo",
+    "photoError": "Cette photo ne s’ouvre pas. Choisissez-en une autre.",
+    "chooseVibe": "Choisir une de vos Vibes",
+    "vibeNumber": "Vibe {{number}}",
+    "noVibe": "Vous n’avez pas encore de Vibe publiée.",
+    "text": "Votre texte",
+    "textOptional": "Votre texte (facultatif)",
+    "colorLabel": "Couleur du fond",
+    "color": {
+      "0": "Rouge",
+      "1": "Vert",
+      "2": "Jaune",
+      "3": "Noir"
+    },
+    "song": "Ajouter un de vos titres",
+    "noSong": "Aucun titre",
+    "help": "Visible 24 heures par tous les auditeurs. {{count}} statuts par jour au plus.",
+    "vibeHelp": "Le statut montre une image et ouvre votre Vibe. La vidéo n’est pas copiée.",
+    "publish": "Publier",
+    "publishing": "Envoi…",
+    "published": "Publié. Visible par tous les auditeurs.",
+    "preview": {
+      "text": "Votre texte",
+      "photo": "Votre photo s’affiche ici",
+      "vibe": "Votre Vibe s’affiche ici"
+    },
+    "online": "En ligne maintenant",
+    "left_one": "encore {{count}} h",
+    "left_other": "encore {{count}} h",
+    "likes": "J’aime",
+    "erase": "Effacer",
+    "confirmErase": "Effacer pour tous",
+    "keep": "Garder",
+    "erased": "Statut effacé.",
+    "error": "Impossible pour le moment. Vérifiez votre connexion et réessayez."
+  },
   "shortsPage": {
     "title": "Mes titres en Vibes",
     "intro": "Dans l’application AsraPa, les auditeurs filment des vidéos sur vos titres : ce sont les Vibes. Chaque Vibe fait découvrir votre musique et mène à des écoutes complètes. Voici ce qui se passe avec vos titres.",
