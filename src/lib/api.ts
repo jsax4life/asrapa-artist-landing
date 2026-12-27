@@ -5,7 +5,7 @@ import { authService } from './auth';
 import { mapLyricsList } from './lyrics/mappers';
 import type { ListenStats } from './listen-stats';
 import type { ShortsStats } from './shorts-stats';
-import type { Story, StoryOptions } from './stories';
+import type { Story, StoryOptions, StoryViewers } from './stories';
 import type { CreateLyricPayload, Lyric, UpdateLyricPayload } from './lyrics/types';
 
 // API service for AsraPa backend
@@ -1508,6 +1508,10 @@ export const api = {
   },
   async publishStory(form: FormData): Promise<void> {
     await apiClient.post('/artist/stories', form, { headers: { 'Content-Type': 'multipart/form-data' } });
+  },
+  async getStoryViewers(id: string): Promise<StoryViewers> {
+    const response = await apiClient.get<{ data: StoryViewers }>(`/artist/stories/${id}/viewers`);
+    return response.data.data;
   },
   async deleteStory(id: string): Promise<void> {
     await apiClient.delete(`/artist/stories/${id}`);

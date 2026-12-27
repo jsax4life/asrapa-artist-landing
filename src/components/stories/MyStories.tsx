@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Heart, ImagePlus, Play, Trash2 } from 'lucide-react';
+import { Eye, Heart, ImagePlus, Play, Trash2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { Panel } from '@/components/dashboard-components/ListenStatsParts';
 import { api } from '@/lib/api';
+import { StoryViewersDialog } from './StoryViewersDialog';
 import {
   canPublish, emptyDraft, fetchStories, hoursLeft, shrinkPhoto, STORY_COLORS, storyForm,
   type Story, type StoryDraft, type StoryKind,
@@ -35,6 +36,7 @@ export function MyStories() {
   const { toast } = useToast();
   const cache = useQueryClient();
   const [draft, setDraft] = useState<StoryDraft>(emptyDraft);
+  const [viewing, setViewing] = useState<Story | null>(null);
   const [erasing, setErasing] = useState<Story | null>(null);
   const change = (part: Partial<StoryDraft>) => setDraft((d) => ({ ...d, ...part }));
 
@@ -182,6 +184,11 @@ export function MyStories() {
                   <span>{t('stories.left', { count: hoursLeft(story.expiresAt) })}</span>
                   <span className="flex items-center gap-1 tabular-nums"><Heart className="size-3" aria-label={t('stories.likes')} />{story.likesCount}</span>
                 </span>
+                {story.viewsCount !== undefined && (
+                  <button type="button" onClick={() => setViewing(story)} className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/20 px-3 text-xs font-semibold text-white hover:border-white/40">
+                    <Eye className="size-3.5" aria-hidden="true" />{t('stories.views', { count: story.viewsCount })}
+                  </button>
+                )}
                 {erasing?.id === story.id ? (
                   <span className="flex flex-col gap-1.5">
                     <button type="button" autoFocus disabled={erase.isPending} onClick={() => erase.mutate(story.id)} className="min-h-11 rounded-full bg-primary px-3 text-xs font-bold text-white disabled:opacity-40">{t('stories.confirmErase')}</button>
@@ -197,6 +204,7 @@ export function MyStories() {
           </ul>
         </div>
       )}
+      {viewing && <StoryViewersDialog story={viewing} onClose={() => { setViewing(null); void refresh(); }} />}
     </Panel>
   );
 }

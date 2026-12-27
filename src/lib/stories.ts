@@ -12,8 +12,15 @@ export interface Story {
   short: { id: string; thumbnailUrl: string | null } | null;
   song: { id: string; title: string } | null;
   likesCount: number;
+  /** Absent tant que le serveur ne compte pas les vues : l'œil ne s'affiche pas. */
+  viewsCount?: number;
   createdAt: string;
   expiresAt: string;
+}
+
+export interface StoryViewers {
+  count: number;
+  viewers: { id: string; name: string; photo: string | null; liked: boolean; viewedAt: string }[];
 }
 
 export interface StoryOptions {
